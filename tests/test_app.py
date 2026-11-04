@@ -189,6 +189,7 @@ def test_layers_panel(tmp_path):
 @app
 def test_section_steps():
     from pituplots.app import build_app
+    from pituplots.scene import facing
 
     srv = build_app(mine(), name=next(names))
     s, ctrl, p = srv.state, srv.controller, srv.plotter
@@ -198,11 +199,15 @@ def test_section_steps():
     s.sec_on, s.sec_width = True, 50.0
     ctrl.cut()
     focal = np.array(p.camera_position[1])
-    ctrl.step(1)
+    ctrl.step(1, False)
     ctrl.cut()
     assert s.sec_pos == 100 and np.allclose(np.array(p.camera_position[1]) - focal, [0, -100, 0])
     ctrl.step(-2)
-    assert s.sec_pos == -100
+    ctrl.cut()
+    assert s.sec_pos == -100 and facing(p) and not p.actors["section"].GetVisibility()
+    focal = np.array(p.camera_position[1])
+    ctrl.step(1)
+    assert np.allclose(np.array(p.camera_position[1]) - focal, [0, -100, 0])
 
 
 @app

@@ -90,6 +90,7 @@ Needs ``pip install "pituplots[3d]"``. Call ``plotter.show()`` to open the windo
 .. autofunction:: pituplots.scene.add_section
 .. autofunction:: pituplots.scene.remove_section
 .. autofunction:: pituplots.scene.view_section
+.. autofunction:: pituplots.scene.facing
 .. autofunction:: pituplots.scene.step_section
 .. autofunction:: pituplots.scene.clip_layers
 .. autofunction:: pituplots.scene.on_wheel

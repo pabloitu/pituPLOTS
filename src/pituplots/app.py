@@ -7,7 +7,7 @@ import numpy as np
 from pituplots.errors import need
 from pituplots.io.catalogs import load_config, read_catalog
 from pituplots.layers import add_layers
-from pituplots.scene import (Picker, add_section, animate, degrees, full_bounds, on_wheel, plot_catalog_3d,
+from pituplots.scene import (Picker, add_section, animate, degrees, facing, full_bounds, on_wheel, plot_catalog_3d,
                               remove_section, screenshot, set_look, show_events, to_lonlat, view_section)
 from pituplots.style.defaults import resolve
 
@@ -231,6 +231,8 @@ def build_app(cat, config=None, name="pituplots", title=None):
             a = np.radians(s.sec_az)
             c = mid + s.sec_pos * np.array([np.cos(a), -np.sin(a)])
             add_section(p, c, s.sec_az, s.sec_width)
+            if facing(p):
+                p.actors["section"].SetVisibility(False)
             minimap(c, a)
         else:
             remove_section(p)
@@ -240,9 +242,11 @@ def build_app(cat, config=None, name="pituplots", title=None):
         cut()
         apply()
 
-    def step(k):
+    def step(k, face=True):
         if not s.sec_on:
             return
+        if face and not facing(p):
+            view_section(p)
         a = np.radians(s.sec_az)
         n = np.array([np.cos(a), -np.sin(a), 0.0])
         new = float(np.clip(s.sec_pos + 2 * s.sec_width * k, -s.sec_lim, s.sec_lim))

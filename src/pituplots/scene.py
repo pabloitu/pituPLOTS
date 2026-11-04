@@ -985,7 +985,7 @@ def clip_layers(plotter):
         v["actor"].mapper.SetInputData(subset(full, (d.min(1) <= w) & (d.max(1) >= -w), 1, lines))
 
 
-def step_section(plotter, steps=1, step=None):
+def step_section(plotter, steps=1, step=None, face=True):
     """Move the section along its normal, and the camera with it, to page through slabs.
 
     Parameters
@@ -996,6 +996,9 @@ def step_section(plotter, steps=1, step=None):
         Positive towards the normal: south for an E–W section, east for N–S.
     step : float, optional
         In the scene unit. Default twice the half-width, so slabs tile.
+    face : bool
+        Turn the camera face on first (see ``view_section``) unless it is
+        already, so the zoom then stays while paging.
 
     Returns
     -------
@@ -1003,6 +1006,8 @@ def step_section(plotter, steps=1, step=None):
         The new section.
     """
     sec = plotter._pituplots["section"]
+    if face and not facing(plotter):
+        view_section(plotter)
     d = (step or 2 * sec["width"]) * steps * sec["normal"]
     pos, focal, up = plotter.camera_position
     plotter.camera_position = [np.add(pos, (*d, 0)), np.add(focal, (*d, 0)), up]
@@ -1025,6 +1030,17 @@ def on_wheel(plotter, step):
                 zoom()
 
         style.AddObserver(event, wheel)
+
+
+def facing(plotter):
+    """Whether the camera looks at the section face on, horizontally along its normal."""
+    sec = plotter._pituplots.get("section")
+    if not sec:
+        return False
+    pos, focal, _ = plotter.camera_position
+    v = np.subtract(focal, pos)
+    v = v / (np.linalg.norm(v) or 1)
+    return abs(v[0] * sec["normal"][0] + v[1] * sec["normal"][1]) > 0.999
 
 
 def view_section(plotter):

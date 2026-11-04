@@ -6,8 +6,8 @@ import pandas as pd
 import pytest
 
 from pituplots import Catalog, MissingDependency, PituplotsWarning
-from pituplots.scene import (add_section, animate, export_flags, plot_catalog_3d, radius, remove_section, screenshot,
-                              show_events, step_section, view_section, window)
+from pituplots.scene import (add_section, animate, export_flags, facing, plot_catalog_3d, radius, remove_section,
+                              screenshot, show_events, step_section, view_section, window)
 
 pv3d = pytest.mark.skipif(find_spec("pyvista") is None, reason="needs pyvista")
 
@@ -323,16 +323,22 @@ def test_step_section_and_wheel():
     p = plot_catalog_3d(c)
     add_section(p, center=(0, 0), azimuth=90, width=40)
     f0 = np.array(p.camera_position[1])
-    sec = step_section(p, 2)
+    sec = step_section(p, 2, face=False)
     assert np.allclose(sec["center"], [0, -160]) and np.allclose(np.array(p.camera_position[1]) - f0, [0, -160, 0])
+    assert not facing(p)
+    step_section(p, -1)
+    assert facing(p) and p.camera.parallel_projection and not p.actors["section"].GetVisibility()
+    f0 = np.array(p.camera_position[1])
+    step_section(p, 2)
+    assert np.allclose(np.array(p.camera_position[1]) - f0, [0, -160, 0])
     it = p.iren.interactor
     style = it.GetInteractorStyle()
     it.SetControlKey(1)
     style.InvokeEvent("MouseWheelForwardEvent")
-    assert np.allclose(p._pituplots["section"]["center"], [0, -240])
+    assert np.allclose(p._pituplots["section"]["center"], [0, -320])
     it.SetControlKey(0)
     style.InvokeEvent("MouseWheelForwardEvent")
-    assert np.allclose(p._pituplots["section"]["center"], [0, -240])
+    assert np.allclose(p._pituplots["section"]["center"], [0, -320])
 
 
 @pv3d
