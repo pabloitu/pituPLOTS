@@ -82,3 +82,29 @@ def class_breaks(values, n=5, method="quantile", round_to=None, round_ends=False
     if e.size < 2:
         e = np.array([v.min(), v.min() + 1])
     return e
+
+
+def muted(cmap, amount=0.6):
+    """A colormap blended towards its own grey, for context layers under the data.
+
+    Parameters
+    ----------
+    cmap : str or Colormap
+    amount : float
+        0 keeps the colours, 1 gives greys of the same lightness.
+
+    Returns
+    -------
+    ListedColormap
+    """
+    if isinstance(cmap, str):
+        cmap = matplotlib.colormaps[cmap]
+    c = cmap(np.linspace(0, 1, 256))
+    g = c[:, :3] @ [0.299, 0.587, 0.114]
+    c[:, :3] = (1 - amount) * c[:, :3] + amount * g[:, None]
+    return ListedColormap(c, name=f"{cmap.name}_muted")
+
+
+for _n in ("gist_earth", "terrain"):
+    if f"{_n}_muted" not in matplotlib.colormaps:
+        matplotlib.colormaps.register(muted(_n))

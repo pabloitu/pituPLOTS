@@ -95,6 +95,8 @@ Needs ``pip install "pituplots[3d]"``. Call ``plotter.show()`` to open the windo
 .. autofunction:: pituplots.scene.on_wheel
 .. autofunction:: pituplots.scene.subset
 .. autofunction:: pituplots.scene.add_graticule
+.. autofunction:: pituplots.scene.add_axes
+.. autofunction:: pituplots.scene.set_look
 .. autofunction:: pituplots.scene.inset
 .. autofunction:: pituplots.scene.to_lonlat
 .. autofunction:: pituplots.scene.degrees
@@ -136,6 +138,7 @@ Style
 .. autofunction:: pituplots.darkgrid
 .. autofunction:: pituplots.alpha_cmap
 .. autofunction:: pituplots.discrete_cmap
+.. autofunction:: pituplots.muted
 .. autofunction:: pituplots.class_breaks
 
 Readers

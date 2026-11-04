@@ -386,3 +386,31 @@ def test_fade_and_inset(tmp_path):
     assert "inset" not in q._pituplots and inset(q).GetDraw()
     n = animate(p, tmp_path / "f.gif", step="200D", length="300D", fading=True)
     assert n > 0 and (tmp_path / "f.gif").stat().st_size > 1000
+
+
+@pv3d
+def test_sphere_resolution():
+    c = mine(50)
+    few = glyphs(plot_catalog_3d(c, color_by=None, true_size=True)).n_cells / 50
+    many = glyphs(plot_catalog_3d(c, color_by=None, true_size=True, triangles=1e3)).n_cells / 50
+    fixed = glyphs(plot_catalog_3d(c, color_by=None, true_size=True, resolution=(10, 8))).n_cells / 50
+    assert few > fixed > many
+
+
+@pv3d
+def test_set_look():
+    import matplotlib as mpl
+
+    from pituplots.scene import set_look
+    from pituplots.style.defaults import resolve
+
+    p = plot_catalog_3d(mine(), config={"scene": {"dark": True}})
+    dark = resolve("scene_dark")
+    assert np.allclose(p.background_color.float_rgb, mpl.colors.to_rgb(dark["background"]))
+    bar = next(iter(p.scalar_bars.values()))
+    assert np.allclose(bar.GetLabelTextProperty().GetColor(), mpl.colors.to_rgb(dark["text_color"]))
+    plot_catalog_3d(mine(), plotter=p, color_by="mag")
+    assert p._pituplots["look"]["background"] == dark["background"]
+    set_look(p)
+    assert np.allclose(p.background_color.float_rgb, mpl.colors.to_rgb(resolve("scene")["background"]))
+    assert p._pituplots["picker"].st["select_color"] == resolve("picking")["select_color"]

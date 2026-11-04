@@ -11,7 +11,7 @@ from pituplots.style.defaults import resolve
 
 VIEWS = ("iso", "map", "ew", "ns")
 KEYS = ("id", "hover", "color_by", "size_by", "true_size", "z_exag", "unit", "view", "projection", "color", "cmap", "clim",
-        "colors", "palette", "size", "base", "stress_drop", "opacity")
+        "colors", "palette", "size", "base", "stress_drop", "opacity", "dark")
 HOVER = ["lon", "lat", "mag", "depth", "time", "class"]
 TITLES = {"depth": "Depth (km)", "mag": "Magnitude", "time": "Year", "z": "Up ({})"}
 ARGS = {"color_by": "depth", "size_by": "mag", "true_size": False, "z_exag": 1.0, "unit": "auto", "view": "iso",
@@ -182,17 +182,19 @@ def plot_catalog_3d(data, plotter=None, color_by="depth", size_by="mag", true_si
         the ``id`` and ``hover`` of the config.
     config : str, Path or dict, optional
         A catalog config; its ``scene`` section sets the keywords left at
-        their defaults.
+        their defaults, and ``dark: true`` starts with the dark look (see
+        ``set_look``).
     off_screen : bool, optional
         For a new plotter. Default PyVista's.
     **kw
         Style: ``color``, ``cmap``, ``clim``, ``colors``, ``palette``,
         ``nan_color``, ``size`` (pixels), ``classes``, ``point_size`` (one
         size, without magnitudes), ``stress_drop``, ``opacity``,
-        ``ambient``, ``diffuse``, ``specular``, ``background``,
-        ``background_top``, ``text_color``, ``font_size``, ``window_size``,
-        and for true sizes ``max_glyphs`` (above it, point sprites instead of
-        spheres) and ``resolution``.
+        ``ambient``, ``diffuse``, ``specular``, ``specular_power``,
+        ``background``, ``background_top``, ``text_color``, ``font_size``,
+        ``window_size``, and for true sizes ``max_glyphs`` (above it, point
+        sprites instead of spheres) and ``resolution``: ``(theta, phi)`` or
+        ``"auto"``, the finest that keeps all spheres under ``triangles``.
 
     Returns
     -------
@@ -207,14 +209,15 @@ def plot_catalog_3d(data, plotter=None, color_by="depth", size_by="mag", true_si
     bad = set(sc) - set(KEYS)
     if bad:
         raise ValueError(f"unknown scene keys {sorted(bad)}, expected {list(KEYS)}")
-    ids, hover = sc.pop("id", None), sc.pop("hover", None)
+    ids, hover, dark = sc.pop("id", None), sc.pop("hover", None), sc.pop("dark", False)
     given = {"color_by": color_by, "size_by": size_by, "true_size": true_size, "z_exag": z_exag, "unit": unit,
              "view": view, "projection": projection}
     for k, d in ARGS.items():
         c = sc.pop(k, d)
         if isinstance(given[k], (str, bool, int, float, type(None))) and given[k] == d:
             given[k] = c
-    st = resolve("scene", **{**sc, **kw})
+    state = getattr(plotter, "_pituplots", None)
+    st = resolve("scene", **{**sc, **kw, **(state or {}).get("look", {})})
     color_by, size_by, true_size, z_exag, unit, view, projection = given.values()
     if view not in VIEWS:
         raise ValueError(f"view must be one of {VIEWS}, not {view!r}")
@@ -222,7 +225,6 @@ def plot_catalog_3d(data, plotter=None, color_by="depth", size_by="mag", true_si
         raise ValueError(f"unit must be auto, m or km, not {unit!r}")
 
     cat = as_catalog(data)
-    state = getattr(plotter, "_pituplots", None)
     new = state is None
     z = np.zeros(len(cat)) if cat.depth is None else -1000 * cat.depth
     if new:
@@ -273,7 +275,7 @@ def plot_catalog_3d(data, plotter=None, color_by="depth", size_by="mag", true_si
     sbar = {"color": st["text_color"], "vertical": True, "title_font_size": st["font_size"] + 2,
             "label_font_size": st["font_size"]}
     look = {"opacity": st["opacity"], "show_scalar_bar": False, "ambient": st["ambient"], "diffuse": st["diffuse"],
-            "specular": st["specular"], "reset_camera": new}
+            "specular": st["specular"], "specular_power": st["specular_power"], "reset_camera": new}
     legend, scalars, title = None, None, None
     if color_by is not None:
         v = pts[:, 2] / state["z_exag"] if isinstance(color_by, str) and color_by == "z" else (
@@ -312,7 +314,11 @@ def plot_catalog_3d(data, plotter=None, color_by="depth", size_by="mag", true_si
             a = p.add_mesh(q, style="points", point_size=float(px[sel[0]]), render_points_as_spheres=True, **look)
             parts.append({"actor": a, "mesh": a.mapper.dataset, "cells": None, "sel": sel})
     elif len(pts) <= st["max_glyphs"]:
-        sphere = pv.Sphere(radius=1, theta_resolution=st["resolution"][0], phi_resolution=st["resolution"][1])
+        r = st["resolution"]
+        if r == "auto":
+            th = int(np.clip(np.sqrt(st["triangles"] / 1.5 / max(len(pts), 1)), 8, 32))
+            r = (th, max(6, th * 3 // 4))
+        sphere = pv.Sphere(radius=1, theta_resolution=r[0], phi_resolution=r[1])
         a = p.add_mesh(pc.glyph(geom=sphere, scale="radius", orient=False, factor=1.0), smooth_shading=True, **look)
         parts.append({"actor": a, "mesh": a.mapper.dataset, "cells": sphere.n_cells, "sel": np.arange(len(pts))})
     else:
@@ -351,16 +357,7 @@ def plot_catalog_3d(data, plotter=None, color_by="depth", size_by="mag", true_si
     # scene
     p.set_background(st["background"], top=st["background_top"])
     if axes:
-        b = np.array(p.bounds, float)
-        b[4:] /= state["z_exag"]
-        b[:4] += np.repeat(state["origin"], 2) / k
-        zt = f"Up ({u})" + (f", x{state['z_exag']:g}" if state["z_exag"] != 1 else "")
-        geo = state["frame"]["kind"] != "local"
-        p.show_grid(xtitle=" " if geo else f"East ({u})", ytitle=" " if geo else f"North ({u})", ztitle=zt,
-                    color=st["text_color"], font_size=st["font_size"], axes_ranges=list(b), fmt="%.0f",
-                    bounds=p.bounds, show_xlabels=not geo, show_ylabels=not geo, n_zlabels=4)
-        if geo:
-            add_graticule(p)
+        add_axes(p, color=st["text_color"], font_size=st["font_size"])
     if new:
         {"iso": p.view_isometric, "map": p.view_xy, "ew": p.view_xz, "ns": p.view_yz}[view]()
         if view != "iso":
@@ -369,7 +366,65 @@ def plot_catalog_3d(data, plotter=None, color_by="depth", size_by="mag", true_si
         state["picker"] = Picker(p, hover, ids)
     elif pick:
         state["picker"].hover, state["picker"].id = hover or state["picker"].hover, ids or state["picker"].id
+    if new and dark:
+        set_look(p, True)
     return p
+
+
+def add_axes(plotter, color=None, font_size=None):
+    """A box with true-valued axes around the scene, and a graticule on its floor if it is georeferenced."""
+    st, sty = plotter._pituplots, resolve("scene")
+    color, font_size = color or sty["text_color"], font_size or sty["font_size"]
+    k = 1000 if st["unit"] == "km" else 1
+    u = st["unit"]
+    b = np.array(plotter.bounds, float)
+    b[4:] /= st["z_exag"]
+    b[:4] += np.repeat(st["origin"], 2) / k
+    zt = f"Up ({u})" + (f", x{st['z_exag']:g}" if st["z_exag"] != 1 else "")
+    geo = st["frame"]["kind"] != "local"
+    plotter.show_grid(xtitle=" " if geo else f"East ({u})", ytitle=" " if geo else f"North ({u})", ztitle=zt,
+                      color=color, font_size=font_size, axes_ranges=list(b), fmt="%.0f", bounds=plotter.bounds,
+                      show_xlabels=not geo, show_ylabels=not geo, n_zlabels=4)
+    st["axes"] = True
+    if geo:
+        add_graticule(plotter, color=color)
+
+
+def set_look(plotter, dark=False):
+    """Light or dark background for a scene, with its text, axes, colour bars and markers to match.
+
+    Kept by later catalogs drawn on the same scene. The light look suits
+    print and screenshots; the dark one lets light colours and highlights
+    stand out on screen.
+
+    Parameters
+    ----------
+    plotter : pyvista.Plotter
+        A scene from ``plot_catalog_3d``.
+    dark : bool
+    """
+    import matplotlib as mpl
+
+    st = plotter._pituplots
+    sty = resolve("scene", **(resolve("scene_dark") if dark else {}))
+    st["look"] = {k: sty[k] for k in ("background", "background_top", "text_color", "nan_color")}
+    plotter.set_background(sty["background"], top=sty["background_top"])
+    rgb = mpl.colors.to_rgb(sty["text_color"])
+    for b in plotter.scalar_bars.values():
+        b.GetTitleTextProperty().SetColor(*rgb)
+        b.GetLabelTextProperty().SetColor(*rgb)
+    if plotter.legend is not None:
+        plotter.legend.GetEntryTextProperty().SetColor(*rgb)
+    if st.get("axes"):
+        plotter.remove_bounds_axes()
+        add_axes(plotter, color=sty["text_color"])
+    pk = st.get("picker")
+    if pk is not None:
+        pk.st["select_color"] = resolve("picking")["select_dark" if dark else "select_color"]
+        for t in (pk.label, pk.panel):
+            t.GetTextProperty().SetColor(*rgb)
+            t.GetTextProperty().SetBackgroundColor(*mpl.colors.to_rgb(sty["background"]))
+        pk.markers()
 
 
 def to_lonlat(plotter, x, y):
@@ -390,7 +445,7 @@ def degrees(v, step, hemi):
     return f"{abs(v):.{d}f}°{hemi[0] if v < 0 else hemi[1]}"
 
 
-def add_graticule(plotter, step=None, lines=6):
+def add_graticule(plotter, step=None, lines=6, color=None):
     """Meridians and parallels on the floor of the events' box, labelled at its south and west edges.
 
     Parameters
@@ -400,6 +455,8 @@ def add_graticule(plotter, step=None, lines=6):
     step : float, optional
         In degrees. Default a round number giving about ``lines`` lines.
     lines : int
+    color : optional
+        Default the scene's ``text_color``.
 
     Returns
     -------
@@ -438,9 +495,10 @@ def add_graticule(plotter, step=None, lines=6):
         at.append(q[0])
     if not pts:
         return step
-    plotter.add_mesh(pv.PolyData(np.vstack(pts), lines=np.concatenate(cells)), color=sty["text_color"],
-                     opacity=0.35, line_width=1, name="graticule", pickable=False, reset_camera=False)
-    plotter.add_point_labels(np.array(at), text, font_size=sty["font_size"], text_color=sty["text_color"],
+    color = color or sty["text_color"]
+    plotter.add_mesh(pv.PolyData(np.vstack(pts), lines=np.concatenate(cells)), color=color,
+                     opacity=0.3, line_width=1, name="graticule", pickable=False, reset_camera=False)
+    plotter.add_point_labels(np.array(at), text, font_size=sty["font_size"], text_color=color,
                              shape=None, show_points=False, always_visible=True, bold=False, name="graticule_labels",
                              pickable=False, reset_camera=False)
     return step

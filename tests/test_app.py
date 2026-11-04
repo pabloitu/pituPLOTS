@@ -263,3 +263,16 @@ def test_years_and_fade():
     t2 = np.array(["2000-01-01", "2005-01-01"], "datetime64[ms]")
     srv2 = build_app(Catalog([0, 1], [0, 1], [1, 1], [1, 2], t2, crs="local"), name=next(names))
     assert srv2.state.t_unit == "d"
+
+
+@app
+def test_dark_toggle():
+    from pituplots.app import build_app
+    from pituplots.style.defaults import resolve
+
+    srv = build_app(mine(), config={"scene": {"dark": True}}, name=next(names))
+    s, p = srv.state, srv.plotter
+    assert s.dark and p._pituplots["look"]["background"] == resolve("scene_dark")["background"]
+    srv.controller.view_update = lambda: None
+    srv.controller.look(False)
+    assert p._pituplots["look"]["background"] == resolve("scene")["background"]

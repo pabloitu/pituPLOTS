@@ -146,3 +146,11 @@ def test_rcparams_untouched():
     before = dict(matplotlib.rcParams)
     plot_catalog(Catalog([1], [1], mag=[3]), coastline=False)
     assert dict(matplotlib.rcParams) == before
+
+
+def test_muted():
+    from pituplots import muted
+
+    c = muted("viridis", 1.0)(np.linspace(0, 1, 5))[:, :3]
+    assert np.allclose(c, c[:, :1]) and "gist_earth_muted" in matplotlib.colormaps
+    assert np.allclose(muted("viridis", 0)(0.3), matplotlib.colormaps["viridis"](0.3))

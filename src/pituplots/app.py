@@ -8,13 +8,30 @@ from pituplots.errors import need
 from pituplots.io.catalogs import load_config, read_catalog
 from pituplots.layers import add_layers
 from pituplots.scene import (Picker, add_section, animate, degrees, full_bounds, on_wheel, plot_catalog_3d,
-                              remove_section, screenshot, show_events, to_lonlat, view_section)
+                              remove_section, screenshot, set_look, show_events, to_lonlat, view_section)
 from pituplots.style.defaults import resolve
 
 CMAPS = ["viridis", "magma_r", "plasma", "cividis", "turbo", "RdYlBu_r", "Spectral_r", "Greys"]
 SIZES = ["magnitude", "true size", "uniform"]
 MODES = ["all", "range", "sliding", "cumulative"]
-VIEWS = {"iso": "mdi-cube-outline", "map": "mdi-map-outline", "ew": "mdi-arrow-left-right", "ns": "mdi-arrow-up-down"}
+VIEWS = {"iso": ("mdi-cube-outline", "oblique"), "map": ("mdi-map-outline", "map view"),
+         "ew": ("mdi-arrow-left-right", "facing E-W"), "ns": ("mdi-arrow-up-down", "facing N-S")}
+ACCENT = "#d62728"
+VUETIFY = {"theme": {"defaultTheme": "light", "themes": {
+    "light": {"colors": {"primary": "#2f5d8a", "secondary": "#5c6b7a", "error": "#d62728", "background": "#f5f6f8",
+                         "surface": "#ffffff"}},
+    "dark": {"colors": {"primary": "#8ab4dc", "secondary": "#a3b1bf", "error": "#ff6b6b", "background": "#14171c",
+                        "surface": "#1d2128"}}}},
+    "defaults": {"VSelect": {"density": "compact", "hideDetails": True, "variant": "outlined"},
+                 "VTextField": {"density": "compact", "hideDetails": True, "variant": "outlined"},
+                 "VSlider": {"density": "compact", "hideDetails": True, "color": "primary"},
+                 "VRangeSlider": {"density": "compact", "hideDetails": True, "color": "primary"},
+                 "VSwitch": {"density": "compact", "hideDetails": True, "color": "primary"},
+                 "VCheckbox": {"density": "compact", "hideDetails": True, "color": "primary"},
+                 "VBtn": {"variant": "tonal"}}}
+CARD = ("background: rgba(var(--v-theme-surface), .92); color: rgb(var(--v-theme-on-surface)); "
+        "border: 1px solid rgba(var(--v-border-color), var(--v-border-opacity)); border-radius: 6px; "
+        "box-shadow: 0 1px 4px rgba(0,0,0,.18); pointer-events: none")
 
 
 def columns(cat):
@@ -57,7 +74,7 @@ def build_app(cat, config=None, name="pituplots", title=None):
     sc = dict(load_config(config).get("scene") or {})
     hover, ids = sc.pop("hover", None), sc.pop("id", None)
     fixed = {k: sc.pop(k) for k in ("unit", "projection") if k in sc}
-    first = {k: sc.pop(k) for k in ("color_by", "z_exag", "true_size", "size_by", "view") if k in sc}
+    first = {k: sc.pop(k) for k in ("color_by", "z_exag", "true_size", "size_by", "view", "dark") if k in sc}
     sc.pop("size", None)
     style = sc
     st = resolve("scene", **style)
@@ -66,7 +83,7 @@ def build_app(cat, config=None, name="pituplots", title=None):
     opts = columns(cat)
     s.update({"options": opts, "cmaps": CMAPS, "sizes": SIZES, "hover": "", "event": [], "event_title": "",
               "flagged": False, "flags": [], "flag_headers": [], "path": "flags.csv", "shot": "scene.png", "page": "scene.html",
-              "message": "", "show_message": False,
+              "message": "", "show_message": False, "dark": bool(first.get("dark", False)), "panel": True,
               "color_by": first.get("color_by", "depth") if first.get("color_by", "depth") in opts else opts[0],
               "cmap": st["cmap"], "opacity": st["opacity"],
               "size_mode": "true size" if first.get("true_size") else
@@ -156,10 +173,10 @@ def build_app(cat, config=None, name="pituplots", title=None):
         h, e = np.histogram(days[np.isfinite(days)], 120, range=tl)
         w, top = 1000, max(h.max(), 1)
         bars = "".join(f'<rect x="{i * w / 120:.1f}" y="{40 - 40 * c / top:.1f}" width="{w / 120 - 1:.1f}" '
-                       f'height="{40 * c / top:.1f}" fill="#7a8aa0"/>' for i, c in enumerate(h) if c)
+                       f'height="{40 * c / top:.1f}" fill="#8593a6"/>' for i, c in enumerate(h) if c)
         x = [(v - tl[0]) / (tl[1] - tl[0] or 1) * w for v in span] if span else None
         box = (f'<rect x="{max(x[0], 0):.1f}" y="0" width="{max(min(x[1], w) - max(x[0], 0), 2):.1f}" height="40" '
-               f'fill="#d62728" fill-opacity="0.18"/>') if x else ""
+               f'fill="{ACCENT}" fill-opacity="0.2"/>') if x else ""
         return f'<svg viewBox="0 0 {w} 40" preserveAspectRatio="none" style="width:100%;height:40px">{bars}{box}</svg>'
 
     def layer(**_):
@@ -194,17 +211,17 @@ def build_app(cat, config=None, name="pituplots", title=None):
                 c = m.lines.reshape(-1, 3)[:, 1:]
                 c = c[:: max(1, len(c) // 4000)]
                 segs += "".join(f"M{a[0]:.5g} {-a[1]:.5g}L{b[0]:.5g} {-b[1]:.5g}" for a, b in m.points[c][:, :, :2])
-        return svg.format(f'<path d="{segs}" stroke="#555" stroke-width="0.8" {line}/>'
-                          f'<path d="{dots}" stroke="#7a8aa0" stroke-width="2" {line}/>')
+        return svg.format(f'<path d="{segs}" stroke="currentColor" stroke-opacity="0.6" stroke-width="0.8" {line}/>'
+                          f'<path d="{dots}" stroke="#8593a6" stroke-width="2" {line}/>')
 
     def minimap(c, a):
         n, t = np.array([np.cos(a), -np.sin(a)]), np.array([np.sin(a), np.cos(a)])
         q = [c + sn * s.sec_width * n + st_ * diag * t for sn, st_ in ((1, 1), (1, -1), (-1, -1), (-1, 1))]
         band = " ".join(f"{x:.5g},{-y:.5g}" for x, y in q)
         e = [c - diag * t, c + diag * t]
-        s.map_sec = svg.format(f'<polygon points="{band}" fill="#d62728" fill-opacity="0.25"/>'
+        s.map_sec = svg.format(f'<polygon points="{band}" fill="{ACCENT}" fill-opacity="0.25"/>'
                                f'<path d="M{e[0][0]:.5g} {-e[0][1]:.5g}L{e[1][0]:.5g} {-e[1][1]:.5g}" '
-                               f'stroke="#d62728" stroke-width="1.5" {line}/>')
+                               f'stroke="{ACCENT}" stroke-width="1.5" {line}/>')
         ll = to_lonlat(p, [c[0]], [c[1]])
         s.sec_label = (f"{degrees(ll[1][0], 0.01, 'SN')} {degrees(ll[0][0], 0.01, 'WE')}, " if ll else "") + \
             f"strike {s.sec_az:.0f}°, ±{s.sec_width:.3g} {s.unit}"
@@ -324,6 +341,11 @@ def build_app(cat, config=None, name="pituplots", title=None):
                 g["actor"].prop.opacity = opacity
         ctrl.view_update()
 
+    @s.change("dark")
+    def look(dark, **_):
+        set_look(p, dark)
+        ctrl.view_update()
+
     def view(v):
         {"iso": p.view_isometric, "map": p.view_xy, "ew": p.view_xz, "ns": p.view_yz}[v]()
         p.camera.parallel_projection = v != "iso"
@@ -383,74 +405,97 @@ def build_app(cat, config=None, name="pituplots", title=None):
         note(f"static scene written to {Path(s.page).resolve()} ({Path(s.page).stat().st_size / 1e6:.1f} MB)")
 
     # layout
-    with SinglePageWithDrawerLayout(server) as layout:
-        layout.title.set_text(title or f"pituPLOTS 3D · {len(cat)} events")
-        with layout.drawer as d:
-            d.width = 290
-            with v3.VContainer(classes="pa-3"):
-                html.Div("Colour", classes="text-subtitle-2 mb-1")
-                v3.VSelect(v_model=("color_by",), items=("options",), label="column", density="compact",
-                           hide_details=True, classes="mb-2")
-                v3.VSelect(v_model=("cmap",), items=("cmaps",), label="colormap", density="compact",
-                           hide_details=True, classes="mb-2")
-                v3.VSlider(v_model=("opacity",), min=0.05, max=1, step=0.05, label="opacity", density="compact",
-                           thumb_label=True, hide_details=True, classes="mb-4")
-                html.Div("Size", classes="text-subtitle-2 mb-1")
-                v3.VSelect(v_model=("size_mode",), items=("sizes",), label="by", density="compact",
-                           hide_details=True, classes="mb-2")
-                v3.VRangeSlider(v_model=("px",), min=1, max=60, step=1, label="pixels", density="compact",
-                                thumb_label=True, hide_details=True, classes="mb-4",
-                                disabled=("size_mode != 'magnitude'",))
-                html.Div("Scene", classes="text-subtitle-2 mb-1")
-                with html.Div(classes="d-flex mb-4"):
-                    for v, icon in VIEWS.items():
-                        v3.VBtn(icon=icon, size="small", variant="tonal", classes="mr-1", title=v,
-                                click=(view, f"['{v}']"))
-                html.Div("Filters", classes="text-subtitle-2 mb-1")
-                html.Div("{{ shown }}", classes="text-caption mb-1")
-                v3.VRangeSlider(v_model=("mag_range",), min=("mag_lim[0]",), max=("mag_lim[1]",), step=0.1,
-                                label="mag", density="compact", thumb_label=True, hide_details=True,
-                                v_if=("has_mag",), classes="mb-2")
-                v3.VSelect(v_model=("cat_col",), items=("cat_cols",), label="category", density="compact",
-                           hide_details=True, v_if=("cat_cols.length",), classes="mb-1")
-                with v3.VChipGroup(v_model=("cat_keep",), multiple=True, filter=True, column=True):
-                    v3.VChip("{{ v }}", v_for="v in cat_values", key="v", value=("v",), size="x-small", label=True)
-                v3.VSwitch(v_model=("flagged_only",), label="flagged only", density="compact", hide_details=True,
-                           color="error")
-                v3.VTextField(v_model=("search",), label="find id", density="compact", hide_details=True,
-                              append_inner_icon="mdi-magnify", click_appendInner=search,
-                              __events=[("keydown_enter", "keydown.enter")], keydown_enter=search, classes="mb-4")
-                html.Div("Layers", classes="text-subtitle-2 mb-1", v_if=("layer_names.length",))
-                for i, ln in enumerate(names):
-                    with html.Div(classes="d-flex align-center", style="gap: 4px"):
-                        v3.VCheckbox(v_model=(f"lv{i}",), label=ln, density="compact", hide_details=True,
-                                     style="flex: 0 0 125px")
-                        v3.VSlider(v_model=(f"lo{i}",), min=0.05, max=1, step=0.05, density="compact",
-                                   hide_details=True, disabled=(f"!lv{i}",))
-                html.Div(classes="mb-4")
-                html.Div("Section", classes="text-subtitle-2 mb-1")
-                v3.VSwitch(v_model=("sec_on",), label="vertical section", density="compact", hide_details=True,
-                           color="primary")
-                v3.VSlider(v_model=("sec_az",), min=0, max=180, step=1, label="strike", density="compact",
-                           thumb_label=True, hide_details=True, disabled=("!sec_on",))
-                v3.VSlider(v_model=("sec_pos",), min=("-sec_lim",), max=("sec_lim",), step=("sec_step",),
-                           label="offset", density="compact", hide_details=True, disabled=("!sec_on",))
-                v3.VSlider(v_model=("sec_width",), min=("sec_step",), max=("sec_wmax",), step=("sec_step",),
-                           label="± width", density="compact", hide_details=True, disabled=("!sec_on",))
-                with html.Div(classes="d-flex align-center mb-4", style="gap: 8px"):
-                    html.Div("{{ sec_pos.toFixed(1) }} ± {{ sec_width.toFixed(1) }} {{ unit }}",
-                             classes="text-caption")
-                    v3.VBtn(icon="mdi-chevron-left", size="small", variant="tonal", click=(step, "[-1]"),
-                            disabled=("!sec_on",), title="previous slab ([ or Ctrl + wheel)")
-                    v3.VBtn(icon="mdi-chevron-right", size="small", variant="tonal", click=(step, "[1]"),
-                            disabled=("!sec_on",), title="next slab (] or Ctrl + wheel)")
-                    v3.VBtn("face on", size="small", variant="tonal", click=face, disabled=("!sec_on",))
-                v3.VTextField(v_model=("shot",), label="screenshot", density="compact", hide_details=True,
-                              append_inner_icon="mdi-camera", click_appendInner=shot, classes="mb-2")
-                v3.VTextField(v_model=("page",), label="static HTML", density="compact", hide_details=True,
-                              append_inner_icon="mdi-download", click_appendInner=page)
+    def head(text, icon):
+        with html.Div(classes="d-flex align-center text-overline text-medium-emphasis mt-3 mb-1",
+                      style="line-height: 1.6"):
+            v3.VIcon(icon, size="small", classes="mr-2")
+            html.Span(text)
 
-        with layout.content, html.Div(classes="d-flex", style="height: calc(100vh - 64px)"):
+    def value(text):
+        with v3.Template(v_slot_append=True):
+            html.Span(text, classes="text-caption text-medium-emphasis", style="min-width: 44px; text-align: right")
+
+    with SinglePageWithDrawerLayout(server, theme=("dark ? 'dark' : 'light'",), vuetify_config=VUETIFY) as layout:
+        layout.footer.hide()
+        layout.toolbar.density = "compact"
+        layout.toolbar.elevation = 0
+        layout.toolbar.border = "b"
+        layout.title.set_text(title or f"pituPLOTS 3D · {len(cat)} events")
+        layout.title.classes = "text-subtitle-1"
+        with layout.toolbar:
+            html.Div("{{ shown }}", classes="text-caption text-medium-emphasis mr-4")
+            v3.VBtn(icon="mdi-camera-outline", variant="text", size="small", click=shot, title="screenshot")
+            v3.VBtn(icon=("dark ? 'mdi-weather-sunny' : 'mdi-weather-night'",), variant="text", size="small",
+                    click="dark = !dark", title="light or dark")
+            v3.VBtn(icon="mdi-dock-right", variant="text", size="small", click="panel = !panel",
+                    title="event panel", classes="mr-1")
+            v3.VProgressLinear(indeterminate=True, absolute=True, location="bottom", color="primary", height=2,
+                               active=("!!trame__busy",))
+        with layout.drawer as d:
+            d.width = 300
+            d.border = "e"
+            with html.Div(classes="px-4 pb-4"):
+                head("Colour", "mdi-palette-outline")
+                v3.VSelect(v_model=("color_by",), items=("options",), label="column", classes="mb-2")
+                v3.VSelect(v_model=("cmap",), items=("cmaps",), label="colormap", classes="mb-1")
+                with v3.VSlider(v_model=("opacity",), min=0.05, max=1, step=0.05, prepend_icon="mdi-circle-opacity"):
+                    value("{{ opacity.toFixed(2) }}")
+                head("Size", "mdi-resize")
+                v3.VSelect(v_model=("size_mode",), items=("sizes",), label="by", classes="mb-1")
+                with v3.VRangeSlider(v_model=("px",), min=1, max=60, step=1, prepend_icon="mdi-arrow-expand-horizontal",
+                                     disabled=("size_mode != 'magnitude'",)):
+                    value("{{ px[0] }}–{{ px[1] }} px")
+                head("View", "mdi-axis-arrow")
+                with html.Div(classes="d-flex mb-1", style="gap: 6px"):
+                    for v, (icon, tip) in VIEWS.items():
+                        v3.VBtn(icon=icon, size="small", rounded="lg", title=tip, click=(view, f"['{v}']"))
+                head("Filters", "mdi-filter-variant")
+                with v3.VRangeSlider(v_model=("mag_range",), min=("mag_lim[0]",), max=("mag_lim[1]",), step=0.1,
+                                     prepend_icon="mdi-chart-bell-curve", v_if=("has_mag",), title="magnitude"):
+                    value("M {{ mag_range[0].toFixed(1) }}–{{ mag_range[1].toFixed(1) }}")
+                v3.VSelect(v_model=("cat_col",), items=("cat_cols",), label="category", v_if=("cat_cols.length",),
+                           classes="mt-2 mb-1")
+                with v3.VChipGroup(v_model=("cat_keep",), multiple=True, filter=True, column=True,
+                                   selected_class="text-primary"):
+                    v3.VChip("{{ v }}", v_for="v in cat_values", key="v", value=("v",), size="x-small", label=True)
+                v3.VSwitch(v_model=("flagged_only",), label="flagged only", color="error")
+                v3.VTextField(v_model=("search",), label="find id", prepend_inner_icon="mdi-magnify",
+                              __events=[("keydown_enter", "keydown.enter")], keydown_enter=search,
+                              append_inner_icon="mdi-arrow-right", click_appendInner=search)
+                with html.Div(v_if=("layer_names.length",)):
+                    head("Layers", "mdi-layers-outline")
+                    for i, ln in enumerate(names):
+                        with html.Div(classes="d-flex align-center", style="gap: 4px"):
+                            v3.VCheckbox(v_model=(f"lv{i}",), label=ln, style="flex: 0 0 130px; min-width: 0",
+                                         title=ln)
+                            v3.VSlider(v_model=(f"lo{i}",), min=0.05, max=1, step=0.05, disabled=(f"!lv{i}",),
+                                       title="opacity")
+                head("Section", "mdi-box-cutter")
+                v3.VSwitch(v_model=("sec_on",), label="vertical section", color="error")
+                with html.Div(v_show=("sec_on",)):
+                    with v3.VSlider(v_model=("sec_az",), min=0, max=180, step=1, prepend_icon="mdi-compass-outline",
+                                    title="strike"):
+                        value("{{ sec_az.toFixed(0) }}°")
+                    with v3.VSlider(v_model=("sec_pos",), min=("-sec_lim",), max=("sec_lim",), step=("sec_step",),
+                                    prepend_icon="mdi-arrow-split-vertical", title="offset"):
+                        value("{{ sec_pos.toFixed(1) }}")
+                    with v3.VSlider(v_model=("sec_width",), min=("sec_step",), max=("sec_wmax",), step=("sec_step",),
+                                    prepend_icon="mdi-arrow-expand-horizontal", title="half width"):
+                        value("±{{ sec_width.toFixed(1) }}")
+                    with html.Div(classes="d-flex align-center mt-1", style="gap: 6px"):
+                        v3.VBtn(icon="mdi-chevron-left", size="small", click=(step, "[-1]"),
+                                title="previous slab ([ or Ctrl + wheel)")
+                        v3.VBtn(icon="mdi-chevron-right", size="small", click=(step, "[1]"),
+                                title="next slab (] or Ctrl + wheel)")
+                        v3.VBtn("face on", size="small", prepend_icon="mdi-eye-outline", click=face)
+                        html.Span("{{ unit }}", classes="text-caption text-medium-emphasis")
+                head("Export", "mdi-export-variant")
+                v3.VTextField(v_model=("shot",), label="screenshot", append_inner_icon="mdi-camera-outline",
+                              click_appendInner=shot, classes="mb-2")
+                v3.VTextField(v_model=("page",), label="static HTML", append_inner_icon="mdi-download",
+                              click_appendInner=page)
+
+        with layout.content, html.Div(classes="d-flex", style="height: calc(100vh - 48px)"):
             with html.Div(classes="d-flex flex-column", style="flex: 1 1 0; min-width: 0"):
                 with html.Div(style="position: relative; flex: 1 1 0; min-height: 0"):
                     rv = vtkw.VtkRemoteView(
@@ -460,65 +505,73 @@ def build_app(cat, config=None, name="pituplots", title=None):
                         MouseMove=(move, "[$event.position]"), LeftButtonPress=(press, "[$event.position]"),
                         LeftButtonRelease=(release, "[$event.position]"), KeyPress=(key, "[$event.key]"))
                     ctrl.view_update = rv.update
-                    with html.Div(v_show=("sec_on",), style=f"position:absolute; left:8px; bottom:8px; width:{mw}px; "
-                                  "background:rgba(255,255,255,.88); border:1px solid #bbb; border-radius:4px; "
-                                  "padding:3px; pointer-events:none"):
+                    with html.Div(v_show=("sec_on",), style=f"position:absolute; left:10px; bottom:10px; width:{mw}px; "
+                                  f"padding:4px; {CARD}"):
                         with html.Div(style=f"position:relative; height:{mh}px"):
                             html.Div(v_html=("map_bg",), style="position:absolute; inset:0")
                             html.Div(v_html=("map_sec",), style="position:absolute; inset:0")
-                        html.Div("{{ sec_label }}", style="font-size:10px; color:#333")
+                        html.Div("{{ sec_label }}", style="font-size:10px; opacity:.8")
                     html.Pre("{{ hover }}", v_show=("hover",),
-                             style="position:absolute; top:8px; right:8px; margin:0; padding:4px 8px; "
-                                   "background:rgba(255,255,255,.9); font-size:12px; pointer-events:none")
-                with html.Div(v_if=("has_time",), classes="px-3 pt-1 pb-2", style="border-top: 1px solid #ddd"):
+                             style=f"position:absolute; top:10px; right:10px; margin:0; padding:6px 10px; "
+                                   f"font-size:12px; line-height:1.35; {CARD}")
+                with v3.VSheet(v_if=("has_time",), classes="px-4 pt-2 pb-2", border="t"):
                     html.Div(v_html=("hist",))
                     v3.VRangeSlider(v_model=("t_range",), min=("t_lim[0]",), max=("t_lim[1]",), step=1,
-                                    v_if=("t_mode == 'range'",), density="compact", hide_details=True)
+                                    v_if=("t_mode == 'range'",))
                     v3.VSlider(v_model=("t_end",), min=("t_lim[0]",), max=("t_lim[1]",), step=1,
-                               v_if=("t_mode == 'sliding' || t_mode == 'cumulative'",), density="compact",
-                               hide_details=True)
-                    with html.Div(classes="d-flex flex-wrap align-center", style="gap: 6px"):
-                        for m in MODES:
-                            v3.VBtn(m, size="small", click=f"t_mode = '{m}'", color="primary",
-                                    variant=(f"t_mode == '{m}' ? 'flat' : 'outlined'",))
-                        v3.VBtn(icon=("playing ? 'mdi-pause' : 'mdi-play'",), size="small", variant="tonal",
-                                click=play)
-                        v3.VCheckbox(v_model=("t_fade",), label="fade", density="compact", hide_details=True,
-                                     disabled=("t_mode != 'sliding' && t_mode != 'cumulative'",),
-                                     style="flex: 0 0 auto")
+                               v_if=("t_mode == 'sliding' || t_mode == 'cumulative'",))
+                    with html.Div(classes="d-flex flex-wrap align-center mt-1", style="gap: 8px"):
+                        with v3.VBtnToggle(v_model=("t_mode",), density="compact", variant="outlined", divided=True,
+                                           mandatory=True, color="primary"):
+                            for m in MODES:
+                                v3.VBtn(m, value=m, size="small")
+                        v3.VBtn(icon=("playing ? 'mdi-pause' : 'mdi-play'",), size="small", click=play,
+                                color="primary", title="play")
+                        v3.VCheckbox(v_model=("t_fade",), label="fade", style="flex: 0 0 auto",
+                                     disabled=("t_mode != 'sliding' && t_mode != 'cumulative'",))
                         v3.VTextField(v_model_number=("t_len",), type="number", label=("`window (${t_unit})`",),
-                                      density="compact", hide_details=True, style="max-width: 105px",
-                                      disabled=("t_mode != 'sliding'",))
+                                      style="max-width: 110px", disabled=("t_mode != 'sliding'",))
                         v3.VTextField(v_model_number=("t_step",), type="number", label=("`step (${t_unit})`",),
-                                      density="compact", hide_details=True, style="max-width: 90px")
-                        html.Div("{{ t_label }}", classes="text-caption")
-                        v3.VTextField(v_model=("movie",), label="movie", density="compact", hide_details=True,
-                                      append_inner_icon="mdi-movie-open", click_appendInner=movie,
-                                      style="max-width: 180px")
-            with v3.VSheet(classes="pa-3 overflow-y-auto", border="s", style="flex: 0 0 330px"):
-                html.Div("{{ event_title || 'Click an event' }}", classes="text-subtitle-2 mb-1")
-                with html.Table(style="font-size:12px; width:100%", v_show=("event.length",)):
+                                      style="max-width: 95px")
+                        v3.VTextField(v_model=("movie",), label="movie", append_inner_icon="mdi-movie-open-outline",
+                                      click_appendInner=movie, style="max-width: 180px")
+                        v3.VSpacer()
+                        html.Div("{{ t_label }}", classes="text-caption text-medium-emphasis")
+            with v3.VSheet(v_show=("panel",), classes="pa-4 overflow-y-auto", border="s",
+                           style="flex: 0 0 320px"):
+                html.Div("{{ event_title || 'Event' }}", classes="text-subtitle-2 mb-1")
+                html.Div("Click an event to see its fields; space flags the event under the cursor.",
+                         v_show=("!event.length",), classes="text-caption text-medium-emphasis")
+                with html.Table(style="font-size:12px; width:100%; border-collapse:collapse", v_show=("event.length",)):
                     with html.Tr(v_for="(row, i) in event", key="i"):
-                        html.Td("{{ row[0] }}", style="color:#666; padding-right:8px; white-space:nowrap")
-                        html.Td("{{ row[1] }}", style="word-break:break-all")
+                        html.Td("{{ row[0] }}", classes="text-medium-emphasis",
+                                style="padding:2px 10px 2px 0; white-space:nowrap; vertical-align:top")
+                        html.Td("{{ row[1] }}", style="padding:2px 0; word-break:break-all")
                 v3.VBtn("{{ flagged ? 'Unflag' : 'Flag for review' }}", v_show=("event.length",),
-                        color=("flagged ? 'grey' : 'error'",), size="small", classes="my-2", click=(toggle, "[]"))
-                v3.VDivider(classes="my-2")
-                html.Div("Flags ({{ flags.length }})", classes="text-subtitle-2 mb-1")
+                        prepend_icon=("flagged ? 'mdi-flag-off-outline' : 'mdi-flag-outline'",),
+                        color="error", variant=("flagged ? 'outlined' : 'flat'",), size="small", classes="my-3",
+                        click=(toggle, "[]"))
+                v3.VDivider(classes="my-3")
+                with html.Div(classes="d-flex align-center mb-1"):
+                    html.Div("Flags", classes="text-subtitle-2")
+                    v3.VChip("{{ flags.length }}", size="x-small", color="error", classes="ml-2")
+                html.Div("No flags yet.", v_show=("!flags.length",), classes="text-caption text-medium-emphasis")
                 v3.VDataTable(headers=("flag_headers",), items=("flags",), density="compact", items_per_page=10,
-                              style="font-size:11px")
-                v3.VTextField(v_model=("path",), label="flags file", density="compact", hide_details=True,
-                              classes="mt-2")
-                with html.Div(classes="d-flex mt-2"):
-                    v3.VBtn("Export CSV", size="small", variant="tonal", click=export, classes="mr-2")
-                    v3.VBtn("Clear", size="small", variant="text", click=clear)
+                              v_show=("flags.length",), style="font-size:11px", classes="bg-transparent")
+                v3.VTextField(v_model=("path",), label="flags file", classes="mt-3")
+                with html.Div(classes="d-flex mt-2", style="gap: 8px"):
+                    v3.VBtn("Export CSV", size="small", prepend_icon="mdi-download", click=export,
+                            disabled=("!flags.length",))
+                    v3.VBtn("Clear", size="small", variant="text", click=clear, disabled=("!flags.length",))
             v3.VSnackbar("{{ message }}", v_model=("show_message",), timeout=4000)
     s.update({"map_bg": background(), "map_sec": "", "sec_label": ""})
     categories(s.cat_col)
+    if s.dark:
+        set_look(p, True)
     apply(False)
     ctrl.on_server_ready.add(lambda **_: ctrl.view_update())
     ctrl.draw, ctrl.select, ctrl.toggle, ctrl.apply, ctrl.search = draw, event, toggle, apply, search
-    ctrl.face, ctrl.cut, ctrl.layer, ctrl.step, ctrl.move = face, section, layer, step, move
+    ctrl.face, ctrl.cut, ctrl.layer, ctrl.step, ctrl.move, ctrl.look = face, section, layer, step, move, look
     return server
 
 
