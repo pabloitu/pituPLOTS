@@ -142,6 +142,29 @@ Style
 .. autofunction:: pituplots.muted
 .. autofunction:: pituplots.class_breaks
 
+Palettes
+--------
+
+Colormaps registered as ``pitu.<name>`` (and ``_r``), tested on rasters over a basemap, catalog points, bars
+and lines, under normal vision and simulated colour-vision deficiency. Sequential and point maps run light to
+dark. ``source(name)`` gives the reference to cite.
+
+=============  ==========================================================================================
+sequential     devon, oslo, ice, hcl_glacier, hcl_moss, hcl_warm, acton, hcl_dusk (and matplotlib magma)
+points         lipari, thermal, hawaii, pt_coral, pt_forest, pt_sea; use with ``depth_classes``
+diverging      balance, sunset, hcl_div, hcl_div_muted, hcl_teal_orange (and matplotlib coolwarm)
+rainbow        tol_rainbow, roma, batlow, hcl_spectral
+categorical    petroff10, tol_muted (on a basemap); dark2, set2, tableau10, glasbey_dark, hcl_calm (bars
+               and lines on white; only hcl_calm is colour-blind safe, pair the others with dashes)
+=============  ==========================================================================================
+
+.. autofunction:: pituplots.palette
+.. autofunction:: pituplots.palettes
+.. autofunction:: pituplots.colormaps
+.. autofunction:: pituplots.depth_classes
+.. autofunction:: pituplots.centre_alpha
+.. autofunction:: pituplots.style.palettes.source
+
 Readers
 -------
 

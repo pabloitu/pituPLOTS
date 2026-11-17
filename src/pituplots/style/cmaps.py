@@ -24,6 +24,13 @@ def alpha_cmap(cmap, alpha_exp):
     return ListedColormap(c, name=f"{cmap.name}_alpha")
 
 
+def no_bad(cmap):
+    """Copy of a colormap whose no-data colour is transparent (Tol's maps, for one, use opaque white)."""
+    c = (matplotlib.colormaps[cmap] if isinstance(cmap, str) else cmap).copy()
+    c.set_bad((0, 0, 0, 0))
+    return c
+
+
 def discrete_cmap(name, levels):
     """Listed colormap and matching norm for non-uniform levels.
 

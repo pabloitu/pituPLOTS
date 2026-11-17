@@ -7,6 +7,9 @@ from pituplots.elements import add_colorbar, add_size_legend
 from pituplots.io.containers import ALIASES, Catalog, find_column
 from pituplots.maps import get_ax, native
 from pituplots.style.defaults import ZORDER, resolve
+from pituplots.style.palettes import MARKERS, OTHER, palette
+
+NEUTRAL = {"other", "others", "unclassified", "unknown", "unresolved", "excluded"}
 
 
 def size_by_value(values, size=6, max_size=220, power=4, min_val=None, max_val=None):
@@ -76,13 +79,15 @@ def draw_events(ax, x, y, s, st, color_by=None, hollow=None, **kw):
     """Scatter with a uniform, numeric or categorical colour. Returns the numeric mappable."""
     edge, face = st.pop("edgecolor"), st.pop("color")
     alpha, colors = st.pop("alpha", None), st.pop("colors", None)
+    markers = st.pop("markers", None)
     cmap, norm = st.pop("cmap", None), st.pop("norm", None)
     vmin, vmax = st.pop("vmin", None), st.pop("vmax", None)
     z = st.pop("zorder", ZORDER["catalogs"])
     base = {"alpha": alpha, "zorder": z, **kw, **st}
     hollow = np.zeros(x.shape, bool) if hollow is None else hollow
 
-    def scatter(m, **c):
+    def scatter(m, marker=None, **c):
+        b = {**base, "marker": marker} if marker is not None else base
         for sel, h in ((m & ~hollow, False), (m & hollow, True)):
             if not sel.any():
                 continue
@@ -97,7 +102,7 @@ def draw_events(ax, x, y, s, st, color_by=None, hollow=None, **kw):
                 a.update(cmap=cmap, norm=norm)
                 if norm is None:
                     a.update(vmin=vmin, vmax=vmax)
-            yield ax.scatter(x[sel], y[sel], s=s[sel], **a, **base)
+            yield ax.scatter(x[sel], y[sel], s=s[sel], **a, **b)
 
     if color_by is None:
         for _ in scatter(np.ones(x.shape, bool)):
@@ -110,11 +115,20 @@ def draw_events(ax, x, y, s, st, color_by=None, hollow=None, **kw):
         ms = list(scatter(np.ones(x.shape, bool), c=v.astype(float)))
         return ms[0] if ms else None
     base.pop("label", None)
-    for i, k in enumerate(pd.unique(v)):
+    ks = pd.unique(v)
+    if isinstance(colors, str):
+        ks = pd.Series(v).value_counts(sort=True, dropna=False).index.to_numpy()
+        named = [k for k in ks if str(k).lower() not in NEUTRAL]
+        colors = {**dict(zip(named, palette(colors, len(named)))), **{k: OTHER for k in ks if k not in named}}
+    if markers is True:
+        markers = dict(zip(ks, MARKERS * (len(ks) // len(MARKERS) + 1)))
+    for i, k in enumerate(ks):
         c = (colors or {}).get(k, f"C{i}")
-        for _ in scatter(v == k, color=c):
+        mk = (markers or {}).get(k, base.get("marker"))
+        for _ in scatter(v == k, marker=mk, color=c):
             pass
-        ax.scatter([], [], s=30, color=c, edgecolors=edge, alpha=alpha, label=str(k), zorder=z)
+        ax.scatter([], [], s=30, color=c, edgecolors=edge, alpha=alpha, label=str(k), zorder=z,
+                   **({"marker": mk} if mk is not None else {}))
     return None
 
 
@@ -129,8 +143,13 @@ def plot_catalog(data, ax=None, color_by=None, cmap=None, sizer=None, mag_ticks=
         A map is built if missing, with the keywords of ``make_map``.
     color_by : str or array_like, optional
         Column name or array. Numeric values use ``cmap`` and get a colorbar;
-        others get one colour per category, set with ``colors={name: color}``,
-        and a legend.
+        others get one colour per category, set with ``colors={name: color}``
+        or a palette name (``colors="petroff10"``, see ``palettes()``; a
+        palette's first colours go to the most frequent categories, and one
+        called "other", "unclassified", "unknown" or similar gets neutral
+        grey), and a legend. ``markers=True`` (or ``{name: marker}``) also
+        gives each category its own marker shape, a second cue for
+        colour-blind readers.
     cmap : str or Colormap, optional
     sizer : callable, optional
         Maps magnitudes to marker areas, e.g. ``partial(size_by_value,
@@ -138,10 +157,10 @@ def plot_catalog(data, ax=None, color_by=None, cmap=None, sizer=None, mag_ticks=
     mag_ticks : int or sequence, optional
         Size legend entries, or how many. Default 4.
     **kw
-        Style: ``color``, ``edgecolor``, ``alpha``, ``size``, ``max_size``,
-        ``power``, ``min_val``, ``max_val``, ``legend``, ``legend_loc``,
-        ``legend_title``, ``colorbar``, ``clabel``, ``title``, ``zorder``. The
-        rest passes to ``scatter``.
+        Style: ``color``, ``colors``, ``markers``, ``edgecolor``, ``alpha``,
+        ``size``, ``max_size``, ``power``, ``min_val``, ``max_val``,
+        ``legend``, ``legend_loc``, ``legend_title``, ``colorbar``,
+        ``clabel``, ``title``, ``zorder``. The rest passes to ``scatter``.
 
     Returns
     -------

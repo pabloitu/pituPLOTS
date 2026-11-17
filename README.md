@@ -134,6 +134,26 @@ style:
 Themes use the Ubuntu font when it is installed and DejaVu Sans otherwise.
 Nothing changes rcParams except `use_theme` and `theme`.
 
+## Colours
+
+Colormaps chosen to stay readable for colour-blind readers and over a basemap
+are registered as `pitu.<name>`, light to dark, with no extra dependency:
+
+```python
+from pituplots import colormaps, depth_classes, palette, plot_catalog, plot_grid
+
+colormaps("sequential")       # also "points", "diverging", "rainbow"
+plot_grid(depth, cmap="pitu.hcl_warm", alpha=0.7)
+plot_grid(anomaly, cmap="pitu.balance", alpha="centre")      # values near 0 show the basemap
+cmap, norm = depth_classes("pitu.pt_coral")                  # 0/20/40/70/120/200/300 km
+plot_catalog(cat, color_by="depth", cmap=cmap, norm=norm)
+plot_catalog(cat, color_by="class", colors="tol_muted", markers=True)
+ax.plot(x, y, color=palette("hcl_calm")[0])
+```
+
+No-data cells are always transparent. `pituplots.style.palettes.source(name)`
+gives the reference to cite for each colormap and palette.
+
 ## Install
 
 Requires Python 3.10 or newer, matplotlib 3.8 or newer and cartopy 0.23 or newer.
