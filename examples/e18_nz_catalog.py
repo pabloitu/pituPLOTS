@@ -3,7 +3,7 @@ E18. New Zealand catalog, sections and statistics
 =================================================
 
 The NZ catalog (32,296 events, Mw >= 3.5, 1460-2020) since 1990, coloured by
-depth on a map with the CSEP region, two depth sections across the Hikurangi
+depth on a map with the testing region, two depth sections across the Hikurangi
 slab on the same colour and size scales, and its FMD, magnitude against time,
 cumulative counts and b-value stability. Settings are in ``e18_nz_catalog.yaml``,
 or a YAML path given as the first argument.
@@ -25,7 +25,7 @@ from pituplots.stats import mc_maxc, plot_b_stability, plot_cumulative, plot_fmd
 
 here = Path(__file__).parent
 cfg = yaml.safe_load(Path(sys.argv[1] if len(sys.argv) > 1 else here / "e18_nz_catalog.yaml").read_text())
-data = Path(os.environ["PITUPLOTS_DATA"])
+data = Path(os.environ.get("PITUPLOTS_DATA", here / "data"))
 out = Path(os.environ.get("PITUPLOTS_OUT", here / "output"))
 out.mkdir(parents=True, exist_ok=True)
 

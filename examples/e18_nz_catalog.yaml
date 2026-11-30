@@ -1,6 +1,6 @@
-# NZ catalog, 1460-2020, Mw >= 3.5 (nonpoisson_nz_src)
-catalog: nonpoisson_nz_src/data/catalogs/cat_nz.csv
-region: pycsep/csep/artifacts/Regions/nz.testing.nodes.dat
+# NZ catalog, 1460-2020, Mw >= 3.5
+catalog: events_dateline.csv
+region: region_nodes.dat
 theme: report
 start: "1990-01-01"
 
