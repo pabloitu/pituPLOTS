@@ -198,3 +198,21 @@ def test_baseline_disagg(data):
         for x in list(ax.texts):
             x.remove()
     return fig
+
+
+@image
+def test_baseline_uhs(data):
+    pytest.importorskip("h5py")
+    import matplotlib.pyplot as plt
+
+    from pituplots.io import read_datastore
+    from pituplots.stats import plot_uhs
+
+    oq = read_datastore(data / "uhs/datastore.hdf5")
+    fig = plt.figure(figsize=(8, 3.5))
+    plot_uhs(oq, ax=fig.add_axes([0.07, 0.12, 0.4, 0.8]))
+    plot_uhs(oq, ax=fig.add_axes([0.56, 0.12, 0.4, 0.8]), poes=[0.1], xscale="log")
+    for ax in fig.axes:
+        ax.get_legend().remove()
+        ax.set(xlabel="", ylabel="", title="")
+    return fig

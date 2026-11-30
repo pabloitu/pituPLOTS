@@ -100,6 +100,7 @@
   "new_zealand/nz_testing.shx": "dc05e01e6e8acf2a597a2c0fda0143499efedc8ce18d77ba86053da0ef76acb7",
   "nrml/complex.xml": "41fcad8a34b83f1e04d536d88b75008aafe44fd39a83108d88ccfdab465a6080",
   "nrml/simple.xml": "7782373c95f68c5246f64b2f5d66a22ce8c10dc98302c62d88ca859e4f3acac4",
-  "regions/iceland_region.npy": "19c86f0326ca1e1d36d07d53af72c792c544f006d5e838aa48334cb4464067a2"
+  "regions/iceland_region.npy": "19c86f0326ca1e1d36d07d53af72c792c544f006d5e838aa48334cb4464067a2",
+  "uhs/datastore.hdf5": "912f813996285cd872b9b2a726485c0c75035e3ae3cd5e29d350c6f485745690"
  }
 }

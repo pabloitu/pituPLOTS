@@ -71,6 +71,7 @@ Statistics
 .. autofunction:: pituplots.stats.plot_magnitude_time
 .. autofunction:: pituplots.stats.plot_cumulative
 .. autofunction:: pituplots.stats.plot_curves
+.. autofunction:: pituplots.stats.plot_uhs
 .. autofunction:: pituplots.stats.plot_disagg_mr
 .. autofunction:: pituplots.stats.plot_disagg_eps
 .. autofunction:: pituplots.stats.plot_disagg_trt

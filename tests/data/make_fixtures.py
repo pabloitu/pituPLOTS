@@ -9,7 +9,7 @@ so a rerun leaves git clean unless a source changed.
 grid_capped.csv (F10) is outside refs/data. It is read from $PITUPLOTS_DATA when
 set, and the committed subset is kept otherwise. So is disagg/, read from an
 OpenQuake datastore in $OQ_DATA (default ~/oqdata) and its CSV exports under
-$PITUPLOTS_DATA.
+$PITUPLOTS_DATA, and uhs/, read from a datastore in $OQ_DATA.
 """
 import argparse
 import hashlib
@@ -267,6 +267,32 @@ def cut_disagg(src, dst, sites, kinds, names=None):
         o["hmap3"] = f["hmap3"][:][sites]
 
 
+def cut_curves(src, dst, sites, names=None):
+    with h5py.File(src) as f, h5py.File(dst, "w", track_order=True) as o:
+        op = json.loads(f["oqparam"][()])
+        o["oqparam"] = json.dumps({k: op[k] for k in ("hazard_imtls", "investigation_time") if k in op})
+        sc = o.create_group("sitecol")
+        sc["sids"] = np.arange(len(sites), dtype=f["sitecol/sids"].dtype)
+        for k in ("lon", "lat"):
+            sc[k] = f[f"sitecol/{k}"][:][sites]
+        if names is not None:
+            sc["custom_site_id"] = np.array([n.encode() for n in names])
+        o.create_dataset("hcurves-stats", data=f["hcurves-stats"][:][sites], compression="gzip", compression_opts=9,
+                         shuffle=True)
+        o["hcurves-stats"].attrs["json"] = re.sub(r'"site_id": \d+', f'"site_id": {len(sites)}',
+                                                  f["hcurves-stats"].attrs["json"])
+
+
+def uhs():
+    # mean curves of 6 IMTs at 2 sites of a 14-site job; kept when the source is missing
+    ds = Path(os.environ.get("OQ_DATA", Path.home() / "oqdata")) / "calc_454.hdf5"
+    if not ds.exists():
+        return False
+    (OUT / "uhs").mkdir(exist_ok=True)
+    cut_curves(ds, OUT / "uhs/datastore.hdf5", [4, 9])
+    return True
+
+
 def disagg(ext):
     # 2 sites of a 10-site job, its datastore and CSV exports (zero rows dropped); kept when the source is missing
     ds = Path(os.environ.get("OQ_DATA", Path.home() / "oqdata")) / "calc_152.hdf5"
@@ -295,7 +321,7 @@ def main():
 
     capped = OUT / "chile/grid_capped.csv"
     kept = capped.read_bytes() if capped.exists() else None
-    old = {p.name: p.read_bytes() for p in (OUT / "disagg").glob("*")} if (OUT / "disagg").exists() else {}
+    old = {f"{d}/{p.name}": p.read_bytes() for d in ("disagg", "uhs") for p in (OUT / d).glob("*")}
     for p in OUT.iterdir():
         if p.is_dir() and p.name != "__pycache__":
             shutil.rmtree(p)
@@ -307,10 +333,11 @@ def main():
     basemaps(a.refs)
     if kept is not None and not capped.exists():
         capped.write_bytes(kept)
-    if not disagg(ext) and old:
-        (OUT / "disagg").mkdir()
-        for k, v in old.items():
-            (OUT / "disagg" / k).write_bytes(v)
+    made = {"disagg": disagg(ext), "uhs": uhs()}
+    for k, v in old.items():
+        if not made[k.split("/")[0]]:
+            (OUT / k).parent.mkdir(exist_ok=True)
+            (OUT / k).write_bytes(v)
     ne = natural_earth()
 
     files = sorted(p for p in OUT.rglob("*") if p.is_file() and p.parent != OUT

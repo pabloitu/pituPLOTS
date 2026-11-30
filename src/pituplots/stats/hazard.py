@@ -1,7 +1,11 @@
+import re
+import warnings
+
 import numpy as np
 from matplotlib.patches import Patch
 from matplotlib.transforms import blended_transform_factory
 
+from pituplots.errors import PituplotsWarning
 from pituplots.io.oq import OQResults, wquantile
 from pituplots.stats.catalogs import new_axes
 from pituplots.style.axes import darkgrid
@@ -9,18 +13,21 @@ from pituplots.style.defaults import resolve
 
 
 def site_index(oq, site):
+    s = getattr(oq, "sites", oq)
     if isinstance(site, str):
-        if oq.sites.names is None or site not in oq.sites.names:
+        if s.names is None or site not in s.names:
             raise ValueError(f"no site named {site!r}")
-        return int(np.flatnonzero(oq.sites.names == site)[0])
+        return int(np.flatnonzero(s.names == site)[0])
     if site is None:
-        if oq.sites.lon.size > 1:
-            raise ValueError(f"{oq.sites.lon.size} sites: choose one with site=index or site=(lon, lat)")
+        if s.lon.size > 1:
+            raise ValueError(f"{s.lon.size} sites: choose one with site=index or site=(lon, lat)")
         return 0
     if np.ndim(site) == 0:
+        if not -s.lon.size <= int(site) < s.lon.size:
+            raise ValueError(f"site {site} out of range, {s.lon.size} sites")
         return int(site)
     lon, lat = site
-    d = np.hypot((oq.sites.lon - lon + 180) % 360 - 180, oq.sites.lat - lat)
+    d = np.hypot((s.lon - lon + 180) % 360 - 180, s.lat - lat)
     return int(np.argmin(d))
 
 
@@ -152,4 +159,116 @@ def plot_curves(data, ax=None, imls=None, site=None, imt=None, weights=None, inv
     hs = [h for h in ax.get_legend_handles_labels()[0]]
     if hs:
         ax.legend(loc="lower left")
+    return ax
+
+
+def period(imt):
+    """Spectral period in s of an IMT name: 0 for PGA, T for SA(T)."""
+    if imt == "PGA":
+        return 0.0
+    m = re.fullmatch(r"SA\(([0-9.]+(?:[eE][+-]?\d+)?)\)", imt)
+    if not m:
+        raise ValueError(f"{imt!r} has no spectral period: pass imts= with PGA and SA(T) only")
+    return float(m.group(1))
+
+
+def plot_uhs(data, ax=None, sites=None, poes=None, window=50, imts=None, labels=None, xscale="linear",
+             figsize=None, **kw):
+    """Uniform hazard spectra: the mean ground motion at fixed PoEs against period.
+
+    Parameters
+    ----------
+    data : OQResults or (Sites, dict)
+        A datastore, the spectra computed from its mean curves, or what
+        ``read_csv`` returns for a UHS export.
+    ax : Axes, optional
+    sites : list, optional
+        Sites by index, name or (lon, lat). Default all.
+    poes : sequence of float, optional
+        PoEs in ``window`` years for a datastore, default 10% and 2%; for a
+        CSV some of the PoEs of its columns, default all of them.
+    window : float, optional
+        Years the PoEs of a datastore refer to; None for its investigation
+        time. A CSV keeps the PoEs and investigation time of its columns.
+    imts : list of str, optional
+        PGA and SA(T) to use; default all.
+    labels : list of str, optional
+        One per site; default the site names or coordinates.
+    xscale : {"linear", "log"}
+        On a log axis PGA sits at ``pga_period`` and is labelled PGA.
+    figsize : tuple, optional
+    **kw
+        ``colors``, ``lw``, ``poe_ls``, ``marker``, ``ms``, ``pga_period``,
+        ``title``, and the ``darkgrid`` keywords.
+
+    Returns
+    -------
+    Axes
+    """
+    dg = resolve("darkgrid")
+    grid = {k: kw.pop(k) for k in list(kw) if k in dg}
+    st = resolve("uhs", **kw)
+    if xscale not in ("linear", "log"):
+        raise ValueError(f"xscale must be 'linear' or 'log', not {xscale!r}")
+    if isinstance(data, OQResults):
+        names = list(data.imtls) if imts is None else list(imts)
+        for k in names:
+            data.imt(k)
+        poes = (0.1, 0.02) if poes is None else poes
+        T = window or data.investigation_time
+        v = np.stack([np.reshape(data.maps(list(poes), imt=k, window=window).values, (-1, len(poes)))
+                      for k in names], axis=-1)
+        s, ps = data.sites, [float(p) for p in poes]
+        top = np.array([data.imtls[k][-1] for k in names])
+        if np.isclose(v, top).any():
+            warnings.warn("some spectral values are the top level of their IMT: the hazard there is beyond the curve",
+                          PituplotsWarning, stacklevel=2)
+    elif isinstance(data, tuple) and len(data) == 2 and data[1].get("type") == "uhs":
+        s, cols = data[0], data[1]["columns"]
+        T = data[1].get("investigation_time")
+        names = list(dict.fromkeys(k for k, _ in cols)) if imts is None else list(imts)
+        have = sorted({p for _, p in cols}, reverse=True)
+        ps = have if poes is None else [float(p) for p in poes]
+        v = np.full((s.lon.size, len(ps), len(names)), np.nan)
+        for j, (k, p) in enumerate(cols):
+            if k in names and any(np.isclose(p, q, rtol=1e-4) for q in ps):
+                i = [n for n, q in enumerate(ps) if np.isclose(p, q, rtol=1e-4)][0]
+                v[:, i, names.index(k)] = s.values[:, j]
+        for k in names:
+            if k not in {c for c, _ in cols}:
+                raise ValueError(f"no IMT {k!r} in the CSV, have {list(dict.fromkeys(c for c, _ in cols))}")
+        for i, p in enumerate(ps):
+            if np.isnan(v[:, i]).all():
+                raise ValueError(f"no PoE {p:g} in the CSV, have {have}")
+    else:
+        raise TypeError("data must be an OQResults or the (Sites, meta) of a UHS CSV")
+    x = np.array([period(k) for k in names])
+    o = np.argsort(x)
+    x, v, names = x[o], v[..., o], [names[n] for n in o]
+    idx = list(range(s.lon.size)) if sites is None else [site_index(s, q) for q in sites]
+    if labels is not None and len(labels) != len(idx):
+        raise ValueError(f"{len(labels)} labels for {len(idx)} sites")
+    if labels is None:
+        labels = [str(s.names[i]) if s.names is not None else f"{s.lon[i]:.2f}, {s.lat[i]:.2f}" for i in idx]
+    xp = np.where(x == 0, st["pga_period"], x) if xscale == "log" else x
+    ax = new_axes(ax, figsize)
+    cs, ls = st["colors"], st["poe_ls"]
+    for a, i in enumerate(idx):
+        for b, p in enumerate(ps):
+            tag = f"{100 * p:g}% in {T:g} yr" if T else f"PoE {p:g}"
+            lab = labels[a] if len(ps) == 1 else (f"{labels[a]}, {tag}" if len(idx) > 1 else tag)
+            ax.plot(xp, v[i, b], color=cs[a % len(cs)], ls=ls[b % len(ls)], lw=st["lw"], marker=st["marker"],
+                    ms=st["ms"], label=lab)
+    ax.set_xscale(xscale)
+    if xscale == "log" and (x == 0).any():
+        t = [st["pga_period"]] + [q for q in (0.1, 1, 10) if xp.min() <= q <= xp.max() * 1.01]
+        ax.set_xticks(t, ["PGA"] + [f"{q:g}" for q in t[1:]])
+    ax.set_xlabel("Period (s)")
+    ax.set_ylabel("Spectral acceleration (g)")
+    if st.get("title"):
+        ax.set_title(st["title"])
+    elif len(ps) == 1 and T:
+        ax.set_title(f"{100 * ps[0]:g}% in {T:g} yr")
+    darkgrid(ax, **grid)
+    ax.legend()
     return ax

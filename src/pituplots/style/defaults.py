@@ -35,6 +35,8 @@ DEFAULTS = {
     "curves": {"colors": ["darkred", "steelblue", "darkgreen", "darkorange", "purple", "saddlebrown", "teal",
                           "olive"], "lw": 2, "envelope_alpha": 0.3, "branch_lw": 0.4, "branch_alpha": 0.3,
                "poe_color": "black", "poe_lw": 0.8, "poe_ls": "--", "poe_fontsize": "medium", "ylim": (1e-5, 2)},
+    "uhs": {"colors": ["darkred", "steelblue", "darkgreen", "darkorange", "purple", "saddlebrown", "teal", "olive"],
+            "lw": 1.6, "poe_ls": ["-", "--", ":", "-."], "marker": "o", "ms": 3.5, "pga_period": 0.01},
     "fmd": {"colors": ["steelblue", "darkred", "darkgreen", "darkorange", "purple", "saddlebrown", "teal", "olive"],
             "lw": 1.8, "ms": 4.5, "mew": 0.4, "alpha": 0.75, "fit_color": "black", "fit_lw": 1.6, "mc_lw": 1,
             "mc_color": None, "mc_ls": ":", "band_alpha": 0.2, "band_pct": (2.5, 97.5), "band_seed": 0,
