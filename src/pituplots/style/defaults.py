@@ -12,13 +12,13 @@ ZORDER = {
 }
 
 DEFAULTS = {
-    "grid": {"cmap": "magma", "alpha_exp": 0.8},
+    "grid": {"cmap": "magma", "alpha_exp": 0.8, "crop": True, "raster_cells": 100_000},
     "catalog": {"color": "gold", "edgecolor": "black", "alpha": 0.4, "size": 6, "max_size": 220,
                 "power": 4, "legend_loc": "best"},
     "size_legend": {"color": "gray", "alpha": 0.5, "edgecolor": "black", "title": "$M_w$",
                     "loc": "best", "handletextpad": 5, "labelspacing": 1},
     "field": {"cmap": "RdYlGn_r", "alpha": 0.75, "over": "#4a0d1f", "contour_color": "black",
-              "contour_fmt": None},
+              "contour_fmt": None, "crop": True, "raster_cells": 100_000},
     "sites": {"cmap": "magma_r", "linewidths": 0, "fill": 1},
     "section": {"color": "gold", "edgecolor": "black", "alpha": 0.6, "size": 6, "max_size": 220,
                 "power": 4, "legend": False},

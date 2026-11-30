@@ -361,3 +361,58 @@ def test_field_contour_labels_follow_the_grid_crs_and_smoothing():
     ax.figure.canvas.draw()
     assert lines is not None and len(lines.get_paths()) and any(len(p.vertices) for p in lines.get_paths())
     assert all("." in t.get_text() and len(t.get_text().split(".")[1]) == 1 for t in ax.texts)
+
+
+def big_grid(n=400):
+    x, y = np.linspace(-80, -60, n + 1), np.linspace(-50, -10, n + 1)
+    return Grid(np.random.default_rng(0).random((n, n)), x, y)
+
+
+def meshes(ax):
+    from matplotlib.collections import QuadMesh
+
+    return [m for m in ax.collections if isinstance(m, QuadMesh)]
+
+
+def ncells(ax):
+    return sum(m.get_array().size for m in meshes(ax))
+
+
+def test_mesh_crops_to_the_map():
+    from pituplots import make_map, plot_field
+
+    g = big_grid()
+    ax = plot_field(g, ax=make_map(extent=[-72, -68, -32, -28]), colorbar=False)
+    assert ncells(ax) < 0.05 * g.values.size
+    ax = plot_field(g, ax=make_map(extent=[-72, -68, -32, -28]), colorbar=False, crop=False)
+    assert ncells(ax) == g.values.size
+    ax = plot_grid(g, ax=make_map(extent=[-72, -68, -32, -28], projection=ccrs.Mercator()), colorbar=False)
+    assert ncells(ax) < 0.05 * g.values.size
+
+
+def test_mesh_is_not_cropped_where_unsafe():
+    import matplotlib.pyplot as plt
+
+    from pituplots import make_map, plot_field
+
+    g = big_grid(50)
+    ax = plot_field(g, ax=make_map(extent=[-72, -68, -32, -28], projection=ccrs.Orthographic(-70, -30)),
+                    colorbar=False)
+    assert ncells(ax) == g.values.size
+    ax = plot_field(g, ax=plt.figure().add_subplot(), colorbar=False)
+    assert ncells(ax) == g.values.size
+    ax = plot_field(g, ax=make_map(extent=[0, 10, 40, 50]), colorbar=False)
+    assert ncells(ax) > 0
+
+
+def test_large_meshes_are_rasterized():
+    from pituplots import make_map, plot_field
+
+    g = big_grid()
+    assert all(m.get_rasterized() for m in meshes(plot_field(g, colorbar=False)))
+    ax = plot_field(g, colorbar=False, rasterized=False)
+    assert not any(m.get_rasterized() for m in meshes(ax))
+    assert not any(m.get_rasterized() for m in meshes(plot_grid(big_grid(20), colorbar=False)))
+    ax = plot_grid(g, ax=make_map(extent=[-72, -68, -32, -28]), colorbar=False)
+    assert not any(m.get_rasterized() for m in meshes(ax))
+    assert all(m.get_rasterized() for m in meshes(plot_grid(big_grid(20), colorbar=False, raster_cells=10)))
