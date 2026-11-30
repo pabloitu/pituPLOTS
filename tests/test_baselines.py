@@ -174,3 +174,27 @@ def test_baseline_sources(data):
     s = pd.concat([read_sources(data / "nrml/simple.xml"), read_sources(data / "nrml/complex.xml")],
                   ignore_index=True)
     return fixed(plot_sources(s, color_by="mmax", extent=[-77, -68, -46, -18], colorbar=False, lw=3, **SMALL))
+
+
+@image
+def test_baseline_disagg(data):
+    pytest.importorskip("h5py")
+    import matplotlib.pyplot as plt
+
+    from pituplots.io import read_disagg
+    from pituplots.stats import plot_disagg_eps, plot_disagg_mr, plot_disagg_trt
+
+    p = data / "disagg/datastore.hdf5"
+    fig = plt.figure(figsize=(9, 6))
+    plot_disagg_mr(read_disagg(p), ax=fig.add_axes([0.06, 0.08, 0.36, 0.6]), site=1, poe=0, kind="heatmap",
+                   colorbar=False, stats=False, title=False)
+    t = read_disagg(p, kind="TRT_Mag_Dist_Eps")
+    plot_disagg_eps(t, ax=fig.add_axes([0.6, 0.56, 0.37, 0.4]), site=1)
+    plot_disagg_trt(t, ax=fig.add_axes([0.6, 0.08, 0.37, 0.36]), annotate=False)
+    for ax in [c for a in fig.axes for c in (a, *a.child_axes)]:
+        if ax.get_legend():
+            ax.get_legend().remove()
+        ax.set(xlabel="", ylabel="", title="")
+        for x in list(ax.texts):
+            x.remove()
+    return fig

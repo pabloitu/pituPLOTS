@@ -7,7 +7,9 @@ so a rerun leaves git clean unless a source changed.
     python tests/data/make_fixtures.py [--refs refs/data]
 
 grid_capped.csv (F10) is outside refs/data. It is read from $PITUPLOTS_DATA when
-set, and the committed subset is kept otherwise.
+set, and the committed subset is kept otherwise. So is disagg/, read from an
+OpenQuake datastore in $OQ_DATA (default ~/oqdata) and its CSV exports under
+$PITUPLOTS_DATA.
 """
 import argparse
 import hashlib
@@ -242,6 +244,47 @@ def natural_earth():
     return src
 
 
+def cut_disagg(src, dst, sites, kinds, names=None):
+    with h5py.File(src) as f, h5py.File(dst, "w", track_order=True) as o:
+        op = json.loads(f["oqparam"][()])
+        keep = ("hazard_imtls", "investigation_time", "poes_disagg", "truncation_level", "mag_bin_width",
+                "distance_bin_width", "num_epsilon_bins")
+        o["oqparam"] = json.dumps({**{k: op[k] for k in keep if k in op}, "disagg_outputs": list(kinds)})
+        sc = o.create_group("sitecol")
+        sc["sids"] = np.arange(len(sites), dtype=f["sitecol/sids"].dtype)
+        for k in ("lon", "lat"):
+            sc[k] = f[f"sitecol/{k}"][:][sites]
+        if names is not None:
+            sc["custom_site_id"] = np.array([n.encode() for n in names])
+        b = o.create_group("disagg-bins")
+        for k, v in f["disagg-bins"].items():
+            b[k] = v[:][sites] if k in ("Lon", "Lat") else v[:]
+        g = o.create_group("disagg-stats")
+        for k in kinds:
+            v = f[f"disagg-stats/{k}"]
+            g.create_dataset(k, data=v[:][sites], compression="gzip", compression_opts=9, shuffle=True)
+            g[k].attrs.update(dict(v.attrs))
+        o["hmap3"] = f["hmap3"][:][sites]
+
+
+def disagg(ext):
+    # 2 sites of a 10-site job, its datastore and CSV exports (zero rows dropped); kept when the source is missing
+    ds = Path(os.environ.get("OQ_DATA", Path.home() / "oqdata")) / "calc_152.hdf5"
+    exp = None if ext is None else ext / "psha_chile/psha_chile4/outputs/hazard/disagg"
+    if not ds.exists() or exp is None or not exp.exists():
+        return False
+    d = OUT / "disagg"
+    d.mkdir(exist_ok=True)
+    sites = [0, 4]
+    cut_disagg(ds, d / "datastore.hdf5", sites, ["Mag_Dist_Eps", "TRT_Mag_Dist", "TRT_Mag_Dist_Eps"])
+    for kind in ("Mag_Dist_Eps", "TRT_Mag_Dist"):
+        for k, s in enumerate(sites):
+            lines = (exp / f"{kind}-mean-{s}_152.csv").read_text().splitlines()
+            rows = [x for x in lines[2:] if float(x.rsplit(",", 1)[1]) != 0]
+            (d / f"{kind}-mean-{k}_1.csv").write_text("\n".join(lines[:2] + rows) + "\n")
+    return True
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--refs", type=Path, default=OUT.parents[1] / "refs/data")
@@ -252,6 +295,7 @@ def main():
 
     capped = OUT / "chile/grid_capped.csv"
     kept = capped.read_bytes() if capped.exists() else None
+    old = {p.name: p.read_bytes() for p in (OUT / "disagg").glob("*")} if (OUT / "disagg").exists() else {}
     for p in OUT.iterdir():
         if p.is_dir() and p.name != "__pycache__":
             shutil.rmtree(p)
@@ -263,6 +307,10 @@ def main():
     basemaps(a.refs)
     if kept is not None and not capped.exists():
         capped.write_bytes(kept)
+    if not disagg(ext) and old:
+        (OUT / "disagg").mkdir()
+        for k, v in old.items():
+            (OUT / "disagg" / k).write_bytes(v)
     ne = natural_earth()
 
     files = sorted(p for p in OUT.rglob("*") if p.is_file() and p.parent != OUT

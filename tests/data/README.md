@@ -10,6 +10,7 @@ checks them and the 5 MB budget.
 | `lacq/` | SSM pattern window (25 x 25 cells), full event list, hazard map GeoTIFF, `calc_11_subset.hdf5` (OpenQuake datastore restricted to that window, 1 realization, site ids renumbered) |
 | `chile/` | Grid and hazard subsets, cropped GeoTIFFs, trench and buffer shapefiles, fault subsets, `grid_capped.csv` (`in_buffer` plus 3 rate columns) |
 | `new_zealand/` | Catalog crossing 180 deg, CSEP nodes window, testing region, NZ CFM subset in EPSG:2193 |
+| `disagg/` | OpenQuake disaggregation: `datastore.hdf5` with 2 sites, 2 PoEs and the mean `Mag_Dist_Eps`, `TRT_Mag_Dist` and `TRT_Mag_Dist_Eps` (bins, stats, `hmap3`, minimal `oqparam` and `sitecol`), and the CSV exports of `Mag_Dist_Eps` and `TRT_Mag_Dist` for the same sites, zero rows dropped |
 | `nrml/` | 5 simple-fault sources and 1 complex-fault source, NRML 0.4 |
 | `catalogs/` | CSEP JSON catalogs and a ComCat CSV sample |
 | `basemaps/` | Decimated RGBA GeoTIFF in EPSG:4326 |

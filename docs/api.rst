@@ -71,6 +71,9 @@ Statistics
 .. autofunction:: pituplots.stats.plot_magnitude_time
 .. autofunction:: pituplots.stats.plot_cumulative
 .. autofunction:: pituplots.stats.plot_curves
+.. autofunction:: pituplots.stats.plot_disagg_mr
+.. autofunction:: pituplots.stats.plot_disagg_eps
+.. autofunction:: pituplots.stats.plot_disagg_trt
 .. autofunction:: pituplots.stats.weichert
 .. autofunction:: pituplots.stats.gr_model
 .. autofunction:: pituplots.stats.plot_mfd
@@ -181,6 +184,9 @@ Readers
 .. autofunction:: pituplots.io.read_datastore
 .. autoclass:: pituplots.io.oq.OQResults
    :members: curves, mean, quantile, maps, to_window, check, branches
+.. autofunction:: pituplots.io.read_disagg
+.. autoclass:: pituplots.io.Disagg
+   :members: index, pct, means, return_periods
 .. autofunction:: pituplots.io.read_csv
 .. autofunction:: pituplots.io.read_sources
 
