@@ -53,6 +53,22 @@ DEFAULTS = {
     "labels": {"color": "black", "offset": (4, 4), "halo": 1.6, "halo_color": "white", "fontsize": "small"},
     "panel_label": {"fontsize": "xx-large"},
     "compare": {"cmap": "inferno", "diff_cmap": "RdBu_r", "alpha_exp": 0},
+    "scene": {"color": "#d4a017", "cmap": "viridis", "palette": "tab10", "nan_color": "#9aa0a6",
+              "size": (3.0, 26.0), "classes": 8, "point_size": 7.0, "stress_drop": 3e6, "opacity": 0.9,
+              "ambient": 0.2, "diffuse": 0.85, "specular": 0.4, "specular_power": 30.0, "max_glyphs": 200000,
+              "resolution": "auto", "triangles": 3e6, "background": "#f2f3f5", "background_top": "#c9cfd8",
+              "text_color": "#2b3038", "font_size": 11, "window_size": (1200, 800), "section_color": "#d62728"},
+    "scene_dark": {"background": "#2a3039", "background_top": "#14171c", "text_color": "#d5dae1",
+                   "nan_color": "#6b7280"},
+    "surface": {"cmap": "cividis_r", "opacity": 0.5, "color": "#8c6bb1", "ambient": 0.3, "specular": 0.1,
+                "nan_color": "lightgray", "clim": None},
+    "dem": {"cmap": "gist_earth_muted", "opacity": 1.0, "color": "#c8b89a", "ambient": 0.35, "specular": 0.0,
+            "nan_color": "lightgray", "clim": None},
+    "shapes": {"color": "black", "line_width": 1.5, "opacity": 1.0, "lift": 20.0},
+    "mesh": {"color": "#b0b0b0", "opacity": 0.6, "scalars": None, "cmap": "viridis", "show_edges": False},
+    "picking": {"font_size": 9, "text_color": "black", "box_color": "white", "box_opacity": 0.85,
+                "flag_color": "#e03131", "select_color": "#111111", "select_dark": "#ffffff", "marker_size": 12.0,
+                "marker_opacity": 0.45},
 }
 
 THEME = {}

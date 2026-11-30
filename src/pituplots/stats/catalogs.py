@@ -271,7 +271,7 @@ def plot_magnitude_time(data, ax=None, color_by=None, sizer=None, time=None, sta
     figsize : tuple, optional
     **kw
         ``color``, ``edgecolor``, ``alpha``, ``size``, ``max_size``,
-        ``power``, ``colors``, ``cmap``, ``clabel``, ``title``, ``label``,
+        ``power``, ``colors``, ``markers``, ``cmap``, ``clabel``, ``title``, ``label``,
         and the ``darkgrid`` keywords.
 
     Returns

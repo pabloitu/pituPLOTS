@@ -11,7 +11,8 @@ from pituplots.elements import add_colorbar
 from pituplots.errors import PituplotsWarning
 from pituplots.io.containers import Grid, Sites, find_column
 from pituplots.maps import cartopy_crs, central_lon, clip_path, extent_from, get_ax, native, seam_split
-from pituplots.style.cmaps import alpha_cmap, discrete_cmap
+from pituplots.style.cmaps import alpha_cmap, discrete_cmap, no_bad
+from pituplots.style.palettes import centre_alpha
 from pituplots.style.defaults import ZORDER, resolve
 
 
@@ -95,8 +96,10 @@ def plot_grid(data, ax=None, log=False, clip=None, colorbar=True, **kw):
     colorbar : bool
     **kw
         ``cmap``, ``alpha_exp`` (0.8), ``alpha`` (uniform, overrides
-        ``alpha_exp``), ``vmin``, ``vmax``, ``norm``, ``clabel``, ``title``,
-        ``zorder``. The rest passes to ``pcolormesh``.
+        ``alpha_exp``; ``"centre"`` makes a diverging map transparent near
+        its centre, so values close to 0 show the basemap), ``vmin``,
+        ``vmax``, ``norm``, ``clabel``, ``title``, ``zorder``. The rest
+        passes to ``pcolormesh``. No-data cells are always transparent.
 
     Returns
     -------
@@ -109,10 +112,17 @@ def plot_grid(data, ax=None, log=False, clip=None, colorbar=True, **kw):
     st = resolve("grid", **kw)
     z = masked(g, log)
     exp, clabel, title = st.pop("alpha_exp"), st.pop("clabel", None), st.pop("title", None)
-    cmap = st.pop("cmap")
-    if st.get("alpha") is None:
+    cmap, a = st.pop("cmap"), st.get("alpha")
+    if isinstance(a, str):
+        if a != "centre":
+            raise ValueError(f"alpha must be a number or 'centre', not {a!r}")
+        st.pop("alpha")
+        cmap = centre_alpha(cmap)
+    elif a is None:
         st.pop("alpha", None)
         cmap = alpha_cmap(cmap, exp)
+    else:
+        cmap = no_bad(cmap)
     norm = st.pop("norm", None) or limits(z, st)
     st.setdefault("zorder", ZORDER["grids"])
     ms = mesh(ax, g, z, cmap=cmap, norm=norm, shading="flat", **st)
@@ -166,7 +176,7 @@ def plot_field(data, ax=None, kind="mesh", levels=None, contour_labels=False, sm
     z = masked(g, log)
     over, clabel, title = st.pop("over"), st.pop("clabel", None), st.pop("title", None)
     ccolor, cfmt = st.pop("contour_color"), st.pop("contour_fmt")
-    cmap, zo = st.pop("cmap"), st.pop("zorder", ZORDER["grids"])
+    cmap, zo = no_bad(st.pop("cmap")), st.pop("zorder", ZORDER["grids"])
     seq = levels is not None and not np.isscalar(levels)
     cb = {"label": clabel}
     if seq:

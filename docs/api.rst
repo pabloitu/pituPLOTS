@@ -75,6 +75,61 @@ Statistics
 .. autofunction:: pituplots.stats.gr_model
 .. autofunction:: pituplots.stats.plot_mfd
 
+3D scenes
+---------
+
+Needs ``pip install "pituplots[3d]"``. Call ``plotter.show()`` to open the window.
+
+.. autofunction:: pituplots.scene.plot_catalog_3d
+.. autofunction:: pituplots.scene.screenshot
+.. autofunction:: pituplots.scene.export_flags
+.. autofunction:: pituplots.scene.show_events
+.. autofunction:: pituplots.scene.window
+.. autofunction:: pituplots.scene.animate
+.. autofunction:: pituplots.scene.fade
+.. autofunction:: pituplots.scene.add_section
+.. autofunction:: pituplots.scene.remove_section
+.. autofunction:: pituplots.scene.view_section
+.. autofunction:: pituplots.scene.facing
+.. autofunction:: pituplots.scene.step_section
+.. autofunction:: pituplots.scene.clip_layers
+.. autofunction:: pituplots.scene.on_wheel
+.. autofunction:: pituplots.scene.subset
+.. autofunction:: pituplots.scene.add_graticule
+.. autofunction:: pituplots.scene.add_axes
+.. autofunction:: pituplots.scene.set_look
+.. autofunction:: pituplots.scene.inset
+.. autofunction:: pituplots.scene.to_lonlat
+.. autofunction:: pituplots.scene.degrees
+.. autofunction:: pituplots.scene.full_bounds
+.. autofunction:: pituplots.scene.make_frame
+.. autofunction:: pituplots.scene.to_scene
+
+3D layers
+---------
+
+Layers in any CRS line up with the catalog through the scene frame. A config's ``layers`` list adds them in
+one call, and the app shows each with a visibility box and an opacity slider.
+
+.. autofunction:: pituplots.layers.add_dem
+.. autofunction:: pituplots.layers.add_surface
+.. autofunction:: pituplots.layers.add_shapes
+.. autofunction:: pituplots.layers.add_mesh
+.. autofunction:: pituplots.layers.add_layers
+.. autofunction:: pituplots.layers.drape
+.. autoclass:: pituplots.scene.Picker
+   :members: at, fields, toggle, table, export
+
+App
+---
+
+Needs ``pip install "pituplots[app]"``. From a shell: ``pituplots-3d catalog.csv --config catalog.yaml``.
+
+.. autofunction:: pituplots.app.build_app
+.. autofunction:: pituplots.app.main
+.. autofunction:: pituplots.app.columns
+.. autofunction:: pituplots.scene.radius
+
 Style
 -----
 
@@ -84,12 +139,38 @@ Style
 .. autofunction:: pituplots.darkgrid
 .. autofunction:: pituplots.alpha_cmap
 .. autofunction:: pituplots.discrete_cmap
+.. autofunction:: pituplots.muted
 .. autofunction:: pituplots.class_breaks
+
+Palettes
+--------
+
+Colormaps registered as ``pitu.<name>`` (and ``_r``), tested on rasters over a basemap, catalog points, bars
+and lines, under normal vision and simulated colour-vision deficiency. Sequential and point maps run light to
+dark. ``source(name)`` gives the reference to cite.
+
+=============  ==========================================================================================
+sequential     devon, oslo, ice, hcl_glacier, hcl_moss, hcl_warm, acton, hcl_dusk (and matplotlib magma)
+points         lipari, thermal, hawaii, pt_coral, pt_forest, pt_sea; use with ``depth_classes``
+diverging      balance, sunset, hcl_div, hcl_div_muted, hcl_teal_orange (and matplotlib coolwarm)
+rainbow        tol_rainbow, roma, batlow, hcl_spectral
+categorical    petroff10, tol_muted (on a basemap); dark2, set2, tableau10, glasbey_dark, hcl_calm (bars
+               and lines on white; only hcl_calm is colour-blind safe, pair the others with dashes)
+=============  ==========================================================================================
+
+.. autofunction:: pituplots.palette
+.. autofunction:: pituplots.palettes
+.. autofunction:: pituplots.colormaps
+.. autofunction:: pituplots.depth_classes
+.. autofunction:: pituplots.centre_alpha
+.. autofunction:: pituplots.style.palettes.source
 
 Readers
 -------
 
 .. autofunction:: pituplots.io.read_catalog
+.. autofunction:: pituplots.io.load_config
+.. autofunction:: pituplots.io.trim_catalog
 .. autofunction:: pituplots.io.read_csep_grid
 .. autofunction:: pituplots.io.read_csep_nodes
 .. autofunction:: pituplots.io.read_rate_csv
