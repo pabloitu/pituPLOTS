@@ -2,9 +2,8 @@
 E7. Trench-perpendicular sections
 =================================
 
-Events by class on sections normal to the Nazca trench, with the Slab2 top and
-thickness, labels on the largest events and a locator map. References:
-``sections_map.png`` and ``sections.pdf`` of ``cat_handler_2``.
+Events by class on sections normal to the Nazca trench, with the slab top and
+thickness, labels on the largest events and a locator map.
 """
 import os
 from pathlib import Path
@@ -17,7 +16,7 @@ from pituplots import (add_gridlines, add_labels, add_profile_map, add_slab, plo
                        profiles_from_line, project, theme)
 from pituplots.io import read_catalog, read_slab2, read_vector
 
-data = Path(os.environ["PITUPLOTS_DATA"]) / "psha_chile"
+data = Path(os.environ.get("PITUPLOTS_DATA", Path(__file__).parent / "data"))
 out = Path(os.environ.get("PITUPLOTS_OUT", Path(__file__).parent / "output"))
 out.mkdir(parents=True, exist_ok=True)
 
@@ -26,10 +25,10 @@ COLORS = {"slab_interface": "#2166ac", "patagonia_interface": "#4393c3", "intra_
           "backarc": "#c9a227", "patagonia_crustal": "#8c510a", "outer_rise": "#a6a6a6",
           "deep_unknown": "#4d4d4d", "unclassified": "#c8c8c8", "unresolved": "#7f7f7f"}
 
-cat = read_catalog(data / "results/cat_handler_2/catalog.csv", sep=",")
-top = read_slab2(data / "data/slab_2.0/sam_slab2_dep_02.23.18.xyz")
-thk = read_slab2(data / "data/slab_2.0/sam_slab2_thk_02.23.18.xyz")
-trench = read_vector(data / "data/shapefiles/sam_nazca_trench.shp")[0]
+cat = read_catalog(data / "catalog.csv.gz", sep=",")
+top = read_slab2(data / "slab_dep_grid.xyz.gz")
+thk = read_slab2(data / "slab_thk_grid.xyz.gz")
+trench = read_vector(data / "trench.shp")[0]
 
 ps = profiles_from_line(trench, [-21, -31, -37], width=2 * 111.2, side=(-60, -30), length=(-150, 900))
 big = cat.mag >= 5.5

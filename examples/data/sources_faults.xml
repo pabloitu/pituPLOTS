@@ -1,0 +1,2565 @@
+<?xml version='1.0' encoding='utf-8'?>
+<nrml xmlns="http://openquake.org/xmlns/nrml/0.4" xmlns:gml="http://www.opengis.net/gml">
+    <sourceModel name="crustal faults reference">
+        <simpleFaultSource id="CL-038" name="Atajaña" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-70.25361 -19.33414 -70.21710 -19.32552 -70.14180 -19.28980 -69.97834 -19.24255</gml:posList>
+                </gml:LineString>
+                <dip>72.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.37698599e-04 2.72164275e-04 2.19347646e-04 1.76780695e-04 1.42474354e-04 1.14825556e-04 9.25423271e-05 7.45834168e-05 6.01096411e-05 4.84446692e-05</occurRates>
+            </incrementalMFD>
+            <rake>90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-053" name="Pisagua" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-70.18465 -19.62373 -70.02230 -19.55342 -69.98129 -19.55326</gml:posList>
+                </gml:LineString>
+                <dip>72.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.68822652e-04 2.97248345e-04 2.39563862e-04 1.93073720e-04 1.55605529e-04 1.25408474e-04 1.01071507e-04 8.14574110e-05</occurRates>
+            </incrementalMFD>
+            <rake>90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-055" name="Zofri" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-70.14740 -20.20553 -70.12169 -20.21294 -70.07040 -20.19979 -70.01270 -20.20725 -69.96945 -20.20227</gml:posList>
+                </gml:LineString>
+                <dip>72.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.04142970e-04 2.45120505e-04 1.97552032e-04 1.59214773e-04 1.28317303e-04 1.03415844e-04 8.33468020e-05 6.71723899e-05</occurRates>
+            </incrementalMFD>
+            <rake>90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-054" name="Salar Grande" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-70.11694 -20.85060 -70.09103 -20.86305 -70.07386 -20.88468 -70.02217 -20.98830 -69.99122 -21.08130 -69.95263 -21.13326 -69.93679 -21.20309</gml:posList>
+                </gml:LineString>
+                <dip>72.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>4.10911642e-04 3.31169480e-04 2.66902207e-04 2.15106743e-04 1.73362789e-04 1.39719732e-04 1.12605500e-04 9.07530988e-05 7.31414091e-05 5.89474717e-05 4.75080322e-05</occurRates>
+            </incrementalMFD>
+            <rake>180.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-044a" name="Chuculay 1" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-69.94422 -21.09077 -69.91030 -21.08310 -69.84095 -21.08556</gml:posList>
+                </gml:LineString>
+                <dip>72.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>2.68356265e-04 2.16278624e-04 1.74307252e-04 1.40480912e-04 1.13218964e-04 9.12475129e-05</occurRates>
+            </incrementalMFD>
+            <rake>90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-044b" name="Chuculay 2" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-69.93097 -21.11115 -69.87933 -21.09888 -69.79597 -21.09749</gml:posList>
+                </gml:LineString>
+                <dip>72.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>2.79900304e-04 2.25582409e-04 1.81805530e-04 1.46524062e-04 1.18089371e-04 9.51727608e-05 7.67033845e-05</occurRates>
+            </incrementalMFD>
+            <rake>90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-044c" name="Chuculay 3" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-69.94042 -21.13822 -69.88978 -21.12905 -69.77496 -21.13504 -69.66833 -21.09938</gml:posList>
+                </gml:LineString>
+                <dip>72.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.83016238e-04 3.08687502e-04 2.48783117e-04 2.00503873e-04 1.61593774e-04 1.30234631e-04 1.04961093e-04 8.45921773e-05 6.81760857e-05</occurRates>
+            </incrementalMFD>
+            <rake>90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-044f" name="Chuculay 6" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-69.91191 -21.18247 -69.85145 -21.19008 -69.81968 -21.17391</gml:posList>
+                </gml:LineString>
+                <dip>72.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.22419894e-04 2.59850580e-04 2.09423566e-04 1.68782498e-04 1.36028300e-04</occurRates>
+            </incrementalMFD>
+            <rake>90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-043" name="Chomache" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-70.01086 -21.20237 -70.06735 -21.14622 -70.11125 -21.08568 -70.13393 -21.01839</gml:posList>
+                </gml:LineString>
+                <dip>72.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.93108382e-04 3.16821148e-04 2.55338335e-04 2.05786975e-04 1.65851629e-04 1.33666200e-04 1.07726726e-04 8.68211073e-05</occurRates>
+            </incrementalMFD>
+            <rake>180.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-046" name="de Atacama segmento Salar del Carmen?" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-70.32107 -23.82201 -70.32182 -23.78378 -70.30354 -23.67510 -70.24915 -23.50959 -70.08646 -23.18974 -69.98685 -23.06086 -69.92404 -22.91432 -69.85694 -22.61489 -69.84581 -22.25104 -69.84733 -22.15266 -69.86724 -21.94336 -69.84860 -21.59710</gml:posList>
+                </gml:LineString>
+                <dip>72.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>8.06375102e-04 6.49888676e-04 5.23770252e-04 4.22126570e-04 3.40208021e-04 2.74186715e-04 2.20977608e-04 1.78094344e-04 1.43533074e-04 1.15678819e-04 9.32300046e-05 7.51376426e-05 6.05563129e-05 4.88046592e-05 3.93335499e-05 3.17004191e-05 2.55485856e-05 2.05905867e-05</occurRates>
+            </incrementalMFD>
+            <rake>-90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-036" name="Aeropuerto" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-70.42176 -23.40649 -70.39090 -23.36830 -70.35034 -23.28492 -70.30526 -23.05861</gml:posList>
+                </gml:LineString>
+                <dip>72.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>4.50717762e-04 3.63250761e-04 2.92757744e-04 2.35944714e-04 1.90156910e-04 1.53254759e-04 1.23513899e-04 9.95445963e-05 8.02268147e-05 6.46578723e-05</occurRates>
+            </incrementalMFD>
+            <rake>-90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-044e" name="Chuculay 5" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-69.94014 -21.17780 -69.87136 -21.14486 -69.85474 -21.14619 -69.83356 -21.16262</gml:posList>
+                </gml:LineString>
+                <dip>72.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.12595834e-04 2.51932993e-04 2.03042478e-04 1.63639734e-04 1.31883549e-04 1.06290019e-04</occurRates>
+            </incrementalMFD>
+            <rake>90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-051" name="Ordoñez" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-70.31648 -23.30137 -70.28291 -23.23517 -70.24415 -23.10418 -70.21444 -23.04251 -70.20542 -22.98495</gml:posList>
+                </gml:LineString>
+                <dip>72.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>4.08518110e-04 3.29240440e-04 2.65347520e-04 2.13853761e-04 1.72352962e-04 1.38905874e-04 1.11949581e-04 9.02244682e-05 7.27153654e-05 5.86041067e-05</occurRates>
+            </incrementalMFD>
+            <rake>-90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-050" name="Mititus" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-70.18826 -22.92843 -70.17808 -22.86960 -70.17321 -22.71907</gml:posList>
+                </gml:LineString>
+                <dip>72.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.74489175e-04 3.01815214e-04 2.43244477e-04 1.96040069e-04 1.57996224e-04 1.27335227e-04 1.02624352e-04 8.27089077e-05</occurRates>
+            </incrementalMFD>
+            <rake>-90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-045" name="Coloso" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-70.33408 -24.40493 -70.38743 -24.02650 -70.41457 -23.88428 -70.45681 -23.76119</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>4.60583960e-04 3.71202309e-04 2.99166203e-04 2.41109537e-04 1.94319439e-04 1.56609502e-04 1.26217614e-04 1.01723625e-04 8.19829773e-05 6.60732312e-05 5.32509555e-05 4.29169910e-05 3.45884519e-05</occurRates>
+            </incrementalMFD>
+            <rake>-90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-040" name="Bolfin" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-70.44751 -24.00162 -70.45803 -23.95208 -70.48506 -23.91207 -70.49031 -23.87110 -70.50329 -23.85010</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>4.27698258e-04 3.44698458e-04 2.77805731e-04 2.23894312e-04 1.80445028e-04 1.45427581e-04</occurRates>
+            </incrementalMFD>
+            <rake>-90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-052" name="Paranal" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-70.44063 -24.98082 -70.39277 -24.82060 -70.36533 -24.69389 -70.31556 -24.40333 -70.29108 -24.19549</gml:posList>
+                </gml:LineString>
+                <dip>72.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>5.03835586e-04 4.06060456e-04 3.27259722e-04 2.63751184e-04 2.12567212e-04 1.71316083e-04 1.38070213e-04 1.11276090e-04 8.96816758e-05 7.22779081e-05 5.82515431e-05 4.69471566e-05 3.78365172e-05 3.04939029e-05</occurRates>
+            </incrementalMFD>
+            <rake>-90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-049" name="Mejillones" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-70.49219 -23.41912 -70.49645 -23.30375 -70.50592 -23.27057 -70.51184 -23.18555 -70.48642 -23.09510</gml:posList>
+                </gml:LineString>
+                <dip>72.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>4.01124183e-04 3.23281390e-04 2.60544893e-04 2.09983139e-04 1.69233479e-04 1.36391763e-04 1.09923362e-04 8.85914606e-05 7.13992618e-05 5.75434083e-05</occurRates>
+            </incrementalMFD>
+            <rake>-90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-041" name="Caleta Herradura" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-70.53276 -23.39766 -70.54113 -23.35960 -70.56877 -23.30285 -70.56404 -23.25762 -70.57828 -23.23158 -70.57785 -23.20837</gml:posList>
+                </gml:LineString>
+                <dip>72.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.54195865e-04 2.85460056e-04 2.30063227e-04 1.85416793e-04 1.49434517e-04 1.20435019e-04 9.70632088e-05 7.82269691e-05</occurRates>
+            </incrementalMFD>
+            <rake>-90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-006ff" name="Falla Peulla-Cochamo 006ff" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-72.29133 -41.47006 -72.13606 -41.23348 -72.08795 -41.13640 -71.96411 -40.93377</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.44825004e-04 2.84544245e-04 2.34801497e-04 1.93754554e-04 1.59883253e-04 1.31933180e-04 1.08869214e-04 8.98371868e-05 7.41322531e-05 6.11727855e-05 5.04788337e-05 4.16543507e-05 3.43725241e-05</occurRates>
+            </incrementalMFD>
+            <rake>180.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-006dd" name="Falla Anticura-Todos los Santos 006dd" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-72.28597 -41.41180 -72.26516 -41.09909</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>1.91381691e-03 1.57925203e-03 1.30317428e-03 1.07535920e-03 8.87369735e-04 7.32243742e-04 6.04236179e-04 4.98606323e-04 4.11442204e-04 3.39515725e-04</occurRates>
+            </incrementalMFD>
+            <rake>180.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-031" name="Falla Huequi" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-72.75336 -42.23627 -72.56171 -42.39408</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.25754585e-04 2.68807631e-04 2.21815888e-04 1.83039030e-04 1.51040969e-04 1.24636665e-04 1.02848243e-04 8.48687745e-05</occurRates>
+            </incrementalMFD>
+            <rake>45.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-028" name="Falla Chacao" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-73.24819 -41.76402 -72.70079 -42.00177</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.29794444e-04 2.72141260e-04 2.24566747e-04 1.85308996e-04 1.52914110e-04 1.26182351e-04 1.04123719e-04 8.59212782e-05 7.09009061e-05 5.85063280e-05 4.82785144e-05 3.98386813e-05</occurRates>
+            </incrementalMFD>
+            <rake>45.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-032" name="Falla Fiordo Reñihue" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-72.87734 -42.28690 -72.59572 -42.53803 -72.29600 -42.73990</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.64972131e-04 3.01169342e-04 2.48520269e-04 2.05075072e-04 1.69224768e-04 1.39641654e-04 1.15230127e-04 9.50861136e-05 7.84635862e-05 6.47469343e-05 5.34281659e-05 4.40880939e-05 3.63808112e-05</occurRates>
+            </incrementalMFD>
+            <rake>45.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-034" name="Falla Chaiten" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-73.12176 -42.72623 -72.86566 -42.84762 -72.49388 -43.00633</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.76644357e-04 3.10801082e-04 2.56468232e-04 2.11633607e-04 1.74636770e-04 1.44107554e-04 1.18915318e-04 9.81270764e-05 8.09729414e-05 6.68176154e-05 5.51368598e-05 4.54980815e-05</occurRates>
+            </incrementalMFD>
+            <rake>45.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-006kk" name="Falla Comau 006kk" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-72.46338 -42.50910 -72.45290 -42.08476 -72.34514 -41.66069 -72.30457 -41.45634</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>2.63074390e-03 2.17084907e-03 1.79135098e-03 1.47819504e-03 1.21978362e-03 1.00654653e-03 8.30586581e-04 6.85387164e-04 5.65570857e-04 4.66700299e-04 3.85113848e-04 3.17789974e-04 2.62235358e-04 2.16392550e-04 1.78563776e-04</occurRates>
+            </incrementalMFD>
+            <rake>180.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-006jj" name="Falla Cascajal 006jj" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-72.58097 -42.13458 -72.49792 -41.97542 -72.46072 -41.85938</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>2.16476650e-03 1.78633174e-03 1.47405324e-03 1.21636587e-03 1.00372625e-03 8.28259336e-04 6.83466757e-04 5.63986167e-04 4.65392638e-04</occurRates>
+            </incrementalMFD>
+            <rake>180.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-033" name="Falla Michimahuida" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-72.60585 -42.72073 -72.47606 -42.83240</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.59898149e-04 2.96982371e-04 2.45065246e-04 2.02224040e-04 1.66872141e-04 1.37700303e-04</occurRates>
+            </incrementalMFD>
+            <rake>45.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-006aaa" name="Falla Wager 006aaa" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-75.26819 -47.91545 -74.81766 -47.76341</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>2.06884204e-03 1.70717636e-03 1.40873546e-03 1.16246665e-03 9.59249447e-04 7.91557766e-04 6.53181191e-04 5.38994988e-04 4.44770304e-04 3.67017556e-04</occurRates>
+            </incrementalMFD>
+            <rake>180.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-006ww" name="Falla Canal Costa 006ww" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-73.56063 -45.78916 -73.43459 -45.12619</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>2.34353863e-03 1.93385173e-03 1.59578445e-03 1.31681658e-03 1.08661662e-03 8.96659180e-04 7.39909248e-04 6.10561635e-04 5.03825991e-04 4.15749393e-04 3.43069951e-04 2.83096002e-04 2.33606430e-04</occurRates>
+            </incrementalMFD>
+            <rake>180.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-006rr" name="Falla Quitralco 006rr" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-73.56997 -45.88416 -73.07304 -45.41249</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>4.09448642e-04 3.37870669e-04 2.78805635e-04 2.30066086e-04 1.89846966e-04 1.56658772e-04 1.29272388e-04 1.06673570e-04 8.80253754e-05 7.26371744e-05 5.99390697e-05 4.94607907e-05</occurRates>
+            </incrementalMFD>
+            <rake>-135.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-006qq" name="Falla Fiordo Aysen-Puerto Cisnes 006qq" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-73.48932 -45.41484 -73.03608 -45.11883 -72.87323 -44.96051 -72.68865 -44.76442</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>4.24659061e-04 3.50422070e-04 2.89162857e-04 2.38612705e-04 1.96899503e-04 1.62478416e-04 1.34074669e-04 1.10636337e-04 9.12953894e-05 7.53355393e-05 6.21657186e-05 5.12981867e-05 4.23304680e-05 3.49304457e-05</occurRates>
+            </incrementalMFD>
+            <rake>-135.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-006mm" name="Falla Palena 006mm" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-72.32931 -43.66219 -72.36329 -43.45967 -72.43251 -43.22630 -72.47945 -43.02066 -72.47289 -42.65605</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>2.51504443e-03 2.07537565e-03 1.71256780e-03 1.41318439e-03 1.16613784e-03 9.62278855e-04 7.94057586e-04 6.55244004e-04 5.40697189e-04 4.46174934e-04 3.68176635e-04 3.03813649e-04 2.50702311e-04 2.06875658e-04 1.70710585e-04</occurRates>
+            </incrementalMFD>
+            <rake>180.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-006vv" name="Falla Teresa 006vv" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-73.94029 -46.85453 -73.28929 -46.16129</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>4.04468318e-04 3.33760983e-04 2.75414386e-04 2.27267680e-04 1.87537764e-04 1.54753254e-04 1.27699985e-04 1.05376047e-04 8.69546796e-05 7.17536529e-05 5.92100015e-05 4.88591749e-05 4.03178333e-05 3.32696507e-05</occurRates>
+            </incrementalMFD>
+            <rake>-135.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-006z" name="Falla Maihue-Anticura 006z" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-72.16680 -41.04561 -72.16315 -40.81119 -72.15085 -40.67891 -72.13208 -40.53340 -72.04631 -40.28718</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>2.25795482e-03 1.86322930e-03 1.53750792e-03 1.26872769e-03 1.04693441e-03 8.63914036e-04 7.12888463e-04 5.88264502e-04 4.85426743e-04 4.00566619e-04 3.30541361e-04 2.72757605e-04 2.25075345e-04 1.85728683e-04</occurRates>
+            </incrementalMFD>
+            <rake>180.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-006zz" name="Falla Golfo de Penas 006zz" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-74.69345 -47.69531 -74.46110 -47.46371 -74.02344 -47.00044</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>2.44041879e-03 2.01379574e-03 1.66175301e-03 1.37125281e-03 1.13153655e-03 9.33726409e-04 7.70496550e-04 6.35801802e-04 5.24653786e-04 4.32936167e-04 3.57252210e-04 2.94798982e-04 2.43263548e-04 2.00737307e-04</occurRates>
+            </incrementalMFD>
+            <rake>180.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-006uu" name="Falla Estero Francisco 006uu" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-73.69932 -46.39128 -73.32171 -45.90329</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.87015076e-04 3.19358838e-04 2.63529960e-04 2.17460835e-04 1.79445308e-04 1.48075485e-04 1.22189594e-04 1.00828957e-04 8.32024918e-05 6.86574058e-05 5.66550263e-05 4.67508490e-05</occurRates>
+            </incrementalMFD>
+            <rake>-135.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-006yy" name="Falla San Rafael 006yy" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-73.98399 -46.95072 -73.72550 -46.40316</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>2.41383044e-03 1.99185544e-03 1.64364821e-03 1.35631301e-03 1.11920846e-03 9.23553461e-04 7.62101992e-04 6.28874743e-04 5.18937684e-04 4.28219328e-04 3.53359948e-04 2.91587148e-04</occurRates>
+            </incrementalMFD>
+            <rake>180.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-006xx" name="Falla Seno Elefante 006xx" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-73.67366 -46.32639 -73.63723 -46.21324 -73.57809 -45.90131</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>2.17263836e-03 1.79282748e-03 1.47941343e-03 1.22078901e-03 1.00737616e-03 8.31271183e-04 6.85952087e-04 5.66037022e-04 4.67084972e-04 3.85431274e-04 3.18051909e-04</occurRates>
+            </incrementalMFD>
+            <rake>180.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-006tt" name="Falla Riesco-Mañihuales 006tt" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-73.30552 -45.89259 -73.08240 -45.78934 -72.85076 -45.64878 -72.66243 -45.51018</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>4.13900868e-04 3.41544576e-04 2.81837287e-04 2.32567758e-04 1.91911306e-04 1.58362233e-04 1.30678059e-04 1.07833507e-04 8.89825377e-05 7.34270099e-05 6.05908297e-05 4.99986129e-05</occurRates>
+            </incrementalMFD>
+            <rake>-135.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-006iii" name="Falla Punta Mano-Lago Yulton 006iii" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-72.93248 -45.63265 -72.90354 -45.46644 -72.88666 -45.42150 -72.90481 -45.31981 -72.91545 -45.15281 -72.89379 -45.03256</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>2.11913382e-03 1.74867636e-03 1.44298061e-03 1.19072522e-03 9.82567979e-04 8.10799856e-04 6.69059466e-04 5.52097494e-04 4.55582289e-04 3.75939438e-04 3.10219394e-04 2.55988232e-04 2.11237519e-04</occurRates>
+            </incrementalMFD>
+            <rake>180.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-006ddd" name="Falla Rio Cuervo 006ddd" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-73.08119 -45.75413 -73.09536 -45.66884 -73.09214 -45.56892 -73.05839 -45.34502 -73.00717 -45.17439 -72.92100 -45.09641 -72.89688 -45.05818</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>2.13476404e-03 1.76157418e-03 1.45362369e-03 1.19950772e-03 9.89815168e-04 8.16780124e-04 6.73994290e-04 5.56169634e-04 4.58942556e-04 3.78712279e-04 3.12507498e-04 2.57876341e-04 2.12795557e-04 1.75595593e-04</occurRates>
+            </incrementalMFD>
+            <rake>180.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-006kkk" name="Falla Rio Blanco 006kkk" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-72.72151 -45.52256 -72.70012 -45.32033 -72.71760 -45.21592 -72.71840 -45.10415 -72.73248 -45.03128</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>2.06852967e-03 1.70691860e-03 1.40852275e-03 1.16229113e-03 9.59104612e-04 7.91438250e-04 6.53082569e-04 5.38913606e-04 4.44703149e-04 3.66962141e-04 3.02811467e-04 2.49875326e-04</occurRates>
+            </incrementalMFD>
+            <rake>180.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-006mmm" name="Falla Los Palos 006mmm" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-72.76362 -45.38180 -72.75912 -45.23238 -72.77253 -45.20165 -72.74880 -45.15746 -72.75539 -45.07340</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>1.91340018e-03 1.57890815e-03 1.30289052e-03 1.07512505e-03 8.87176513e-04 7.32084298e-04 6.04104608e-04 4.98497753e-04 4.11352614e-04 3.39441797e-04</occurRates>
+            </incrementalMFD>
+            <rake>180.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-006bbb" name="Falla Rio Cuervo 006bbb" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-73.00697 -45.17154 -72.96702 -45.10053 -72.95755 -45.06085</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>2.24688972e-03 1.85409855e-03 1.52997336e-03 1.26251029e-03 1.04180391e-03</occurRates>
+            </incrementalMFD>
+            <rake>180.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-006eee" name="Falla Punta Colas 006eee" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-73.03533 -45.49540 -72.99673 -45.37101 -72.98779 -45.22461</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>2.04429407e-03 1.68691976e-03 1.39202002e-03 1.14867333e-03 9.47867417e-04 7.82165491e-04 6.45430832e-04 5.32599511e-04 4.39492856e-04</occurRates>
+            </incrementalMFD>
+            <rake>180.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-006pp" name="Falla Fiordo Puyuhuapi 006pp" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-73.21483 -44.96531 -72.96316 -44.86716 -72.74794 -44.75058</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>4.02975242e-04 3.32528919e-04 2.74397707e-04 2.26428731e-04 1.86845477e-04 1.54181990e-04 1.27228587e-04 1.04987056e-04 8.66336905e-05 7.14887776e-05</occurRates>
+            </incrementalMFD>
+            <rake>-135.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-006oo" name="Falla Puerto Cisnes 006oo" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-72.69139 -44.70240 -72.61276 -44.51199 -72.47848 -44.14045 -72.40338 -43.93638 -72.33515 -43.68853</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>2.58966449e-03 2.13695097e-03 1.76337879e-03 1.45511283e-03 1.20073654e-03 9.90829168e-04 8.17616861e-04 6.74684752e-04 5.56739393e-04 4.59412712e-04 3.79100244e-04 3.12827642e-04 2.58140518e-04 2.13013551e-04 1.75775479e-04</occurRates>
+            </incrementalMFD>
+            <rake>180.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-035" name="Falla Lago Yelcho" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-72.42658 -43.21856 -71.87016 -43.52166</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.53294503e-04 2.91533144e-04 2.40568629e-04 1.98513501e-04 1.63810262e-04 1.35173688e-04 1.11543230e-04 9.20437437e-05 7.59530697e-05 6.26752950e-05 5.17186814e-05 4.26774537e-05</occurRates>
+            </incrementalMFD>
+            <rake>45.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-029" name="Falla Estuario Reloncavi" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-72.55040 -41.74767 -72.35067 -41.66740</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.25561981e-04 2.68648697e-04 2.21684738e-04 1.82930807e-04 1.50951665e-04 1.24562973e-04 1.02787433e-04</occurRates>
+            </incrementalMFD>
+            <rake>-135.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-025" name="Falla Calbuco-Reloncavi" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-72.66200 -41.31707 -72.48160 -41.38343 -72.33282 -41.42501</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.35809603e-04 2.77104876e-04 2.28662646e-04 1.88688869e-04 1.55703128e-04 1.28483806e-04 1.06022844e-04 8.74884064e-05 7.21940760e-05</occurRates>
+            </incrementalMFD>
+            <rake>45.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-026" name="Falla Rio Puelo" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-72.30681 -41.54708 -72.20163 -41.62175</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.48217676e-04 2.87343825e-04 2.37111668e-04 1.95660870e-04 1.61456316e-04</occurRates>
+            </incrementalMFD>
+            <rake>45.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-027" name="Falla Tagua-Tagua" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-72.19801 -41.62566 -72.12907 -41.72335</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.54535688e-04 2.92557351e-04 2.41413788e-04 1.99210914e-04 1.64385756e-04</occurRates>
+            </incrementalMFD>
+            <rake>45.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-024" name="Falla Osorno-Puntiagudo" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-72.54447 -41.12513 -72.17542 -40.92144</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.51435900e-04 2.89999454e-04 2.39303051e-04 1.97469166e-04 1.62948493e-04 1.34462569e-04 1.10956427e-04 9.15595222e-05 7.55534976e-05 6.23455744e-05</occurRates>
+            </incrementalMFD>
+            <rake>-135.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-006w" name="Falla Pirihueico-Maihue 006w" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-72.00214 -40.26886 -71.93612 -40.18094 -71.87751 -40.05848 -71.85598 -39.95892 -71.83741 -39.75694 -71.80379 -39.67373</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>2.18043120e-03 1.79925800e-03 1.48471980e-03 1.22516775e-03 1.01098942e-03 8.34252791e-04 6.88412464e-04 5.68067288e-04 4.68760315e-04 3.86813741e-04 3.19192700e-04 2.63392865e-04 2.17347707e-04</occurRates>
+            </incrementalMFD>
+            <rake>180.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-020a" name="Falla Riñihue-Choshuenco 020a" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-72.33602 -39.79337 -71.96289 -39.96748</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.41390975e-04 2.81710537e-04 2.32463166e-04 1.91824999e-04 1.58291014e-04 1.30619290e-04 1.07785012e-04 8.89425199e-05 7.33939879e-05 6.05635805e-05</occurRates>
+            </incrementalMFD>
+            <rake>45.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-020b" name="Falla Riñihue-Choshuenco 020b" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-71.87901 -40.05855 -71.53668 -40.16827</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.53195177e-04 2.91451182e-04 2.40500995e-04 1.98457691e-04 1.63764208e-04 1.35135685e-04 1.11511871e-04 9.20178663e-05 7.59317161e-05</occurRates>
+            </incrementalMFD>
+            <rake>45.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-006x" name="Falla Neltume 006x" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-72.10030 -40.08788 -72.05009 -40.00674</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>2.35453457e-03 1.94292541e-03 1.60327191e-03 1.32299512e-03</occurRates>
+            </incrementalMFD>
+            <rake>180.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-021a" name="Falla Llifen 021a" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-72.26520 -40.18915 -72.14918 -40.22504</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.06913793e-04 2.53260502e-04 2.08986638e-04 1.72452532e-04 1.42305155e-04</occurRates>
+            </incrementalMFD>
+            <rake>45.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-021b" name="Falla Llifen 021b" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-71.93727 -40.30064 -71.68638 -40.37988</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.17924667e-04 2.62346504e-04 2.16484266e-04 1.78639459e-04 1.47410511e-04 1.21640867e-04 1.00376157e-04 8.28288477e-05</occurRates>
+            </incrementalMFD>
+            <rake>45.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-006r" name="Falla Reigolil 006r" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-71.71466 -40.00708 -71.66853 -39.82511 -71.54583 -39.50381 -71.53998 -39.39811</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>2.19367521e-03 1.81018676e-03 1.49373804e-03 1.23260946e-03 1.01713021e-03 8.39320073e-04 6.92593906e-04 5.71517749e-04 4.71607582e-04 3.89163262e-04 3.21131488e-04 2.64992723e-04 2.18667885e-04</occurRates>
+            </incrementalMFD>
+            <rake>180.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-006u" name="Falla Neltume 006u" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-71.97664 -39.80636 -71.92835 -39.71422</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>1.91357541e-03 1.57905275e-03 1.30300984e-03 1.07522351e-03 8.87257761e-04</occurRates>
+            </incrementalMFD>
+            <rake>180.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-017" name="Falla Pellaifa" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-72.19010 -39.44745 -72.11780 -39.49143 -71.99369 -39.54760 -71.92441 -39.62095</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.39404548e-04 2.80071369e-04 2.31110550e-04 1.90708841e-04 1.57369978e-04 1.29859265e-04 1.07157851e-04 8.84249966e-05 7.29669357e-05</occurRates>
+            </incrementalMFD>
+            <rake>45.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-018" name="Falla Calafquen" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-72.11214 -39.54449 -71.98612 -39.60537</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.68069861e-04 3.03725540e-04 2.50629605e-04 2.06815663e-04 1.70661077e-04</occurRates>
+            </incrementalMFD>
+            <rake>45.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-019" name="Falla Panguipulli" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-72.21806 -39.70499 -72.10866 -39.78111</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.64222286e-04 3.00550581e-04 2.48009678e-04 2.04653739e-04 1.68877092e-04</occurRates>
+            </incrementalMFD>
+            <rake>45.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-006t" name="Falla Liquiñe 006t" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-71.86070 -39.68634 -71.79551 -39.56810</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>1.88981124e-03 1.55944292e-03 1.28682811e-03 1.06187060e-03 8.76239150e-04 7.23058956e-04</occurRates>
+            </incrementalMFD>
+            <rake>180.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-006q" name="Falla Caburgua 006q" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-71.78344 -39.46724 -71.78037 -39.33970</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>1.87661875e-03 1.54855669e-03 1.27784496e-03 1.05445784e-03 8.70122256e-04 7.18011390e-04</occurRates>
+            </incrementalMFD>
+            <rake>180.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-006p" name="Falla Caburgua 006p" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-71.79878 -39.29880 -71.78108 -39.20584 -71.74257 -39.09003</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>1.96791873e-03 1.62389601e-03 1.34001380e-03 1.10575861e-03 9.12454852e-04 7.52943591e-04 6.21317373e-04 5.12701460e-04</occurRates>
+            </incrementalMFD>
+            <rake>180.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-015" name="Falla Catripulli" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-72.08431 -39.18731 -71.98202 -39.22733 -71.70094 -39.35869 -71.54282 -39.44944</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.46068101e-04 2.85570029e-04 2.35647959e-04 1.94453041e-04 1.60459633e-04 1.32408800e-04 1.09261688e-04 9.01610506e-05 7.43995006e-05 6.13933139e-05 5.06608104e-05 4.18045150e-05</occurRates>
+            </incrementalMFD>
+            <rake>45.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-006o" name="Falla Caburgua 006o" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-71.88727 -39.26413 -71.83965 -39.22383 -71.79933 -39.14987 -71.78692 -39.10293</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>2.10900423e-03 1.74031758e-03 1.43608308e-03 1.18503348e-03 9.77871247e-04 8.06924186e-04 6.65861323e-04</occurRates>
+            </incrementalMFD>
+            <rake>180.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-004b" name="Falla Lanalhue 004b" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-72.44547 -38.88651 -72.64900 -38.66225 -72.74607 -38.56659 -73.04584 -38.17732 -73.27286 -37.95479</gml:posList>
+                </gml:LineString>
+                <dip>72.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>6.24205534e-04 4.94866703e-04 3.92327592e-04 3.11035150e-04 2.46586951e-04 1.95492774e-04 1.54985593e-04 1.22871723e-04 9.74120240e-05 7.72277152e-05 6.12257065e-05 4.85394023e-05 3.84817704e-05 3.05081352e-05 2.41866813e-05 1.91750675e-05</occurRates>
+            </incrementalMFD>
+            <rake>45.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-001a" name="San Ramon 01a" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-70.53471 -33.61728 -70.52691 -33.52932 -70.51801 -33.49681 -70.52069 -33.43614 -70.54002 -33.40550 -70.54759 -33.36916</gml:posList>
+                </gml:LineString>
+                <dip>37.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.22804223e-04 2.60978452e-04 2.10993995e-04 1.70582917e-04 1.37911658e-04 1.11497832e-04 9.01429708e-05 7.28781450e-05 5.89200020e-05 4.76352223e-05 3.85117842e-05</occurRates>
+            </incrementalMFD>
+            <rake>90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-003" name="Falla Pichilemu" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-71.98286 -34.36954 -71.83317 -34.53624 -71.72501 -34.58664</gml:posList>
+                </gml:LineString>
+                <dip>72.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>4.91766581e-04 3.89869832e-04 3.09086652e-04 2.45042192e-04 1.94268098e-04 1.54014676e-04 1.22101986e-04 9.68017806e-05 7.67439176e-05</occurRates>
+            </incrementalMFD>
+            <rake>-90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-002b" name="Falla Topocalma 002b" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-71.94803 -34.08466 -71.78500 -34.22681 -71.78095 -34.25188 -71.72219 -34.32721</gml:posList>
+                </gml:LineString>
+                <dip>72.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>4.93533533e-04 3.91270662e-04 3.10197222e-04 2.45922646e-04 1.94966117e-04 1.54568062e-04 1.22540707e-04 9.71495962e-05 7.70196639e-05</occurRates>
+            </incrementalMFD>
+            <rake>-90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-002c" name="Falla Topocalma 002c" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-71.61012 -34.42148 -71.70860 -34.35136 -71.80404 -34.28123 -71.93024 -34.15068</gml:posList>
+                </gml:LineString>
+                <dip>72.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>5.07960404e-04 4.02708206e-04 3.19264844e-04 2.53111407e-04 2.00665327e-04 1.59086364e-04 1.26122792e-04 9.99894533e-05 7.92710869e-05 6.28456803e-05</occurRates>
+            </incrementalMFD>
+            <rake>-90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-006e" name="Falla Ralco 006e" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-71.30737 -38.03392 -71.29266 -38.01018 -71.28251 -37.93359 -71.25965 -37.87629</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>1.88592952e-03 1.55623979e-03 1.28418494e-03 1.05968949e-03 8.74439332e-04 7.21573774e-04 5.95431487e-04</occurRates>
+            </incrementalMFD>
+            <rake>180.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-012" name="Falla Sierra Nevada" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-71.57118 -38.60671 -71.42559 -38.55671</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.99099882e-04 3.29331033e-04 2.71758860e-04 2.24251196e-04 1.85048609e-04</occurRates>
+            </incrementalMFD>
+            <rake>-135.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-013" name="Falla Escorial" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-71.37059 -38.51361 -71.45108 -38.63211 -71.59390 -38.75495 -71.63843 -38.81709</gml:posList>
+                </gml:LineString>
+                <dip>72.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.97093265e-04 3.27675203e-04 2.70392495e-04 2.23123693e-04 1.84118211e-04 1.51931492e-04 1.25371511e-04 1.03454626e-04 8.53691527e-05 7.04453007e-05</occurRates>
+            </incrementalMFD>
+            <rake>-135.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-010" name="Falla Bio-Bio Aluminé" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-71.31283 -38.33337 -71.25696 -38.39368 -71.04150 -38.67658</gml:posList>
+                </gml:LineString>
+                <dip>72.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.56638983e-04 2.94292958e-04 2.42845984e-04 2.00392739e-04 1.65360980e-04 1.36453316e-04 1.12599160e-04 9.29150805e-05 7.66720833e-05 6.32686139e-05 5.22082789e-05</occurRates>
+            </incrementalMFD>
+            <rake>45.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-006m" name="Falla Troyo 006m" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-71.36670 -38.44385 -71.29315 -38.19474</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>1.90891943e-03 1.57521070e-03 1.29983944e-03 1.07260735e-03 8.85098946e-04 7.30369922e-04 6.02689931e-04 4.97330383e-04 4.10389319e-04</occurRates>
+            </incrementalMFD>
+            <rake>180.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-006gc" name="Falla Lolco 006c" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-71.43628 -38.18203 -71.44669 -38.30340 -71.46357 -38.34429 -71.51557 -38.37752 -71.64412 -38.42622</gml:posList>
+                </gml:LineString>
+                <dip>72.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>2.11234162e-03 1.74307154e-03 1.43835560e-03 1.18690873e-03 9.79418674e-04 8.08201099e-04 6.66915011e-04 5.50327923e-04 4.54122067e-04 3.74734486e-04</occurRates>
+            </incrementalMFD>
+            <rake>-135.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-006gb" name="Falla Lolco 006b" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-71.30983 -38.03740 -71.37280 -38.07342 -71.40245 -38.10258 -71.47802 -38.25882 -71.53695 -38.32561 -71.62559 -38.36657</gml:posList>
+                </gml:LineString>
+                <dip>72.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>2.26634956e-03 1.87015651e-03 1.54322414e-03 1.27344463e-03 1.05082675e-03 8.67125939e-04 7.15538876e-04 5.90451582e-04 4.87231487e-04 4.02055866e-04 3.31770265e-04</occurRates>
+            </incrementalMFD>
+            <rake>-135.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-008" name="Falla Ranquil" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-71.33009 -38.32990 -71.28709 -38.29069 -71.09929 -38.16852</gml:posList>
+                </gml:LineString>
+                <dip>72.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.92306059e-04 3.23724875e-04 2.67132746e-04 2.20433798e-04 1.81898551e-04 1.50099863e-04 1.23860079e-04 1.02207416e-04</occurRates>
+            </incrementalMFD>
+            <rake>-135.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-007" name="Falla Cahquilvin" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-71.13320 -38.00615 -71.21316 -38.03004 -71.33828 -38.08117 -71.41262 -38.12719</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.88254258e-04 3.20381392e-04 2.64373756e-04 2.18157123e-04 1.80019874e-04 1.48549608e-04 1.22580832e-04 1.01151802e-04</occurRates>
+            </incrementalMFD>
+            <rake>-135.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-006j" name="Falla Troyo 006j" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-71.35127 -38.19445 -71.32616 -38.07824</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>2.27059437e-03 1.87365925e-03 1.54611456e-03 1.27582975e-03 1.05279492e-03</occurRates>
+            </incrementalMFD>
+            <rake>180.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-006k" name="Falla Troyo 006k" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-71.34329 -38.23237 -71.31188 -38.13397</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>1.95418538e-03 1.61256347e-03 1.33066236e-03 1.09804194e-03 9.06087180e-04</occurRates>
+            </incrementalMFD>
+            <rake>180.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-006b" name="Falla Malalcahuello 006b" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-71.60502 -38.97829 -71.60994 -38.90428 -71.64451 -38.83160 -71.64196 -38.72963 -71.65687 -38.51953 -71.64800 -38.38323</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>2.10411715e-03 1.73628484e-03 1.43275532e-03 1.18228747e-03 9.75605280e-04 8.05054345e-04 6.64318359e-04 5.48185206e-04 4.52353929e-04 3.73275446e-04 3.08021109e-04 2.54174241e-04 2.09740642e-04</occurRates>
+            </incrementalMFD>
+            <rake>180.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-006a" name="Falla Malalcahuello 006a" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-71.64104 -38.24178 -71.62388 -38.16778 -71.62419 -38.13638 -71.58892 -38.00832 -71.56235 -37.97419</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>2.07303650e-03 1.71063757e-03 1.41159159e-03 1.16482348e-03 9.61194272e-04 7.93162605e-04 6.54505479e-04 5.40087770e-04 4.45672051e-04</occurRates>
+            </incrementalMFD>
+            <rake>180.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-006f" name="Falla Lomin 006f" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-71.28502 -38.01338 -71.25759 -37.97378 -71.21443 -37.93694 -71.08986 -37.87351</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>1.95584957e-03 1.61393673e-03 1.33179555e-03 1.09897703e-03 9.06858804e-04 7.48325819e-04 6.17506859e-04 5.09557082e-04</occurRates>
+            </incrementalMFD>
+            <rake>180.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-006n" name="Falla Troyo 006n" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-71.43696 -38.91485 -71.42173 -38.79583 -71.39201 -38.69076 -71.38522 -38.62082 -71.37033 -38.57558</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>2.10300585e-03 1.73536781e-03 1.43199860e-03 1.18166303e-03 9.75090008e-04 8.04629151e-04 6.63967495e-04 5.47895679e-04 4.52115016e-04 3.73078299e-04</occurRates>
+            </incrementalMFD>
+            <rake>180.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-009" name="Falla Tolhuaca Pemehue" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-71.89229 -38.03703 -71.76604 -38.18589 -71.65676 -38.29353</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.22555113e-04 2.66167476e-04 2.19637273e-04 1.81241271e-04 1.49557486e-04 1.23412518e-04 1.01838095e-04 8.40352168e-05 6.93445575e-05 5.72220533e-05</occurRates>
+            </incrementalMFD>
+            <rake>45.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-014" name="Falla Sollipulli-Icalma" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-71.66847 -39.03451 -71.51649 -38.97219 -71.33473 -38.84820 -71.17388 -38.77830</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.91206051e-04 3.22817165e-04 2.66383718e-04 2.19815712e-04 1.81388516e-04 1.49678990e-04 1.23512781e-04 1.01920831e-04 8.41034892e-05 6.94008948e-05 5.72685419e-05</occurRates>
+            </incrementalMFD>
+            <rake>-135.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-023a" name="Falla Pullehue-Cordon Caulle 023a" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-72.43968 -40.31869 -72.31321 -40.39030 -72.24612 -40.45307 -72.14524 -40.52403</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.11223753e-04 2.56817014e-04 2.11921417e-04 1.74874266e-04 1.44303532e-04 1.19077036e-04 9.82605236e-05 8.10830600e-05 6.69084835e-05 5.52118428e-05</occurRates>
+            </incrementalMFD>
+            <rake>45.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-023c" name="Falla Pullehue-Cordon Caulle 023c" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-72.29113 -40.47409 -72.15304 -40.55718</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.28273589e-04 2.70886274e-04 2.23531152e-04 1.84454440e-04 1.52208943e-04 1.25600459e-04</occurRates>
+            </incrementalMFD>
+            <rake>45.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-016" name="Falla Villarrica-Quetrupillan-Lanin" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-71.57466 -39.58195 -72.20244 -39.29085</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.95290020e-04 3.26187194e-04 2.69164613e-04 2.22110464e-04 1.83282110e-04 1.51241554e-04 1.24802185e-04 1.02984827e-04 8.49814820e-05 7.01254008e-05 5.78663931e-05 4.77504501e-05</occurRates>
+            </incrementalMFD>
+            <rake>45.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-005" name="Falla Callaqui" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-71.55145 -37.96440 -71.10502 -37.81308</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.90628829e-04 3.22340851e-04 2.65990670e-04 2.19491375e-04 1.81120879e-04 1.49458140e-04 1.23330539e-04 1.01770448e-04 8.39793950e-05 6.92984942e-05</occurRates>
+            </incrementalMFD>
+            <rake>-135.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-006aa" name="Falla Maihue-Anticura 006aa" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-72.04620 -40.48860 -72.02752 -40.36814</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>1.78434909e-03 1.47241719e-03 1.21501583e-03 1.00261222e-03 8.27340050e-04 6.82708177e-04</occurRates>
+            </incrementalMFD>
+            <rake>180.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-022" name="Falla Futrono" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-72.08035 -40.36108 -72.38805 -40.09673</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.60273952e-04 2.97292477e-04 2.45321141e-04 2.02435201e-04 1.67046388e-04 1.37844088e-04 1.13746804e-04 9.38620980e-05 7.74535475e-05 6.39134660e-05</occurRates>
+            </incrementalMFD>
+            <rake>45.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-011" name="Falla Las Raices" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-71.56641 -38.54238 -71.36045 -38.42137</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.87545817e-04 3.19796797e-04 2.63891357e-04 2.17759054e-04 1.79691394e-04 1.48278551e-04 1.22357161e-04</occurRates>
+            </incrementalMFD>
+            <rake>-135.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-056b" name="Falla Lago Fagnano, sección occidental" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-70.95639 -54.10471 -71.41987 -53.93091 -71.93236 -53.79276 -72.40029 -53.61450 -72.78354 -53.44070 -73.10441 -53.32037 -73.42973 -53.12874 -73.68375 -52.94157</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>2.74127333e-03 2.28009184e-03 1.89649779e-03 1.57743815e-03 1.31205591e-03 1.09132057e-03 9.07720911e-04 7.55009368e-04 6.27989439e-04 5.22338864e-04 4.34462544e-04 3.61370204e-04 3.00574643e-04 2.50007099e-04 2.07946847e-04 1.72962654e-04 1.43864069e-04 1.19660921e-04</occurRates>
+            </incrementalMFD>
+            <rake>-45.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-056c" name="Falla Lago Fagnano, sección occidental" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-68.67818 -54.37129 -69.33329 -54.27947 -69.56734 -54.22579 -69.93404 -54.17120</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>2.08571187e-03 1.73481957e-03 1.44296007e-03 1.20020191e-03 9.98284463e-04 8.30336850e-04 6.90644109e-04 5.74452749e-04 4.77808985e-04 3.97424203e-04 3.30563054e-04 2.74950372e-04 2.28693758e-04 1.90219183e-04</occurRates>
+            </incrementalMFD>
+            <rake>-45.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-056d" name="Falla Lago Fagnano, sección occidental" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-69.25804 -54.34841 -68.91596 -54.38329 -68.70504 -54.43168 -68.59917 -54.44457</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>1.90353296e-03 1.58328975e-03 1.31692306e-03 1.09536889e-03 9.11088156e-04 7.57810121e-04 6.30319004e-04 5.24276512e-04 4.36074208e-04 3.62710728e-04 3.01689643e-04</occurRates>
+            </incrementalMFD>
+            <rake>-45.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-056e" name="Falla Lago Fagnano, sección occidental" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-69.50395 -54.18655 -69.83233 -54.13582 -70.06813 -54.08591</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>2.01946089e-03 1.67971441e-03 1.39712559e-03 1.16207845e-03 9.66574753e-04 8.03961862e-04 6.68706350e-04 5.56205715e-04 4.62631763e-04 3.84800340e-04</occurRates>
+            </incrementalMFD>
+            <rake>-45.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-056f" name="Falla Lago Fagnano, sección occidental" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-70.85428 -53.94394 -70.58617 -54.12042</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>1.69677764e-03 1.41131817e-03 1.17388333e-03 9.76393621e-04 8.12128841e-04 6.75499347e-04 5.61855884e-04 4.67331369e-04 3.88709302e-04</occurRates>
+            </incrementalMFD>
+            <rake>-45.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-056g" name="Falla Lago Fagnano, sección occidental" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-70.47702 -54.25433 -70.55469 -54.21355 -70.76751 -54.14026 -70.81139 -54.11150</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>1.75126658e-03 1.45664009e-03 1.21158046e-03 1.00774873e-03 8.38208884e-04 6.97191782e-04 5.79898866e-04 4.82338868e-04 4.01191995e-04</occurRates>
+            </incrementalMFD>
+            <rake>-45.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-056h" name="Falla Lago Fagnano, sección occidental" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-69.95669 -54.31590 -70.15266 -54.37892</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>1.87477322e-03 1.55936845e-03 1.29702618e-03 1.07881939e-03 8.97322881e-04 7.46360664e-04</occurRates>
+            </incrementalMFD>
+            <rake>-45.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-056i" name="Falla Lago Fagnano, sección occidental" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-69.17055 -54.42981 -69.03691 -54.45706 -68.97891 -54.48042 -68.80615 -54.51026</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>2.03082875e-03 1.68916978e-03 1.40499022e-03 1.16861997e-03 9.72015750e-04 8.08487486e-04 6.72470600e-04 5.59336682e-04</occurRates>
+            </incrementalMFD>
+            <rake>-45.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="CL-056j" name="Falla Lago Fagnano, sección occidental" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-69.62059 -54.31194 -69.72372 -54.30636 -69.88051 -54.31652</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>1.70874239e-03 1.42127002e-03 1.18216091e-03 9.83278615e-04 8.17855529e-04 6.80262599e-04 5.65817785e-04</occurRates>
+            </incrementalMFD>
+            <rake>-45.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="AR-0002a" name="Sistema de fallas Aconquija" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-66.37193 -27.35023 -66.33971 -27.31319 -66.31115 -27.29152 -66.27384 -27.27873 -66.19836 -27.21686 -66.13503 -27.13477 -66.12127 -27.10538 -66.10891 -27.05734 -66.09965 -26.98632 -66.07291 -26.89893</gml:posList>
+                </gml:LineString>
+                <dip>72.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>5.97522490e-04 4.65919031e-04 3.63301043e-04 2.83284518e-04 2.20891515e-04 1.72240481e-04 1.34304765e-04 1.04724336e-04 8.16589539e-05 6.36736882e-05 4.96496511e-05 3.87143877e-05</occurRates>
+            </incrementalMFD>
+            <rake>90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="AR-0015a" name="Falla Pismanta-Las Flores" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-69.23393 -30.07876 -69.24142 -30.32063</gml:posList>
+                </gml:LineString>
+                <dip>52.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.06207143e-04 2.53556369e-04 2.09958630e-04 1.73857303e-04 1.43963416e-04 1.19209633e-04 9.87121377e-05 8.17390835e-05 6.76844603e-05 5.60464587e-05</occurRates>
+            </incrementalMFD>
+            <rake>90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="AR-0017i" name="Falla La Cantera" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-68.97533 -31.05298 -68.99752 -31.13390 -69.06944 -31.23006</gml:posList>
+                </gml:LineString>
+                <dip>20.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.92613338e-04 3.25105455e-04 2.69205211e-04 2.22916733e-04 1.84587325e-04 1.52848465e-04 1.26566943e-04 1.04804395e-04 8.67838080e-05 7.18617699e-05 5.95055010e-05 4.92738302e-05</occurRates>
+            </incrementalMFD>
+            <rake>90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="AR-0019a" name="Falla Maradona-Acequion" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-68.87399 -31.83022 -68.90435 -31.67964</gml:posList>
+                </gml:LineString>
+                <dip>52.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.51552947e-04 2.91105191e-04 2.41051121e-04 1.99603597e-04 1.65282765e-04 1.36863227e-04 1.13330285e-04 9.38437144e-05</occurRates>
+            </incrementalMFD>
+            <rake>90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="AR-0020a" name="Falla Las Tapias-Villicum" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-68.64676 -31.44431 -68.61171 -31.37585 -68.58145 -31.33672 -68.53943 -31.19866 -68.54419 -31.16892 -68.52039 -31.04875 -68.50612 -31.01306</gml:posList>
+                </gml:LineString>
+                <dip>72.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>5.19756334e-04 4.30386853e-04 3.56384005e-04 2.95105572e-04 2.44363658e-04 2.02346559e-04 1.67554089e-04 1.38744008e-04 1.14887676e-04 9.51333193e-05 7.87756249e-05 6.52305535e-05</occurRates>
+            </incrementalMFD>
+            <rake>90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="AR-0022e" name="Falla Rinconada" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-68.64758 -31.90378 -68.61818 -31.86703 -68.60490 -31.83300 -68.59840 -31.78409 -68.61733 -31.69344</gml:posList>
+                </gml:LineString>
+                <dip>37.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>1.81407714e-03 1.50215572e-03 1.24386762e-03 1.02999086e-03 8.52889124e-04 7.06239141e-04 5.84804882e-04 4.84250632e-04 4.00986178e-04 3.32038627e-04 2.74946260e-04</occurRates>
+            </incrementalMFD>
+            <rake>90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="AR-0023b" name="Falla Los Berros" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-68.75702 -32.19628 -68.73914 -32.17112 -68.71231 -32.10405 -68.63115 -31.97642 -68.60666 -31.90679 -68.57550 -31.85260</gml:posList>
+                </gml:LineString>
+                <dip>37.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.56346393e-04 2.95074428e-04 2.44337868e-04 2.02325204e-04 1.67536406e-04 1.38729366e-04 1.14875551e-04 9.51232792e-05 7.87673111e-05 6.52236692e-05 5.40087883e-05 4.47222495e-05 3.70324843e-05</occurRates>
+            </incrementalMFD>
+            <rake>90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="AR-0024a" name="Falla Cerro Salinas" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-68.69170 -32.24293 -68.68818 -32.19605 -68.67143 -32.13517 -68.64281 -32.09710 -68.58635 -32.01879 -68.58578 -31.99690 -68.56820 -31.96701</gml:posList>
+                </gml:LineString>
+                <dip>20.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>4.18592283e-04 3.46617451e-04 2.87018329e-04 2.37666975e-04 1.96801337e-04 1.62962340e-04 1.34941787e-04 1.11739227e-04 9.25262308e-05 7.66168121e-05 6.34429377e-05 5.25342445e-05 4.35012461e-05 3.60214262e-05</occurRates>
+            </incrementalMFD>
+            <rake>90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="AR-0025a" name="Falla Niquizanga" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-67.97078 -31.76155 -67.91911 -31.72579 -67.87698 -31.60252 -67.85108 -31.58049</gml:posList>
+                </gml:LineString>
+                <dip>37.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>6.24832656e-04 5.03764213e-04 4.06154159e-04 3.27457165e-04 2.64008610e-04 2.12853935e-04 1.71611061e-04 1.38359463e-04 1.11550741e-04 8.99365148e-05</occurRates>
+            </incrementalMFD>
+            <rake>90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="AR-0030a" name="Falla Cerro La Cal" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-68.98480 -32.08064 -68.96662 -32.10031 -68.96617 -32.11711 -68.93407 -32.13562 -68.92318 -32.28078 -68.87745 -32.35346 -68.87628 -32.38687 -68.85823 -32.41378 -68.86017 -32.46801 -68.83392 -32.53699 -68.84180 -32.63401 -68.85668 -32.65483 -68.86084 -32.73567 -68.84240 -32.82073 -68.85073 -32.91710</gml:posList>
+                </gml:LineString>
+                <dip>37.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>2.94064922e-03 2.43501942e-03 2.01633011e-03 1.66963231e-03 1.38254746e-03 1.14482540e-03 9.47978443e-04 7.84978331e-04 6.50005266e-04 5.38240139e-04 4.45692461e-04 3.69057890e-04 3.05600247e-04 2.53053826e-04 2.09542497e-04 1.73512721e-04</occurRates>
+            </incrementalMFD>
+            <rake>90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="AR-0050a" name="Falla El Molino" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-64.98524 -32.40544 -64.98809 -32.33798 -65.00344 -32.33262 -65.00344 -32.31514 -65.02164 -32.30193 -65.02771 -32.21966 -65.04377 -32.15649 -65.01534 -32.03229</gml:posList>
+                </gml:LineString>
+                <dip>37.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>9.60821182e-04 7.74562028e-04 6.24409980e-04 5.03365527e-04 4.05786041e-04 3.27122741e-04 2.63708647e-04 2.12587636e-04 1.71376645e-04 1.38154575e-04 1.11372740e-04 8.97826743e-05 7.23779321e-05</occurRates>
+            </incrementalMFD>
+            <rake>90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="AR-0060a" name="Falla Zonda" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-68.72051 -31.70049 -68.73003 -31.66480 -68.71277 -31.56664 -68.66342 -31.48209</gml:posList>
+                </gml:LineString>
+                <dip>52.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>2.91444227e-04 2.41331862e-04 1.99836065e-04 1.65475262e-04 1.37022625e-04 1.13462276e-04 9.39530096e-05 7.77982634e-05 6.44212444e-05 5.33443363e-05</occurRates>
+            </incrementalMFD>
+            <rake>90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="AR-0268a" name="Grupo de fallas El Duraznillo" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-66.74411 -29.15241 -66.77172 -29.27086 -66.86417 -29.37814 -66.86966 -29.39833</gml:posList>
+                </gml:LineString>
+                <dip>52.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.77238270e-05 3.13335802e-05 2.60258125e-05 2.16171568e-05 1.79553076e-05 1.49137592e-05 1.23874354e-05 1.02890595e-05 8.54613904e-06 7.09846148e-06</occurRates>
+            </incrementalMFD>
+            <rake>90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="AR-0005a" name="Falla Chumbicha" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-66.18995 -28.80715 -66.33057 -28.89373</gml:posList>
+                </gml:LineString>
+                <dip>52.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>2.84886842e-04 2.36628291e-04 1.96544522e-04 1.63250763e-04 1.35596817e-04 1.12627326e-04 9.35487628e-05 7.77020227e-05</occurRates>
+            </incrementalMFD>
+            <rake>90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="AR-0028a" name="Falla Las Peñas" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-68.87988 -32.23979 -68.84537 -32.28024 -68.81444 -32.33080 -68.81385 -32.40992 -68.80195 -32.45573 -68.79481 -32.55090</gml:posList>
+                </gml:LineString>
+                <dip>37.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>7.79475849e-04 6.45448908e-04 5.34467224e-04 4.42568280e-04 3.66470896e-04 3.03458074e-04 2.51279989e-04 2.08073662e-04 1.72296445e-04 1.42670940e-04 1.18139392e-04 9.78259191e-05</occurRates>
+            </incrementalMFD>
+            <rake>90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="AR-0056a" name="Sistema de fallas Fagnano" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-70.24782 -54.06014 -70.12749 -54.10916 -69.83782 -54.18938 -69.61054 -54.23395 -69.25403 -54.34981 -69.14262 -54.40775 -68.71480 -54.49688 -68.59002 -54.51470 -68.54586 -54.53463 -68.16277 -54.57270 -67.93779 -54.56318 -67.78711 -54.54117</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>2.51697143e-03 2.09352565e-03 1.74131879e-03 1.44836588e-03 1.20469827e-03 1.00202437e-03 8.33447573e-04 6.93231496e-04 5.76604843e-04 4.79599019e-04 3.98913089e-04 3.31801455e-04 2.75980429e-04 2.29550523e-04 1.90931808e-04 1.58810161e-04 1.32092538e-04</occurRates>
+            </incrementalMFD>
+            <rake>0.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="AR-0056b" name="Sistema de fallas Fagnano" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-67.63197 -54.54950 -67.38570 -54.55069 -67.28338 -54.53582</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>1.81695694e-03 1.51127896e-03 1.25702708e-03 1.04554959e-03 8.69650268e-04 7.23343586e-04 6.01650989e-04 5.00431496e-04</occurRates>
+            </incrementalMFD>
+            <rake>0.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="AR-0056d" name="Sistema de fallas Fagnano" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-67.23419 -54.53758 -66.96174 -54.55483 -66.87013 -54.57922 -66.78328 -54.58577</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>1.92379244e-03 1.60014085e-03 1.33093919e-03 1.10702700e-03 9.20784953e-04 7.65875565e-04 6.37027548e-04 5.29856436e-04 4.40715387e-04</occurRates>
+            </incrementalMFD>
+            <rake>0.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="AR-0056g" name="Sistema de fallas Fagnano" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-66.73408 -54.55662 -66.61332 -54.56019 -66.59191 -54.54888 -66.51815 -54.55424 -66.45925 -54.53520 -66.40869 -54.53580 -66.30652 -54.50899</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>1.89061711e-03 1.57254681e-03 1.30798747e-03 1.08793659e-03 9.04906240e-04 7.52668227e-04 6.26042163e-04 5.20719190e-04 4.33115357e-04</occurRates>
+            </incrementalMFD>
+            <rake>0.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="AR-0016b" name="Sistema de fallas El Tigre" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-69.16959 -30.42951 -69.13094 -30.33960</gml:posList>
+                </gml:LineString>
+                <dip>37.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>1.81241819e-03 1.50078202e-03 1.24273012e-03 1.02904895e-03 8.52109171e-04 7.05593296e-04 5.84270088e-04</occurRates>
+            </incrementalMFD>
+            <rake>90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="AR-0016c" name="Sistema de fallas El Tigre" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-69.25635 -31.07093 -69.22409 -30.89070 -69.22441 -30.82548 -69.20216 -30.76748 -69.19869 -30.64463 -69.19086 -30.62243 -69.20457 -30.52903 -69.23171 -30.49662</gml:posList>
+                </gml:LineString>
+                <dip>72.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>2.10674122e-03 1.74449769e-03 1.44454011e-03 1.19615873e-03 9.90485266e-04 8.20176320e-04 6.79151139e-04 5.62374525e-04 4.65677062e-04 3.85606240e-04 3.19303192e-04 2.64400618e-04 2.18938265e-04</occurRates>
+            </incrementalMFD>
+            <rake>180.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="AR-0054a" name="Falla Las Lagunas" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-64.93391 -33.37057 -64.91866 -33.36455 -64.90072 -33.34067 -64.84243 -33.31676 -64.77089 -33.26048</gml:posList>
+                </gml:LineString>
+                <dip>37.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.44399400e-04 2.77636154e-04 2.23815239e-04 1.80427731e-04 1.45451070e-04 1.17254779e-04 9.45244562e-05 7.62005000e-05 6.14287184e-05 4.95205076e-05</occurRates>
+            </incrementalMFD>
+            <rake>135.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="AR-0236d" name="Zona de falla Antiñir-Copahue" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-70.94675 -37.22329 -70.96281 -37.25447 -70.96470 -37.33857 -70.94701 -37.38450 -70.94479 -37.43401</gml:posList>
+                </gml:LineString>
+                <dip>52.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>1.91582724e-04 1.54889432e-04 1.25223902e-04 1.01240125e-04 8.18498933e-05 6.61734170e-05 5.34994114e-05 4.32528219e-05 3.49687324e-05</occurRates>
+            </incrementalMFD>
+            <rake>90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="AR-0236f" name="Zona de falla Antiñir-Copahue" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-70.92060 -37.07313 -70.90990 -37.22423 -70.94561 -37.45676</gml:posList>
+                </gml:LineString>
+                <dip>72.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.87958952e-04 3.13654282e-04 2.53580973e-04 2.05013333e-04 1.65747715e-04 1.34002528e-04 1.08337407e-04 8.75878527e-05 7.08124014e-05 5.72499043e-05 4.62849937e-05</occurRates>
+            </incrementalMFD>
+            <rake>135.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="AR-0236i" name="Zona de falla Antiñir-Copahue" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-70.71420 -37.33797 -70.64070 -37.45128 -70.63203 -37.56408 -70.61212 -37.58093</gml:posList>
+                </gml:LineString>
+                <dip>72.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>1.98041474e-04 1.60111156e-04 1.29445524e-04 1.04653192e-04 8.46092652e-05 6.84042942e-05 5.53030151e-05 4.47109865e-05 3.61476190e-05</occurRates>
+            </incrementalMFD>
+            <rake>-90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="AR-0236l" name="Zona de falla Antiñir-Copahue" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-70.84009 -37.45135 -70.91354 -37.56484</gml:posList>
+                </gml:LineString>
+                <dip>52.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>1.73844333e-04 1.40548424e-04 1.13629586e-04 9.18664358e-05 7.42715197e-05 6.00465076e-05 4.85459715e-05</occurRates>
+            </incrementalMFD>
+            <rake>90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="AR-0236m" name="Zona de falla Antiñir-Copahue" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-70.90466 -37.47325 -71.00362 -37.66806</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>1.82900694e-04 1.47870246e-04 1.19549080e-04 9.66521862e-05 7.81406690e-05 6.31746098e-05 5.10749572e-05 4.12927165e-05</occurRates>
+            </incrementalMFD>
+            <rake>-135.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="AR-0236j" name="Zona de falla Antiñir-Copahue" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-70.84997 -37.58450 -70.80849 -37.53862 -70.81038 -37.51725 -70.78364 -37.48943 -70.71987 -37.41228 -70.71170 -37.36011</gml:posList>
+                </gml:LineString>
+                <dip>72.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>1.93636358e-04 1.56549739e-04 1.26566215e-04 1.02325349e-04 8.27272671e-05 6.68827498e-05 5.40728878e-05 4.37164620e-05 3.53435729e-05</occurRates>
+            </incrementalMFD>
+            <rake>-90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="AR-0236a" name="Zona de falla Antiñir-Copahue" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-71.08723 -36.61062 -71.03670 -36.78060 -71.02367 -36.94323 -70.91713 -37.03867</gml:posList>
+                </gml:LineString>
+                <dip>52.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>2.48105023e-04 2.00586177e-04 1.62168479e-04 1.31108813e-04 1.05997917e-04 8.56964384e-05 6.92832443e-05 5.60136223e-05 4.52854932e-05 3.66120920e-05 2.95998826e-05 2.39307016e-05</occurRates>
+            </incrementalMFD>
+            <rake>90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="AR-0236g" name="Zona de falla Antiñir-Copahue" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-70.79985 -37.04056 -70.71207 -37.24468</gml:posList>
+                </gml:LineString>
+                <dip>52.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>9.40818673e-04 7.60626360e-04 6.14945765e-04 4.97166959e-04 4.01945991e-04 3.24962423e-04 2.62723298e-04 2.12404655e-04 1.71723398e-04</occurRates>
+            </incrementalMFD>
+            <rake>90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="AR-0350a" name="Grupo de fallas Medeiros" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-65.45767 -24.79917 -65.45321 -24.76819 -65.44949 -24.76224 -65.43742 -24.71495</gml:posList>
+                </gml:LineString>
+                <dip>72.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>1.99016220e-04 1.55183188e-04 1.21004316e-04 9.43532920e-05 7.35721168e-05</occurRates>
+            </incrementalMFD>
+            <rake>90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="AR-0045b" name="Falla Las Malvinas" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-68.36852 -34.84724 -68.36960 -34.89142 -68.34523 -34.94008 -68.34722 -34.99701 -68.32967 -35.02268 -68.31266 -35.08078</gml:posList>
+                </gml:LineString>
+                <dip>52.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>2.30215181e-04 2.00181748e-04 1.74066419e-04 1.51358047e-04 1.31612165e-04 1.14442294e-04 9.95123705e-05 8.65301768e-05 7.52416152e-05 6.54257378e-05</occurRates>
+            </incrementalMFD>
+            <rake>90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="PE-43b" name="Falla Toquepala" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-70.29311 -17.46271 -70.18218 -17.50489 -70.08564 -17.56220 -69.99226 -17.60189</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>4.45086357e-04 3.59007253e-04 2.89575732e-04 2.33572174e-04 1.88399629e-04 1.51963393e-04 1.22573877e-04 9.88682537e-05 7.97472661e-05</occurRates>
+            </incrementalMFD>
+            <rake>-90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="PE-43a" name="Falla Toquepala" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-70.83467 -17.20800 -70.78981 -17.21796 -70.70617 -17.26041</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.52242971e-04 2.84119653e-04 2.29171293e-04 1.84849873e-04 1.49100155e-04 1.20264385e-04</occurRates>
+            </incrementalMFD>
+            <rake>-90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="PE-42a" name="Falla Chololo" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-71.34948 -17.69288 -71.33721 -17.66492 -71.29697 -17.63155 -71.14936 -17.55670 -71.10451 -17.51663</gml:posList>
+                </gml:LineString>
+                <dip>52.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.68552869e-04 2.97275239e-04 2.39782607e-04 1.93408972e-04 1.56003937e-04 1.25832985e-04 1.01497054e-04 8.18676601e-05 6.60345644e-05 5.32635683e-05 4.29624656e-05</occurRates>
+            </incrementalMFD>
+            <rake>0.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="PE-42b" name="Falla Chololo" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-71.09943 -17.50985 -71.05302 -17.47095 -71.01147 -17.44980</gml:posList>
+                </gml:LineString>
+                <dip>87.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>4.71599754e-04 3.80392994e-04 3.06825500e-04 2.47485860e-04</occurRates>
+            </incrementalMFD>
+            <rake>-90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="PE-42c2" name="Falla Chololo" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-71.06799 -17.48260 -71.04235 -17.43044 -71.00807 -17.38946</gml:posList>
+                </gml:LineString>
+                <dip>72.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.90774594e-04 3.15199312e-04 2.54240188e-04 2.05070476e-04 1.65410121e-04</occurRates>
+            </incrementalMFD>
+            <rake>-90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="PE-51b" name="Falla Sama-Calientes" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-70.03571 -17.91924 -70.10500 -17.86172</gml:posList>
+                </gml:LineString>
+                <dip>52.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>2.90521592e-04 2.34335106e-04 1.89015011e-04 1.52459761e-04 1.22974248e-04 9.91911934e-05</occurRates>
+            </incrementalMFD>
+            <rake>90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="PE-51c" name="Falla Sama-Calientes" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-70.00409 -17.92854 -70.02249 -17.89972 -70.06952 -17.85833</gml:posList>
+                </gml:LineString>
+                <dip>52.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.14373179e-04 2.53573828e-04 2.04532990e-04 1.64976584e-04 1.33070334e-04 1.07334710e-04</occurRates>
+            </incrementalMFD>
+            <rake>90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="PE-51a" name="Falla Sama-Calientes" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-69.94701 -17.99818 -70.11273 -17.86369 -70.15790 -17.83545 -70.32478 -17.80189 -70.38738 -17.80445 -70.47839 -17.77256 -70.58482 -17.77069</gml:posList>
+                </gml:LineString>
+                <dip>52.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>5.10193454e-04 4.11522724e-04 3.31934782e-04 2.67739040e-04 2.15958669e-04 1.74192552e-04 1.40503946e-04 1.13330672e-04 9.14126718e-05 7.37335837e-05 5.94736076e-05 4.79714917e-05 3.86938695e-05 3.12105271e-05</occurRates>
+            </incrementalMFD>
+            <rake>90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="PE-45" name="Falla Purgatorio" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-70.96232 -17.32875 -70.73504 -17.42888 -70.62928 -17.46544 -70.56584 -17.46315</gml:posList>
+                </gml:LineString>
+                <dip>72.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>4.15261931e-04 3.34950831e-04 2.70171789e-04 2.17920928e-04 1.75775313e-04 1.41780603e-04 1.14360425e-04 9.22432720e-05 7.44035470e-05 6.00140008e-05 4.84073736e-05</occurRates>
+            </incrementalMFD>
+            <rake>135.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="PE-38" name="Falla Chaspaya" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-71.12156 -17.63304 -71.09903 -17.62978 -71.03036 -17.57822</gml:posList>
+                </gml:LineString>
+                <dip>52.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.48742182e-04 2.81295912e-04 2.26893660e-04 1.83012731e-04 1.47618314e-04 1.19069130e-04</occurRates>
+            </incrementalMFD>
+            <rake>-90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="PE-44b" name="Falla Micalaco" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-70.69546 -17.19847 -70.61598 -17.25002 -70.51593 -17.27206 -70.43143 -17.30882</gml:posList>
+                </gml:LineString>
+                <dip>72.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>4.06970504e-04 3.28262955e-04 2.64777340e-04 2.13569757e-04 1.72265653e-04 1.38949707e-04 1.12077020e-04 9.04014747e-05 7.29179508e-05</occurRates>
+            </incrementalMFD>
+            <rake>-90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="PE-53" name="Falla San Francisco" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-70.05511 -17.93035 -70.10626 -17.89838 -70.21862 -17.85271</gml:posList>
+                </gml:LineString>
+                <dip>72.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.82002664e-04 3.08123862e-04 2.48533120e-04 2.00467148e-04 1.61697071e-04 1.30425074e-04 1.05201040e-04</occurRates>
+            </incrementalMFD>
+            <rake>-90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="PE-47" name="Falla Cerro Rocoso" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-70.52735 -17.53205 -70.48093 -17.62195</gml:posList>
+                </gml:LineString>
+                <dip>72.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>4.77754025e-04 3.85357038e-04 3.10829504e-04 2.50715495e-04</occurRates>
+            </incrementalMFD>
+            <rake>-90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="AR-0027a" name="Falla Las Chacras" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-67.45668 -31.42706 -67.49511 -31.32612 -67.50234 -31.28184 -67.53524 -31.18465 -67.55561 -31.16078</gml:posList>
+                </gml:LineString>
+                <dip>52.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>1.24298240e-03 1.00214040e-03 8.07964285e-04 6.51412003e-04 5.25193508e-04 4.23431285e-04 3.41386651e-04 2.75239099e-04 2.21908389e-04 1.78911111e-04</occurRates>
+            </incrementalMFD>
+            <rake>90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="AR-0027b" name="Falla Las Chacras" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-67.36588 -31.59579 -67.40038 -31.55415 -67.40157 -31.52798 -67.44559 -31.43994</gml:posList>
+                </gml:LineString>
+                <dip>72.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>3.79017653e-04 3.05578666e-04 2.46369319e-04 1.98632457e-04 1.60145157e-04 1.29115209e-04 1.04097666e-04</occurRates>
+            </incrementalMFD>
+            <rake>45.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="AR-0236b" name="Zona de falla Antiñir-Copahue" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-70.78809 -37.01769 -70.86116 -36.97614 -70.96774 -36.86409 -71.02445 -36.73974 -71.03538 -36.66595 -71.07501 -36.62701 -71.10166 -36.58192</gml:posList>
+                </gml:LineString>
+                <dip>72.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>2.29283887e-04 1.85369799e-04 1.49866451e-04 1.21162957e-04 9.79569622e-05 7.91955450e-05 6.40274484e-05 5.17644540e-05 4.18501560e-05 3.38347151e-05 2.73544487e-05 2.21153293e-05</occurRates>
+            </incrementalMFD>
+            <rake>90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="flt_0156" name="Bajo Molle" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-70.05497 -20.31116 -70.06126 -20.30764 -70.07400 -20.30559 -70.08718 -20.30530 -70.09904 -20.30691 -70.10812 -20.30457 -70.11808 -20.30223 -70.12247 -20.29769 -70.12965 -20.29461</gml:posList>
+                </gml:LineString>
+                <dip>30.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>2.22622554e-04 1.85169375e-04 1.54017178e-04 1.28105909e-04 1.06553854e-04 8.86276351e-05 7.37172560e-05</occurRates>
+            </incrementalMFD>
+            <rake>90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="flt_0157" name="Marga Marga" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-71.55461 -33.01224 -71.54354 -33.02056 -71.53234 -33.02872 -71.52102 -33.03671 -71.50958 -33.04454 -71.49803 -33.05220 -71.48637 -33.05968</gml:posList>
+                </gml:LineString>
+                <dip>70.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>4.96143979e-04 4.12674587e-04 3.43247771e-04</occurRates>
+            </incrementalMFD>
+            <rake>-90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="flt_0158" name="Laguna Verde" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-71.66334 -33.09783 -71.64196 -33.10866 -71.62175 -33.11599 -71.60008 -33.12536</gml:posList>
+                </gml:LineString>
+                <dip>60.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>6.06244811e-04 5.04252471e-04 4.19418936e-04</occurRates>
+            </incrementalMFD>
+            <rake>-90.0</rake>
+        </simpleFaultSource>
+        <simpleFaultSource id="flt_0159" name="Carranza" tectonicRegion="Active Shallow Crust">
+            <simpleFaultGeometry>
+                <gml:LineString>
+                    <gml:posList>-72.45614 -35.54066 -72.20544 -35.40711 -72.13281 -35.34737</gml:posList>
+                </gml:LineString>
+                <dip>60.0</dip>
+                <upperSeismoDepth>0.0</upperSeismoDepth>
+                <lowerSeismoDepth>20.0</lowerSeismoDepth>
+            </simpleFaultGeometry>
+            <magScaleRel>WC1994</magScaleRel>
+            <ruptAspectRatio>2.0</ruptAspectRatio>
+            <incrementalMFD minMag="6.0500" binWidth="0.1">
+                <occurRates>2.41750107e-04 2.01078980e-04 1.67250211e-04 1.39112666e-04 1.15708876e-04 9.62424510e-05 8.00509840e-05 6.65835083e-05 5.53817500e-05 4.60645332e-05 3.83148098e-05</occurRates>
+            </incrementalMFD>
+            <rake>90.0</rake>
+        </simpleFaultSource>
+    </sourceModel>
+</nrml>
