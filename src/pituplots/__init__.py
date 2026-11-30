@@ -14,6 +14,7 @@ from pituplots.style.cmaps import alpha_cmap, class_breaks, discrete_cmap, muted
 from pituplots.style.palettes import centre_alpha, colormaps, depth_classes, depth_color, palette, palettes
 from pituplots.style.axes import darkgrid
 from pituplots.style.themes import theme, use_theme
+from pituplots.mechanisms import plot_mechanisms
 from pituplots.vectors import plot_lines, plot_points, plot_polygons, plot_region, plot_sources
 
 try:
@@ -62,6 +63,7 @@ __all__ = [
     "plot_field",
     "plot_grid",
     "plot_lines",
+    "plot_mechanisms",
     "plot_points",
     "plot_polygons",
     "plot_region",

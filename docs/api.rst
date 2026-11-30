@@ -72,12 +72,29 @@ Statistics
 .. autofunction:: pituplots.stats.plot_cumulative
 .. autofunction:: pituplots.stats.plot_curves
 .. autofunction:: pituplots.stats.plot_uhs
+.. autofunction:: pituplots.stats.plot_kaverina
 .. autofunction:: pituplots.stats.plot_disagg_mr
 .. autofunction:: pituplots.stats.plot_disagg_eps
 .. autofunction:: pituplots.stats.plot_disagg_trt
 .. autofunction:: pituplots.stats.weichert
 .. autofunction:: pituplots.stats.gr_model
 .. autofunction:: pituplots.stats.plot_mfd
+
+Focal mechanisms
+----------------
+
+.. autofunction:: pituplots.plot_mechanisms
+.. autofunction:: pituplots.mechanisms.beach_path
+.. autofunction:: pituplots.stats.mech.mechanisms
+.. autofunction:: pituplots.stats.mech.plunges
+.. autofunction:: pituplots.stats.mech.plunges_of
+.. autofunction:: pituplots.stats.mech.auxiliary
+.. autofunction:: pituplots.stats.mech.from_tensor
+.. autofunction:: pituplots.stats.mech.fmc_class
+.. autofunction:: pituplots.stats.mech.kagan
+.. autofunction:: pituplots.stats.mech.representative
+.. autofunction:: pituplots.stats.mech.kaverina
+.. autofunction:: pituplots.stats.mech.frohlich
 
 3D scenes
 ---------

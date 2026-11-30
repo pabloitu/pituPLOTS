@@ -18,3 +18,4 @@ listed below are released with the repository under its licence.
 | `slab_dep_grid.xyz.gz`, `slab_thk_grid.xyz.gz` | Hayes, G.P., Moore, G.L., Portner, D.E., Hearne, M., Flamme, H., Furtney, M. and Smoczyk, G.M. (2018). Slab2, a comprehensive subduction zone geometry model. Science 362, 58-61. doi:10.1126/science.aat4723. Data: U.S. Geological Survey, doi:10.5066/F7PV6JNV | Public domain |
 | `trench.*` | Western edge of Slab2 (as above) | Public domain |
 | `basemap_gray.tif` | Rendered from GEBCO Compilation Group (2025) GEBCO 2025 Grid (doi:10.5285/37c52e96-24ea-67ce-e063-7086abc05f29) | Public domain |
+| `mechanisms.csv.gz` | Focal mechanisms and moment tensors mostly from the Global CMT catalogue (Ekström, G., Nettles, M. and Dziewoński, A.M. (2012), as above), with some from the USGS ComCat catalogue and the ISC-GEM catalogue; positions, depths and magnitudes are the author's own compilation | Cited as required by the providers |

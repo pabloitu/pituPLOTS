@@ -9,7 +9,8 @@ so a rerun leaves git clean unless a source changed.
 grid_capped.csv (F10) is outside refs/data. It is read from $PITUPLOTS_DATA when
 set, and the committed subset is kept otherwise. So is disagg/, read from an
 OpenQuake datastore in $OQ_DATA (default ~/oqdata) and its CSV exports under
-$PITUPLOTS_DATA, and uhs/, read from a datastore in $OQ_DATA.
+$PITUPLOTS_DATA, uhs/, read from a datastore in $OQ_DATA, and mechanisms/,
+read under $PITUPLOTS_DATA.
 """
 import argparse
 import hashlib
@@ -293,6 +294,21 @@ def uhs():
     return True
 
 
+def mech(ext):
+    # every 60th mechanism of the stats run, cut to the columns read, with a vertical strike-slip and a tensor-only
+    # row; kept when the source is missing
+    src = None if ext is None else ext / "psha_chile/psha_chile9/runs/stats/stats-11/mech_events.csv"
+    if src is None or not src.exists():
+        return False
+    (OUT / "mechanisms").mkdir(exist_ok=True)
+    e = pd.read_csv(src, low_memory=False).iloc[::60]
+    e = e[["lon", "lat", "depth", "mw", "strike1", "dip1", "rake1", "mrr", "mtt", "mpp", "mrt", "mrp", "mtp", "family"]]
+    e.iloc[0, 4:7] = (0.0, 90.0, 0.0)
+    e.iloc[1, 4:7] = np.nan
+    e.to_csv(OUT / "mechanisms/events.csv", index=False, float_format="%.6g")
+    return True
+
+
 def disagg(ext):
     # 2 sites of a 10-site job, its datastore and CSV exports (zero rows dropped); kept when the source is missing
     ds = Path(os.environ.get("OQ_DATA", Path.home() / "oqdata")) / "calc_152.hdf5"
@@ -321,7 +337,7 @@ def main():
 
     capped = OUT / "chile/grid_capped.csv"
     kept = capped.read_bytes() if capped.exists() else None
-    old = {f"{d}/{p.name}": p.read_bytes() for d in ("disagg", "uhs") for p in (OUT / d).glob("*")}
+    old = {f"{d}/{p.name}": p.read_bytes() for d in ("disagg", "uhs", "mechanisms") for p in (OUT / d).glob("*")}
     for p in OUT.iterdir():
         if p.is_dir() and p.name != "__pycache__":
             shutil.rmtree(p)
@@ -333,7 +349,7 @@ def main():
     basemaps(a.refs)
     if kept is not None and not capped.exists():
         capped.write_bytes(kept)
-    made = {"disagg": disagg(ext), "uhs": uhs()}
+    made = {"disagg": disagg(ext), "uhs": uhs(), "mechanisms": mech(ext)}
     for k, v in old.items():
         if not made[k.split("/")[0]]:
             (OUT / k).parent.mkdir(exist_ok=True)

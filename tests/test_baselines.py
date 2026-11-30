@@ -216,3 +216,25 @@ def test_baseline_uhs(data):
         ax.get_legend().remove()
         ax.set(xlabel="", ylabel="", title="")
     return fig
+
+
+@image
+def test_baseline_mechanisms(data):
+    import matplotlib.pyplot as plt
+
+    from pituplots import plot_mechanisms
+    from pituplots.maps import dress_map
+    from pituplots.stats import plot_kaverina
+
+    e = pd.read_csv(data / "mechanisms/events.csv")
+    fig = plt.figure(figsize=(9, 4.5))
+    m = fig.add_axes([0.03, 0.05, 0.3, 0.9], projection=ccrs.PlateCarree())
+    dress_map(m, extent=[-77, -64, -45, -17], gridlines=False)
+    plot_mechanisms(e, ax=m, size_by="mag", size=6, max_size=16, color_by="family")
+    plot_kaverina(e, ax=fig.add_axes([0.36, 0.05, 0.34, 0.9]), size_by="mag", color_by="family", legend=False,
+                  labels=False)
+    t = fig.add_axes([0.74, 0.1, 0.24, 0.8])
+    sdr = np.array([[0, 45, 90], [0, 45, -90], [0, 90, 0], [30, 60, 45], [10, 90, 90], [123, 75, -160]])
+    plot_mechanisms(sdr, ax=t, xy=(np.arange(6) % 2, np.arange(6) // 2), size=26)
+    t.set(xlim=(-0.6, 1.6), ylim=(2.6, -0.6))
+    return fig
