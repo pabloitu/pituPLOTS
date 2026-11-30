@@ -4,8 +4,7 @@ E16. Catalog statistics
 
 Frequency-magnitude distributions by family with Aki-Utsu fits, magnitude
 against time, cumulative counts and b-value stability, on the gray grid of the
-hazard curves. References: ``VEGA/examples/lofs_b3/vcat/{fmd,temporal,
-cumulative}.png``.
+hazard curves.
 """
 import os
 from pathlib import Path
@@ -17,7 +16,7 @@ from pituplots import Catalog, theme
 from pituplots.io import read_catalog
 from pituplots.stats import mc_maxc, plot_b_stability, plot_cumulative, plot_fmd, plot_magnitude_time
 
-data = Path(os.environ["PITUPLOTS_DATA"]) / "psha_chile"
+data = Path(os.environ.get("PITUPLOTS_DATA", Path(__file__).parent / "data"))
 out = Path(os.environ.get("PITUPLOTS_OUT", Path(__file__).parent / "output"))
 out.mkdir(parents=True, exist_ok=True)
 
@@ -26,7 +25,7 @@ FAMILY = {"slab_interface": "interface", "patagonia_interface": "interface", "in
           "backarc": "crustal", "patagonia_crustal": "crustal"}
 COLORS = {"interface": "#2166ac", "in-slab": "#a50f15", "crustal": "#e0641e", "excluded": "#7f7f7f"}
 
-cat = read_catalog(data / "results/cat_handler_2/catalog.csv", sep=",")
+cat = read_catalog(data / "catalog.csv.gz", sep=",")
 modern = cat.time >= np.datetime64("1980-01-01")
 fam = np.array([FAMILY.get(str(c), "excluded") for c in cat.extra["class"]])
 cat.extra["family"] = fam

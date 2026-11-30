@@ -4,8 +4,7 @@ E15. OpenQuake source model
 
 Crustal simple faults coloured by total rate, interface complex faults (top
 edge, bottom edge dashed) and in-slab point sources, read from NRML without
-OpenQuake, on a map and in a depth section. References: ``fig_sources`` and
-``fig_section`` of ``psha_chile7/hazard/figures.py``.
+OpenQuake, on a map and in a depth section.
 """
 import os
 from pathlib import Path
@@ -19,16 +18,12 @@ from pituplots import Catalog, add_profile_map, make_profile, plot_section, plot
 from pituplots.io import read_sources
 from pituplots.maps import dress_map
 
-data = Path(os.environ["PITUPLOTS_DATA"]) / "psha_chile/psha_chile6/outputs"
+data = Path(os.environ.get("PITUPLOTS_DATA", Path(__file__).parent / "data"))
 out = Path(os.environ.get("PITUPLOTS_OUT", Path(__file__).parent / "output"))
 out.mkdir(parents=True, exist_ok=True)
 
-parts = [read_sources(data / "crustal/ref/nrml/faults__reference.xml"),
-         read_sources(data / "interface/mmin_haz-5.5/nrml/sub__seg__seis__tgr.xml")]
-slab = sorted((data / "intraslab/ref/nrml").glob("*.xml"))
-if slab:
-    parts.append(read_sources(slab[0]))
-src = pd.concat(parts, ignore_index=True)
+src = pd.concat([read_sources(data / f"sources_{k}.xml") for k in ("faults", "interface", "points")],
+                ignore_index=True)
 print(src.groupby("kind").size())
 
 p = make_profile((-71.5, -31), azimuth=90, length=(-150, 600), width=60)
