@@ -36,8 +36,9 @@ with theme("paper"):
                             basemap=data / "basemap_gray.tif",
                             figsize=(16.5 / 2.54, 11.5 / 2.54))
     for ax in axs:
-        plot_field(g, ax=ax, levels=edges, cmap=ListedColormap(CAT), alpha=1, colorbar=False)
         w, e, s, n = ax.get_extent()
+        plot_field(read_geotiff(data / "hazard_pga.tif", extent=[w - 1, e + 1, s - 1, n + 1]), ax=ax, levels=edges,
+                   cmap=ListedColormap(CAT), alpha=1, colorbar=False, rasterized=True)
         k = (lon > w) & (lon < e) & (lat > s) & (lat < n)
         plot_points((lon[k], lat[k]), ax=ax, color="white", size=5, linewidths=0.5)
         add_labels(ax, lon[k], lat[k], [t for t, i in zip(TOWNS, k) if i], offset=(3, 1))
