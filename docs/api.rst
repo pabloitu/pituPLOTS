@@ -73,6 +73,10 @@ Statistics
 .. autofunction:: pituplots.stats.plot_curves
 .. autofunction:: pituplots.stats.plot_uhs
 .. autofunction:: pituplots.stats.plot_kaverina
+.. autofunction:: pituplots.stats.plot_coverage
+.. autofunction:: pituplots.stats.plot_residuals
+.. autofunction:: pituplots.stats.plot_residual_hist
+.. autofunction:: pituplots.stats.binned
 .. autofunction:: pituplots.stats.plot_disagg_mr
 .. autofunction:: pituplots.stats.plot_disagg_eps
 .. autofunction:: pituplots.stats.plot_disagg_trt

@@ -43,6 +43,7 @@
   "disagg/TRT_Mag_Dist-mean-0_1.csv": "bbbae6fc8a5c6bdcc8a91d4faa71c857bcc62615beea67186d11df7117992f13",
   "disagg/TRT_Mag_Dist-mean-1_1.csv": "cf1bd345663dfc473421a97b63684cf2b223d9aa9e968f68398b3661d512cf8c",
   "disagg/datastore.hdf5": "4c14adde5119b6772b5012ee3cab7e8676923ff35ad3ea9a71a4d20ded420646",
+  "gmm/residuals.csv": "92fc2f7c67fe19bbe3c2ca17b900407231286924c5a477de3ceb75121ca375fb",
   "lacq/calc_11_subset.hdf5": "d23c947cbfb76cb4446fffe7826343d443193314c1a4a49ddafd2fa0f9603b41",
   "lacq/events.csv": "49a502500cbb8ce1668d845de536358c7839a8e8a9270676988eaa2858001fa0",
   "lacq/hmaps_PGA_0.002105.tiff": "87a0bf1873b0cb1cc5f3e46e601c5bfd4952e4ad4bba2550ca2ad5bba235da93",

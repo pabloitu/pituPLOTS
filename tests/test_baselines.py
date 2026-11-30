@@ -238,3 +238,21 @@ def test_baseline_mechanisms(data):
     plot_mechanisms(sdr, ax=t, xy=(np.arange(6) % 2, np.arange(6) // 2), size=26)
     t.set(xlim=(-0.6, 1.6), ylim=(2.6, -0.6))
     return fig
+
+
+@image
+def test_baseline_residuals(data):
+    import matplotlib.pyplot as plt
+
+    from pituplots.stats import plot_coverage, plot_residual_hist, plot_residuals
+
+    r = pd.read_csv(data / "gmm/residuals.csv")
+    fig = plt.figure(figsize=(10, 3.5))
+    plot_coverage(r.drop_duplicates("record"), ax=fig.add_axes([0.05, 0.12, 0.27, 0.8]), measured="vs30measured")
+    plot_residuals(r, ax=fig.add_axes([0.38, 0.12, 0.27, 0.8]), y="dw", by="model", bins=6, scatter=True)
+    plot_residual_hist(r, ax=fig.add_axes([0.71, 0.12, 0.27, 0.8]), by="model", stats=False)
+    for ax in fig.axes:
+        if ax.get_legend():
+            ax.get_legend().remove()
+        ax.set(xlabel="", ylabel="", title="")
+    return fig

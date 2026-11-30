@@ -9,8 +9,8 @@ so a rerun leaves git clean unless a source changed.
 grid_capped.csv (F10) is outside refs/data. It is read from $PITUPLOTS_DATA when
 set, and the committed subset is kept otherwise. So is disagg/, read from an
 OpenQuake datastore in $OQ_DATA (default ~/oqdata) and its CSV exports under
-$PITUPLOTS_DATA, uhs/, read from a datastore in $OQ_DATA, and mechanisms/,
-read under $PITUPLOTS_DATA.
+$PITUPLOTS_DATA, uhs/, read from a datastore in $OQ_DATA, and mechanisms/ and
+gmm/, read under $PITUPLOTS_DATA.
 """
 import argparse
 import hashlib
@@ -309,6 +309,25 @@ def mech(ext):
     return True
 
 
+def gmm(ext):
+    # PGA residuals of 2 models at every 15th interface record, ids renumbered; kept when the source is missing
+    d = None if ext is None else ext / "psha_chile/psha_chile8/gmm/tables"
+    if d is None or not d.exists():
+        return False
+    (OUT / "gmm").mkdir(exist_ok=True)
+    rec = pd.read_csv(d / "records_2026-11-15.csv", low_memory=False)
+    rec = rec[rec.cls == "interface"].iloc[::15]
+    rid = {k: i for i, k in enumerate(rec.record_id)}
+    eid = {k: i for i, k in enumerate(pd.unique(rec.event_id))}
+    r = pd.read_csv(d / "residuals_interface_2026-11-15.csv.gz")
+    r = r[(r.imt == "PGA") & r.gmm.isin(["M17", "Z16"]) & r.record_id.isin(rid)]
+    r = r.assign(model=r.gmm.map({"M17": "A", "Z16": "B"}), record=r.record_id.map(rid), event=r.event_id.map(eid))
+    r = r.merge(rec.assign(record=rec.record_id.map(rid))[["record", "mw", "rrup", "vs30", "vs30measured"]], on="record")
+    r[["record", "event", "model", "mw", "rrup", "vs30", "vs30measured", "r", "z", "db", "dw"]].to_csv(
+        OUT / "gmm/residuals.csv", index=False, float_format="%.5g")
+    return True
+
+
 def disagg(ext):
     # 2 sites of a 10-site job, its datastore and CSV exports (zero rows dropped); kept when the source is missing
     ds = Path(os.environ.get("OQ_DATA", Path.home() / "oqdata")) / "calc_152.hdf5"
@@ -337,7 +356,7 @@ def main():
 
     capped = OUT / "chile/grid_capped.csv"
     kept = capped.read_bytes() if capped.exists() else None
-    old = {f"{d}/{p.name}": p.read_bytes() for d in ("disagg", "uhs", "mechanisms") for p in (OUT / d).glob("*")}
+    old = {f"{d}/{p.name}": p.read_bytes() for d in ("disagg", "uhs", "mechanisms", "gmm") for p in (OUT / d).glob("*")}
     for p in OUT.iterdir():
         if p.is_dir() and p.name != "__pycache__":
             shutil.rmtree(p)
@@ -349,7 +368,7 @@ def main():
     basemaps(a.refs)
     if kept is not None and not capped.exists():
         capped.write_bytes(kept)
-    made = {"disagg": disagg(ext), "uhs": uhs(), "mechanisms": mech(ext)}
+    made = {"disagg": disagg(ext), "uhs": uhs(), "mechanisms": mech(ext), "gmm": gmm(ext)}
     for k, v in old.items():
         if not made[k.split("/")[0]]:
             (OUT / k).parent.mkdir(exist_ok=True)
