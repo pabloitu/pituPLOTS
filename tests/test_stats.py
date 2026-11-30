@@ -398,3 +398,57 @@ def test_b_stability_without_sigma_and_mc_line_style():
     ax = plot_fmd(gr(300), mc=2.0, mc_color="red", mc_ls="--")
     v = [l for l in ax.lines if l.get_xdata()[0] == l.get_xdata()[-1]][0]
     assert v.get_color() == "red" and v.get_linestyle() == "--"
+
+
+def gr_catalog(n=3000, seed=1):
+    from pituplots import Catalog
+
+    rng = np.random.default_rng(seed)
+    t = np.datetime64("1960-01-01") + (rng.random(n) * 60 * 365.25).astype("timedelta64[D]")
+    return Catalog(rng.random(n), rng.random(n), None, 4 + rng.exponential(1 / np.log(10), n), t)
+
+
+def test_fmd_bootstrap_band():
+    c = gr_catalog()
+    ax = plot_fmd(c, mc=4.0, band=100)
+    lo, hi = (ax.collections[0].get_paths()[0].vertices[:, 1].min(), ax.collections[0].get_paths()[0].vertices[:, 1].max())
+    assert len(ax.collections) == 1 and 0 < lo < hi
+    a = plot_fmd(c, mc=4.0, band=100).collections[0].get_paths()[0].vertices
+    np.testing.assert_allclose(a, ax.collections[0].get_paths()[0].vertices)
+    by = np.where(np.arange(c.mag.size) % 2, "a", "b")
+    assert len(plot_fmd(c, mc=4.0, by=by, band=50).collections) == 2
+
+
+def test_fmd_band_from_samples_and_edges():
+    c = gr_catalog()
+    s = np.c_[np.full(40, 3000.0), np.random.default_rng(0).normal(1, 0.05, 40)]
+    ax = plot_fmd(c, mc=4.0, band=s, band_pct=(16, 84))
+    assert "16–84%" in [t.get_text() for t in ax.get_legend().get_texts()]
+    m = np.linspace(4, 7, 5)
+    ax = plot_fmd(c, mc=4.0, band=(m, 10 ** (3 - m), 10 ** (3.5 - m)))
+    assert ax.collections[0].get_paths()[0].vertices[:, 0].max() == pytest.approx(7)
+
+
+def test_fmd_band_errors():
+    c = gr_catalog()
+    with pytest.raises(ValueError, match="at least 2"):
+        plot_fmd(c, mc=4.0, band=1)
+    with pytest.raises(ValueError, match="at least 2"):
+        plot_fmd(c, mc=4.0, band=True)
+    with pytest.raises(ValueError, match=r"\(n, 2\)"):
+        plot_fmd(c, mc=4.0, band=np.ones((5, 3)))
+    with pytest.raises(ValueError, match="one group"):
+        plot_fmd(c, mc=4.0, by=np.where(np.arange(c.mag.size) % 2, "a", "b"), band=np.ones((5, 2)))
+
+
+def test_fmd_completeness_steps():
+    c = gr_catalog()
+    lv = [(4.0, 2000), (5.0, 1980), (6.0, 1960)]
+    ax = plot_fmd(c, completeness=lv, band=50)
+    v = [ln for ln in ax.lines if ln.get_gid() == "completeness"]
+    assert [ln.get_xdata()[0] for ln in v] == pytest.approx([3.95, 4.95, 5.95])
+    assert sorted(t.get_text() for t in ax.texts) == ["1960", "1980", "2000"]
+    ax = plot_fmd(c, completeness=lv, mark_completeness=False)
+    assert not ax.texts and not any(ln.get_gid() == "completeness" for ln in ax.lines)
+    a = plt.figure().add_subplot()
+    assert plot_fmd(c, ax=a, completeness=lv) is a

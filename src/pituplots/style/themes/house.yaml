@@ -45,3 +45,5 @@ style:
   region: {lw: 0.6}
   catalog: {size: 3, max_size: 90}
   section: {size: 3, max_size: 90}
+  fmd: {lw: 1.0, ms: 2.8, mew: 0.35, fit_lw: 1.0, mc_lw: 0.6}
+  curves: {lw: 1.0}
