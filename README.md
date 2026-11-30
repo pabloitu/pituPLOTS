@@ -113,14 +113,18 @@ explicit keywords always win:
 ```python
 from pituplots import theme, use_theme
 
-use_theme("paper")            # or "slides", "report"
+use_theme("paper")            # or "slides", "report", "house"
+with theme("house", size=16): # a slide: fonts, ticks and lines scaled from 7 pt
+    ...
 with theme("my_style.yaml"):  # your own, in YAML
     ...
 ```
 
 A theme file has `rc` (matplotlib rcParams), `style` (per-family keywords) and
 optionally `extends`. Packaged themes: `paper`, `slides`, `report`,
-`dark`, `poster` and `minimal`.
+`dark`, `poster`, `minimal` and `house` (7 pt, open spines, a light rounded
+legend box). `size=` sets the font size of any theme in pt and scales ticks and
+lines with it.
 
 ```yaml
 extends: report
@@ -140,12 +144,13 @@ Colormaps chosen to stay readable for colour-blind readers and over a basemap
 are registered as `pitu.<name>`, light to dark, with no extra dependency:
 
 ```python
-from pituplots import colormaps, depth_classes, palette, plot_catalog, plot_grid
+from pituplots import colormaps, depth_classes, depth_color, palette, plot_catalog, plot_grid
 
 colormaps("sequential")       # also "points", "diverging", "rainbow"
 plot_grid(depth, cmap="pitu.hcl_warm", alpha=0.7)
 plot_grid(anomaly, cmap="pitu.balance", alpha="centre")      # values near 0 show the basemap
-cmap, norm = depth_classes("pitu.pt_coral")                  # 0/20/40/70/120/200/300 km
+cmap, norm = depth_classes("pitu.pt_coral")                  # 0/20/40/70/120/200/300/700 km
+colors = depth_color(cat.depth)                              # one colour per event, by class
 plot_catalog(cat, color_by="depth", cmap=cmap, norm=norm)
 plot_catalog(cat, color_by="class", colors="tol_muted", markers=True)
 ax.plot(x, y, color=palette("hcl_calm")[0])

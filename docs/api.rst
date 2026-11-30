@@ -165,6 +165,7 @@ categorical    petroff10, tol_muted (on a basemap); dark2, set2, tableau10, glas
 .. autofunction:: pituplots.palettes
 .. autofunction:: pituplots.colormaps
 .. autofunction:: pituplots.depth_classes
+.. autofunction:: pituplots.depth_color
 .. autofunction:: pituplots.centre_alpha
 .. autofunction:: pituplots.style.palettes.source
 

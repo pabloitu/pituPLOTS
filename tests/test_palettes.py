@@ -70,7 +70,17 @@ def test_centre_alpha():
 
 def test_depth_classes():
     cm, norm = depth_classes()
-    assert cm.N == len(DEPTH_EDGES) - 1 and norm(10) == 0 and norm(250) == cm.N - 1
+    assert cm.N == len(DEPTH_EDGES) - 1 and norm(10) == 0 and norm(250) == cm.N - 2 and norm(650) == cm.N - 1
+
+
+def test_depth_color():
+    from pituplots import depth_color
+
+    c = depth_color([5, 15, 30, 650, np.nan, 900, -1])
+    assert c[0] == c[1] == c[6] and c[0] != c[2] and c[3] == c[5] and c[4] == OTHER.lower()
+    assert len(set(depth_color(np.array(DEPTH_EDGES[:-1]) + 1))) == len(DEPTH_EDGES) - 1
+    assert depth_color(25, edges=(0, 50, 100))[0] != depth_color(75, edges=(0, 50, 100))[0]
+    assert depth_color(10).shape == (1,)
 
 
 def test_plot_grid_centre_and_transparent_bad():
