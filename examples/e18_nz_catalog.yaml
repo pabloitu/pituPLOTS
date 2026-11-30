@@ -1,0 +1,25 @@
+# NZ catalog, 1460-2020, Mw >= 3.5 (nonpoisson_nz_src)
+catalog: nonpoisson_nz_src/data/catalogs/cat_nz.csv
+region: pycsep/csep/artifacts/Regions/nz.testing.nodes.dat
+theme: report
+start: "1990-01-01"
+
+map:
+  extent: [164, 183, -48.5, -32]
+  figsize: [14, 8.5]
+  cmap: viridis_r
+  zmax: 400
+  mag_ticks: [4, 5, 6, 7, 8]
+  style: {min_val: 3.5, max_val: 8.2, alpha: 0.6, size: 2, max_size: 300, power: 3, linewidths: 0.2, edgecolor: "0.2"}
+
+sections:
+  ve: 0.6
+  zmax: 450
+  width: 100
+  profiles:
+    - {name: A, p0: [179.5, -39.5], azimuth: 300, length: [-50, 450]}
+    - {name: B, p0: [180.5, -37.0], azimuth: 300, length: [-50, 450]}
+
+stats:
+  mag_min: 5.0
+  min_events: 200
