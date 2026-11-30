@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling", "hatch-vcs"]
 build-backend = "hatchling.build"
 
 [project]
@@ -44,7 +44,7 @@ pituplots-3d = "pituplots.app:main"
 Repository = "https://github.com/pabloitu/pituPLOTS"
 
 [tool.hatch.version]
-path = "src/pituplots/__init__.py"
+source = "vcs"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/pituplots"]

@@ -1,3 +1,5 @@
+from importlib.metadata import PackageNotFoundError, version
+
 from pituplots.basemaps import add_basemap, get_basemap, register_basemap
 from pituplots.catalogs import highlight, plot_catalog, size_by_value
 from pituplots.composite import compare_grids, panels, strip_panels
@@ -14,7 +16,10 @@ from pituplots.style.axes import darkgrid
 from pituplots.style.themes import theme, use_theme
 from pituplots.vectors import plot_lines, plot_points, plot_polygons, plot_region, plot_sources
 
-__version__ = "0.1.0.dev0"
+try:
+    __version__ = version("pituPLOTS")
+except PackageNotFoundError:
+    __version__ = "unknown"
 
 __all__ = [
     "Catalog",
