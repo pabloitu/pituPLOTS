@@ -7,3 +7,9 @@ when the docs are built. ``PITUPLOTS_DATA`` points them at another data folder
 and ``PITUPLOTS_OUT`` at another output folder. Figures go to
 ``examples/output/``. Sources and licences of third-party files are in
 ``examples/data/LICENSE.md``.
+
+E1 to E18 cover maps, grids, catalogs, sections, sources, hazard curves and
+catalog statistics. E19 to E22 add disaggregation, uniform hazard spectra, focal
+mechanisms (beach balls and the Kaverina diagram) and ground-motion residuals;
+E16 also shows the bootstrap band of the FMD fit and completeness steps, in the
+``house`` theme.
