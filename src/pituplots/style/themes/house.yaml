@@ -1,0 +1,49 @@
+# Report and paper figures at 7 pt; theme("house", size=16) for slides. Open spines, left titles, outward ticks
+# and a light, translucent, rounded legend box with a thin edge.
+rc:
+  font.size: 7
+  axes.titlesize: 8
+  axes.labelsize: 7
+  xtick.labelsize: 6.5
+  ytick.labelsize: 6.5
+  legend.fontsize: 6.5
+  legend.title_fontsize: 7
+  axes.linewidth: 0.6
+  xtick.major.size: 2
+  ytick.major.size: 2
+  xtick.minor.size: 1
+  ytick.minor.size: 1
+  xtick.major.width: 0.5
+  ytick.major.width: 0.5
+  lines.linewidth: 1.0
+  lines.markersize: 3
+  legend.linewidth: 0.4
+  axes.titlelocation: left
+  axes.spines.right: false
+  axes.spines.top: false
+  axes.edgecolor: "0.25"
+  axes.labelcolor: "0.15"
+  text.color: "0.15"
+  xtick.color: "0.25"
+  ytick.color: "0.25"
+  xtick.direction: out
+  ytick.direction: out
+  legend.frameon: true
+  legend.fancybox: true
+  legend.facecolor: "#d9d9d926"
+  legend.edgecolor: black
+  legend.framealpha: null
+  legend.borderpad: 0.6
+  legend.handletextpad: 0.5
+  legend.labelspacing: 0.4
+  savefig.dpi: 300
+style:
+  darkgrid: {grid_lw: 0.8, minor_grid_lw: 0.3, tick_color: "0.5"}
+  gridlines: {fontsize: 6}
+  coast: {lw: 0.5}
+  borders: {lw: 0.3}
+  region: {lw: 0.6}
+  catalog: {size: 3, max_size: 90}
+  section: {size: 3, max_size: 90}
+  fmd: {lw: 1.0, ms: 2.8, mew: 0.35, fit_lw: 1.0, mc_lw: 0.6}
+  curves: {lw: 1.0}

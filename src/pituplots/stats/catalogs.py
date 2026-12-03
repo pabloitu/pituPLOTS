@@ -140,7 +140,7 @@ def weichert(mag, time, completeness, t_end=None, dm=0.1):
 
 
 def plot_fmd(data, ax=None, dm=0.1, mc="maxc", fit=True, by=None, years=None, label=None, figsize=None,
-             incremental=True, completeness=None, t_end=None, **kw):
+             incremental=True, completeness=None, t_end=None, band=None, mark_completeness=True, **kw):
     """Frequency-magnitude distribution: cumulative steps, incremental dots, GR fit.
 
     Parameters
@@ -167,10 +167,20 @@ def plot_fmd(data, ax=None, dm=0.1, mc="maxc", fit=True, by=None, years=None, la
         period, and the fit is Weichert's. Needs event times.
     t_end : float, optional
         End of the catalog in decimal years, with ``completeness``.
+    band : int, array or (m, lo, hi), optional
+        Confidence band of the fit: a number of bootstrap resamples of the
+        events, an ``(n, 2)`` array of ``(rate at mc, b)`` samples, or
+        precomputed edges of N(>=M). Drawn between the ``band_pct``
+        percentiles (2.5, 97.5). Samples and edges need one group.
+    mark_completeness : bool
+        With ``completeness``, a thin dashed line at the lower edge of each
+        level's bin, labelled with its year.
     **kw
         ``colors`` (a list, or a dict by group), ``lw``, ``ms``, ``mew``,
-        ``alpha``, ``fit_color``, ``fit_lw``, ``mc_lw``, ``title``, and the
-        ``darkgrid`` keywords.
+        ``alpha``, ``fit_color``, ``fit_lw``, ``mc_lw``, ``band_alpha``,
+        ``band_pct``, ``band_seed``, ``comp_color``, ``comp_lw``,
+        ``comp_ls``, ``comp_fontsize``, ``title``, and the ``darkgrid``
+        keywords.
 
     Returns
     -------
@@ -196,6 +206,11 @@ def plot_fmd(data, ax=None, dm=0.1, mc="maxc", fit=True, by=None, years=None, la
         if g.shape != m.shape:
             raise ValueError(f"by has shape {g.shape}, expected {m.shape}")
         groups = [(str(k), g == k) for k in pd.unique(g)]
+    given = band is not None and not isinstance(band, (bool, int, np.integer))
+    if isinstance(band, bool) or (band is not None and not given and band < 2):
+        raise ValueError(f"band needs at least 2 resamples, not {band!r}")
+    if given and len(groups) > 1:
+        raise ValueError("band samples or edges are for one group: pass a number of resamples with by=")
     ax = new_axes(ax, figsize)
     n0 = sum(1 for a in ax.lines if a.get_gid() == "fmd")
     scale = 1 / years if years else 1.0
@@ -241,6 +256,39 @@ def plot_fmd(data, ax=None, dm=0.1, mc="maxc", fit=True, by=None, years=None, la
             continue
         ax.plot(mm, r * 10 ** (-b * (mm - mcv)), color=fc, lw=st["fit_lw"], ls="--",
                 label=f"{'' if one else lab + ': '}b = {b:.2f} ± {s:.2f}, Mc {mcv:g}")
+        if band is None:
+            continue
+        p0, p1 = st["band_pct"]
+        if given and isinstance(band, tuple) and len(band) == 3:
+            bm, lo, hi = (np.asarray(a, float) for a in band)
+        else:
+            if given:
+                smp = np.asarray(band, float)
+                if smp.ndim != 2 or smp.shape[1] != 2:
+                    raise ValueError(f"band samples have shape {smp.shape}, expected (n, 2) of (rate, b)")
+            else:
+                rng, smp = np.random.default_rng(st["band_seed"]), []
+                for _ in range(int(band)):
+                    j = rng.integers(0, x.size, x.size)
+                    if yr is None:
+                        q = b_value(x[j], mcv, dm)
+                        smp.append((q[3] * scale, q[0]))
+                    else:
+                        q = weichert(x[j], yr[sel][j], [(max(a, mcv), t) for a, t in lv], t_end, dm)
+                        smp.append((q[2], q[0]))
+                smp = np.array(smp)
+            bm = mm
+            lo, hi = np.nanpercentile(smp[:, :1] * 10 ** (-smp[:, 1:] * (mm - mcv)), (p0, p1), axis=0)
+        ax.fill_between(bm, lo, hi, color=fc, alpha=st["band_alpha"], lw=0,
+                        label=f"{p0:g}–{p1:g}%" if one else None)
+    if completeness is not None and mark_completeness:
+        tr, xt = ax.get_xaxis_transform(), -np.inf
+        lim = ax.get_xlim()
+        for a, t in lv:
+            ax.axvline(a - dm / 2, color=st["comp_color"], lw=st["comp_lw"], ls=st["comp_ls"], gid="completeness")
+            xt = max(a - dm / 2 + 0.02 * (lim[1] - lim[0]), xt + 0.04 * (lim[1] - lim[0]))
+            ax.text(xt, 0.98, f"{t:g}", transform=tr, rotation=90, va="top", ha="left", color=st["comp_color"],
+                    fontsize=st["comp_fontsize"])
     ax.set_yscale("log")
     ax.set_xlabel("Magnitude")
     ax.set_ylabel("N(≥M) per year" if years or yr is not None else "N(≥M)")
@@ -248,7 +296,7 @@ def plot_fmd(data, ax=None, dm=0.1, mc="maxc", fit=True, by=None, years=None, la
         ax.set_title(title)
     darkgrid(ax, **grid)
     if any(h.get_label() and not h.get_label().startswith("_") for h in ax.lines):
-        ax.legend()
+        ax.legend(loc="lower left" if completeness is not None and mark_completeness else "best")
     return ax
 
 

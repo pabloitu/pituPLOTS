@@ -68,15 +68,36 @@ def limits(z, st):
     return Normalize(vmin, vmax)
 
 
-def mesh(ax, g, z, **kw):
+def cut(e, lo, hi, k=2):
+    i = max(int(np.searchsorted(e, lo, "right")) - 1 - k, 0)
+    j = min(int(np.searchsorted(e, hi, "left")) + k, e.size - 1)
+    return (i, j) if j > i else (0, e.size - 1)
+
+
+def mesh(ax, g, z, crop=True, raster_cells=None, **kw):
+    """pcolormesh of a lattice, cut at the map seam. On PlateCarree and Mercator maps only the cells in view
+    (plus two) are drawn; above ``raster_cells`` cells the mesh is rasterized unless ``rasterized`` is given."""
     if g.crs != "EPSG:4326":
         tr = {"transform": cartopy_crs(g.crs)} if hasattr(ax, "projection") else {}
-        return [ax.pcolormesh(g.x_edges, g.y_edges, z, **tr, **kw)]
-    if not hasattr(ax, "projection"):
-        return [ax.pcolormesh(g.x_edges, g.y_edges, z, **kw)]
-    c = central_lon(ax.projection)
-    crs = ccrs.PlateCarree(central_longitude=c)
-    return [ax.pcolormesh(x, g.y_edges, zi, transform=crs, **kw) for zi, x in seam_split(z, g.x_edges, c)]
+        parts, tr = [(z, g.x_edges, g.y_edges)], tr
+    elif not hasattr(ax, "projection"):
+        parts, tr = [(z, g.x_edges, g.y_edges)], {}
+    else:
+        c = central_lon(ax.projection)
+        tr = {"transform": ccrs.PlateCarree(central_longitude=c)}
+        parts = [(zi, x, g.y_edges) for zi, x in seam_split(z, g.x_edges, c)]
+        if crop and isinstance(ax.projection, (ccrs.PlateCarree, ccrs.Mercator)):
+            w, e, s, n = ax.get_extent(tr["transform"])
+            out = []
+            for zi, x, y in parts:
+                if x[-1] <= w or x[0] >= e or y[-1] <= s or y[0] >= n:
+                    continue
+                (i0, i1), (j0, j1) = cut(x, w, e), cut(y, s, n)
+                out.append((zi[j0:j1, i0:i1], x[i0:i1 + 1], y[j0:j1 + 1]))
+            parts = out or parts[:1]
+    if raster_cells is not None and "rasterized" not in kw and sum(p[0].size for p in parts) > raster_cells:
+        kw["rasterized"] = True
+    return [ax.pcolormesh(x, y, zi, **tr, **kw) for zi, x, y in parts]
 
 
 def plot_grid(data, ax=None, log=False, clip=None, colorbar=True, **kw):
@@ -98,8 +119,11 @@ def plot_grid(data, ax=None, log=False, clip=None, colorbar=True, **kw):
         ``cmap``, ``alpha_exp`` (0.8), ``alpha`` (uniform, overrides
         ``alpha_exp``; ``"centre"`` makes a diverging map transparent near
         its centre, so values close to 0 show the basemap), ``vmin``,
-        ``vmax``, ``norm``, ``clabel``, ``title``, ``zorder``. The rest
-        passes to ``pcolormesh``. No-data cells are always transparent.
+        ``vmax``, ``norm``, ``clabel``, ``title``, ``zorder``, ``crop``
+        (True: on PlateCarree and Mercator maps draw only the cells in view,
+        so set the extent first), ``raster_cells`` (100000: rasterize larger
+        meshes; ``rasterized=`` overrides). The rest passes to
+        ``pcolormesh``. No-data cells are always transparent.
 
     Returns
     -------
@@ -125,7 +149,8 @@ def plot_grid(data, ax=None, log=False, clip=None, colorbar=True, **kw):
         cmap = no_bad(cmap)
     norm = st.pop("norm", None) or limits(z, st)
     st.setdefault("zorder", ZORDER["grids"])
-    ms = mesh(ax, g, z, cmap=cmap, norm=norm, shading="flat", **st)
+    crop, rc = st.pop("crop"), st.pop("raster_cells")
+    ms = mesh(ax, g, z, crop=crop, raster_cells=rc, cmap=cmap, norm=norm, shading="flat", **st)
     if clip is not None:
         p = clip_path(ax, clip)
         for m in ms:
@@ -160,7 +185,9 @@ def plot_field(data, ax=None, kind="mesh", levels=None, contour_labels=False, sm
     **kw
         ``cmap``, ``alpha``, ``over``, ``vmin``, ``vmax``, ``clabel``,
         ``title``, ``zorder``, ``contour_color``, ``contour_fmt`` (of the
-        labels, e.g. ``"%.2f"``). The rest passes to the matplotlib call.
+        labels, e.g. ``"%.2f"``), and for meshes ``crop`` and
+        ``raster_cells`` as in ``plot_grid``. The rest passes to the
+        matplotlib call.
 
     Returns
     -------
@@ -177,6 +204,7 @@ def plot_field(data, ax=None, kind="mesh", levels=None, contour_labels=False, sm
     over, clabel, title = st.pop("over"), st.pop("clabel", None), st.pop("title", None)
     ccolor, cfmt = st.pop("contour_color"), st.pop("contour_fmt")
     cmap, zo = no_bad(st.pop("cmap")), st.pop("zorder", ZORDER["grids"])
+    crop, rc = st.pop("crop"), st.pop("raster_cells")
     seq = levels is not None and not np.isscalar(levels)
     cb = {"label": clabel}
     if seq:
@@ -198,7 +226,7 @@ def plot_field(data, ax=None, kind="mesh", levels=None, contour_labels=False, sm
     if z.count() == 0:
         ms = []
     elif kind == "mesh":
-        ms = mesh(ax, g, z, cmap=cmap, norm=norm, shading="flat", zorder=zo, **st)
+        ms = mesh(ax, g, z, crop=crop, raster_cells=rc, cmap=cmap, norm=norm, shading="flat", zorder=zo, **st)
     else:
         lv = levels if levels is not None else np.linspace(norm.vmin, norm.vmax, 11)
         extend = "max" if seq else "neither"

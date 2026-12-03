@@ -14,7 +14,7 @@ from matplotlib.colors import LinearSegmentedColormap, ListedColormap
 DATA = json.loads((Path(__file__).with_name("palettes.json")).read_text())
 OTHER = DATA["other"]
 GROUPS = ("sequential", "points", "diverging", "rainbow")
-DEPTH_EDGES = (0, 20, 40, 70, 120, 200, 300)
+DEPTH_EDGES = (0, 20, 40, 70, 120, 200, 300, 700)
 DASHES = ("-", "--", "-.", ":", (0, (5, 1.5, 1, 1.5, 1, 1.5)), (0, (8, 2)), (0, (1, 1)))
 MARKERS = ("o", "s", "^", "D", "v", "P", "X", "h")
 
@@ -118,10 +118,10 @@ def centre_alpha(cmap, exp=1.2, floor=0.0):
 
 
 def depth_classes(cmap="pitu.pt_coral", edges=DEPTH_EDGES):
-    """Discrete colormap and norm for depth classes.
+    """Discrete colormap and norm for depth classes, for colour bars.
 
     Most events are shallow, so equal-width depth bins give most of a catalog one colour. These edges (km)
-    separate crust, interface, intermediate depth and deep events.
+    separate crust, interface, intermediate depth and deep events, the last bin down to 700 km.
 
     Parameters
     ----------
@@ -135,3 +135,29 @@ def depth_classes(cmap="pitu.pt_coral", edges=DEPTH_EDGES):
     from pituplots.style.cmaps import discrete_cmap
 
     return discrete_cmap(cmap, edges)
+
+
+def depth_color(z, cmap="pitu.pt_coral", edges=DEPTH_EDGES, nodata=OTHER):
+    """Colour of each depth by its class, as in ``depth_classes``.
+
+    Parameters
+    ----------
+    z : float or array
+        Depths in km, positive down.
+    cmap : str or Colormap
+    edges : sequence of float
+        Class edges; depths beyond them take the first or last class.
+    nodata : color
+        For NaN depths.
+
+    Returns
+    -------
+    array of str
+        Hex colours, one per depth.
+    """
+    from matplotlib.colors import to_hex
+
+    cm, norm = depth_classes(cmap, edges)
+    z = np.atleast_1d(np.asarray(z, float))
+    k = np.clip(np.searchsorted(np.asarray(edges, float), z, side="right") - 1, 0, len(edges) - 2)
+    return np.where(np.isnan(z), to_hex(nodata, keep_alpha=False), [to_hex(cm(norm(edges[i]))) for i in k])

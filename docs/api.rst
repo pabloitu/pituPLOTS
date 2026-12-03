@@ -71,9 +71,34 @@ Statistics
 .. autofunction:: pituplots.stats.plot_magnitude_time
 .. autofunction:: pituplots.stats.plot_cumulative
 .. autofunction:: pituplots.stats.plot_curves
+.. autofunction:: pituplots.stats.plot_uhs
+.. autofunction:: pituplots.stats.plot_kaverina
+.. autofunction:: pituplots.stats.plot_coverage
+.. autofunction:: pituplots.stats.plot_residuals
+.. autofunction:: pituplots.stats.plot_residual_hist
+.. autofunction:: pituplots.stats.binned
+.. autofunction:: pituplots.stats.plot_disagg_mr
+.. autofunction:: pituplots.stats.plot_disagg_eps
+.. autofunction:: pituplots.stats.plot_disagg_trt
 .. autofunction:: pituplots.stats.weichert
 .. autofunction:: pituplots.stats.gr_model
 .. autofunction:: pituplots.stats.plot_mfd
+
+Focal mechanisms
+----------------
+
+.. autofunction:: pituplots.plot_mechanisms
+.. autofunction:: pituplots.mechanisms.beach_path
+.. autofunction:: pituplots.stats.mech.mechanisms
+.. autofunction:: pituplots.stats.mech.plunges
+.. autofunction:: pituplots.stats.mech.plunges_of
+.. autofunction:: pituplots.stats.mech.auxiliary
+.. autofunction:: pituplots.stats.mech.from_tensor
+.. autofunction:: pituplots.stats.mech.fmc_class
+.. autofunction:: pituplots.stats.mech.kagan
+.. autofunction:: pituplots.stats.mech.representative
+.. autofunction:: pituplots.stats.mech.kaverina
+.. autofunction:: pituplots.stats.mech.frohlich
 
 3D scenes
 ---------
@@ -162,6 +187,7 @@ categorical    petroff10, tol_muted (on a basemap); dark2, set2, tableau10, glas
 .. autofunction:: pituplots.palettes
 .. autofunction:: pituplots.colormaps
 .. autofunction:: pituplots.depth_classes
+.. autofunction:: pituplots.depth_color
 .. autofunction:: pituplots.centre_alpha
 .. autofunction:: pituplots.style.palettes.source
 
@@ -181,6 +207,9 @@ Readers
 .. autofunction:: pituplots.io.read_datastore
 .. autoclass:: pituplots.io.oq.OQResults
    :members: curves, mean, quantile, maps, to_window, check, branches
+.. autofunction:: pituplots.io.read_disagg
+.. autoclass:: pituplots.io.Disagg
+   :members: index, pct, means, return_periods
 .. autofunction:: pituplots.io.read_csv
 .. autofunction:: pituplots.io.read_sources
 

@@ -309,3 +309,19 @@ def test_packaged_themes_ship_with_the_package():
     import pituplots.style.themes as t
 
     assert {p.stem for p in t.HERE.glob("*.yaml")} == {"base", *NAMES}
+
+
+def test_house_and_size():
+    import matplotlib.pyplot as plt
+
+    with theme("house"):
+        assert plt.rcParams["font.size"] == 7 and plt.rcParams["legend.linewidth"] == 0.4
+        lg = plt.figure().add_subplot().plot([0, 1], label="a")[0].axes.legend()
+        assert lg.get_frame().get_facecolor() == pytest.approx((0.851, 0.851, 0.851, 0.149), abs=0.002)
+    with theme("house", size=16):
+        assert plt.rcParams["font.size"] == 16 and plt.rcParams["xtick.major.size"] == pytest.approx(16 / 7 * 2)
+        assert plt.rcParams["legend.frameon"]
+    with theme("paper", size=10):
+        assert plt.rcParams["font.size"] == 10 and plt.rcParams["figure.figsize"] == [6.5, 4]
+    with pytest.raises(ValueError, match="positive"), theme("house", size=0):
+        pass

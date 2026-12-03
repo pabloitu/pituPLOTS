@@ -38,10 +38,17 @@
   "chile/sam_nazca_trench.shx": "f7df8f554acc08ae59acdcdc04a35e4da17988acbba33f28d36d48fb849fafd3",
   "chile/sara_faults.geojson": "6a6e3d024cf7f5c34e1cc10240cc42e79981a05a8b56fe1961b6940dc3014c90",
   "chile/slab_depth.tif": "e01ae15de2b6ee4e760f4cb9466c5454bf94ee4c6d94eb3c0ef2f9e4061a4fff",
+  "disagg/Mag_Dist_Eps-mean-0_1.csv": "fdfaaee8324ca299e15ed45ac782b5598de4837f5457cbdaad35534446cea558",
+  "disagg/Mag_Dist_Eps-mean-1_1.csv": "0de22dcbec245f014de9026b4cb54beee4b1844b69912a771ebedd34a0101900",
+  "disagg/TRT_Mag_Dist-mean-0_1.csv": "bbbae6fc8a5c6bdcc8a91d4faa71c857bcc62615beea67186d11df7117992f13",
+  "disagg/TRT_Mag_Dist-mean-1_1.csv": "cf1bd345663dfc473421a97b63684cf2b223d9aa9e968f68398b3661d512cf8c",
+  "disagg/datastore.hdf5": "4c14adde5119b6772b5012ee3cab7e8676923ff35ad3ea9a71a4d20ded420646",
+  "gmm/residuals.csv": "92fc2f7c67fe19bbe3c2ca17b900407231286924c5a477de3ceb75121ca375fb",
   "lacq/calc_11_subset.hdf5": "d23c947cbfb76cb4446fffe7826343d443193314c1a4a49ddafd2fa0f9603b41",
   "lacq/events.csv": "49a502500cbb8ce1668d845de536358c7839a8e8a9270676988eaa2858001fa0",
   "lacq/hmaps_PGA_0.002105.tiff": "87a0bf1873b0cb1cc5f3e46e601c5bfd4952e4ad4bba2550ca2ad5bba235da93",
   "lacq/pattern.csv": "70756e5403b588861f22bcb378458ed1d0f5a5d7efb0aca874602e30c0c6c832",
+  "mechanisms/events.csv": "6a4d8bdf49a1d9e1448b16b807a74629f4b557ffc27336b32115f0c9dbe9b269",
   "natural_earth/shapefiles/natural_earth/cultural/ne_10m_admin_0_boundary_lines_land.dbf": "3e752a56b9fec4320ed5500096a137b08f422a48f66de2e5d036c6ffbf520ef3",
   "natural_earth/shapefiles/natural_earth/cultural/ne_10m_admin_0_boundary_lines_land.prj": "a02a27b1d1982c8516d83398e85a3c8b1aef1713c13ef4d84d7bde17430c07c4",
   "natural_earth/shapefiles/natural_earth/cultural/ne_10m_admin_0_boundary_lines_land.shp": "2a91d664ae7fca24a35059712839022aedd6e2443e8be6f080f56f2cff453deb",
@@ -95,6 +102,7 @@
   "new_zealand/nz_testing.shx": "dc05e01e6e8acf2a597a2c0fda0143499efedc8ce18d77ba86053da0ef76acb7",
   "nrml/complex.xml": "41fcad8a34b83f1e04d536d88b75008aafe44fd39a83108d88ccfdab465a6080",
   "nrml/simple.xml": "7782373c95f68c5246f64b2f5d66a22ce8c10dc98302c62d88ca859e4f3acac4",
-  "regions/iceland_region.npy": "19c86f0326ca1e1d36d07d53af72c792c544f006d5e838aa48334cb4464067a2"
+  "regions/iceland_region.npy": "19c86f0326ca1e1d36d07d53af72c792c544f006d5e838aa48334cb4464067a2",
+  "uhs/datastore.hdf5": "912f813996285cd872b9b2a726485c0c75035e3ae3cd5e29d350c6f485745690"
  }
 }

@@ -174,3 +174,85 @@ def test_baseline_sources(data):
     s = pd.concat([read_sources(data / "nrml/simple.xml"), read_sources(data / "nrml/complex.xml")],
                   ignore_index=True)
     return fixed(plot_sources(s, color_by="mmax", extent=[-77, -68, -46, -18], colorbar=False, lw=3, **SMALL))
+
+
+@image
+def test_baseline_disagg(data):
+    pytest.importorskip("h5py")
+    import matplotlib.pyplot as plt
+
+    from pituplots.io import read_disagg
+    from pituplots.stats import plot_disagg_eps, plot_disagg_mr, plot_disagg_trt
+
+    p = data / "disagg/datastore.hdf5"
+    fig = plt.figure(figsize=(9, 6))
+    plot_disagg_mr(read_disagg(p), ax=fig.add_axes([0.06, 0.08, 0.36, 0.6]), site=1, poe=0, kind="heatmap",
+                   colorbar=False, stats=False, title=False)
+    t = read_disagg(p, kind="TRT_Mag_Dist_Eps")
+    plot_disagg_eps(t, ax=fig.add_axes([0.6, 0.56, 0.37, 0.4]), site=1)
+    plot_disagg_trt(t, ax=fig.add_axes([0.6, 0.08, 0.37, 0.36]), annotate=False)
+    for ax in [c for a in fig.axes for c in (a, *a.child_axes)]:
+        if ax.get_legend():
+            ax.get_legend().remove()
+        ax.set(xlabel="", ylabel="", title="")
+        for x in list(ax.texts):
+            x.remove()
+    return fig
+
+
+@image
+def test_baseline_uhs(data):
+    pytest.importorskip("h5py")
+    import matplotlib.pyplot as plt
+
+    from pituplots.io import read_datastore
+    from pituplots.stats import plot_uhs
+
+    oq = read_datastore(data / "uhs/datastore.hdf5")
+    fig = plt.figure(figsize=(8, 3.5))
+    plot_uhs(oq, ax=fig.add_axes([0.07, 0.12, 0.4, 0.8]))
+    plot_uhs(oq, ax=fig.add_axes([0.56, 0.12, 0.4, 0.8]), poes=[0.1], xscale="log")
+    for ax in fig.axes:
+        ax.get_legend().remove()
+        ax.set(xlabel="", ylabel="", title="")
+    return fig
+
+
+@image
+def test_baseline_mechanisms(data):
+    import matplotlib.pyplot as plt
+
+    from pituplots import plot_mechanisms
+    from pituplots.maps import dress_map
+    from pituplots.stats import plot_kaverina
+
+    e = pd.read_csv(data / "mechanisms/events.csv")
+    fig = plt.figure(figsize=(9, 4.5))
+    m = fig.add_axes([0.03, 0.05, 0.3, 0.9], projection=ccrs.PlateCarree())
+    dress_map(m, extent=[-77, -64, -45, -17], gridlines=False)
+    plot_mechanisms(e, ax=m, size_by="mag", size=6, max_size=16, color_by="family")
+    plot_kaverina(e, ax=fig.add_axes([0.36, 0.05, 0.34, 0.9]), size_by="mag", color_by="family", legend=False,
+                  labels=False)
+    t = fig.add_axes([0.74, 0.1, 0.24, 0.8])
+    sdr = np.array([[0, 45, 90], [0, 45, -90], [0, 90, 0], [30, 60, 45], [10, 90, 90], [123, 75, -160]])
+    plot_mechanisms(sdr, ax=t, xy=(np.arange(6) % 2, np.arange(6) // 2), size=26)
+    t.set(xlim=(-0.6, 1.6), ylim=(2.6, -0.6))
+    return fig
+
+
+@image
+def test_baseline_residuals(data):
+    import matplotlib.pyplot as plt
+
+    from pituplots.stats import plot_coverage, plot_residual_hist, plot_residuals
+
+    r = pd.read_csv(data / "gmm/residuals.csv")
+    fig = plt.figure(figsize=(10, 3.5))
+    plot_coverage(r.drop_duplicates("record"), ax=fig.add_axes([0.05, 0.12, 0.27, 0.8]), measured="vs30measured")
+    plot_residuals(r, ax=fig.add_axes([0.38, 0.12, 0.27, 0.8]), y="dw", by="model", bins=6, scatter=True)
+    plot_residual_hist(r, ax=fig.add_axes([0.71, 0.12, 0.27, 0.8]), by="model", stats=False)
+    for ax in fig.axes:
+        if ax.get_legend():
+            ax.get_legend().remove()
+        ax.set(xlabel="", ylabel="", title="")
+    return fig

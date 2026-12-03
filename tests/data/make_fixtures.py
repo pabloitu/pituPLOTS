@@ -7,7 +7,10 @@ so a rerun leaves git clean unless a source changed.
     python tests/data/make_fixtures.py [--refs refs/data]
 
 grid_capped.csv (F10) is outside refs/data. It is read from $PITUPLOTS_DATA when
-set, and the committed subset is kept otherwise.
+set, and the committed subset is kept otherwise. So is disagg/, read from an
+OpenQuake datastore in $OQ_DATA (default ~/oqdata) and its CSV exports under
+$PITUPLOTS_DATA, uhs/, read from a datastore in $OQ_DATA, and mechanisms/ and
+gmm/, read under $PITUPLOTS_DATA.
 """
 import argparse
 import hashlib
@@ -242,6 +245,107 @@ def natural_earth():
     return src
 
 
+def cut_disagg(src, dst, sites, kinds, names=None):
+    with h5py.File(src) as f, h5py.File(dst, "w", track_order=True) as o:
+        op = json.loads(f["oqparam"][()])
+        keep = ("hazard_imtls", "investigation_time", "poes_disagg", "truncation_level", "mag_bin_width",
+                "distance_bin_width", "num_epsilon_bins")
+        o["oqparam"] = json.dumps({**{k: op[k] for k in keep if k in op}, "disagg_outputs": list(kinds)})
+        sc = o.create_group("sitecol")
+        sc["sids"] = np.arange(len(sites), dtype=f["sitecol/sids"].dtype)
+        for k in ("lon", "lat"):
+            sc[k] = f[f"sitecol/{k}"][:][sites]
+        if names is not None:
+            sc["custom_site_id"] = np.array([n.encode() for n in names])
+        b = o.create_group("disagg-bins")
+        for k, v in f["disagg-bins"].items():
+            b[k] = v[:][sites] if k in ("Lon", "Lat") else v[:]
+        g = o.create_group("disagg-stats")
+        for k in kinds:
+            v = f[f"disagg-stats/{k}"]
+            g.create_dataset(k, data=v[:][sites], compression="gzip", compression_opts=9, shuffle=True)
+            g[k].attrs.update(dict(v.attrs))
+        o["hmap3"] = f["hmap3"][:][sites]
+
+
+def cut_curves(src, dst, sites, names=None):
+    with h5py.File(src) as f, h5py.File(dst, "w", track_order=True) as o:
+        op = json.loads(f["oqparam"][()])
+        o["oqparam"] = json.dumps({k: op[k] for k in ("hazard_imtls", "investigation_time") if k in op})
+        sc = o.create_group("sitecol")
+        sc["sids"] = np.arange(len(sites), dtype=f["sitecol/sids"].dtype)
+        for k in ("lon", "lat"):
+            sc[k] = f[f"sitecol/{k}"][:][sites]
+        if names is not None:
+            sc["custom_site_id"] = np.array([n.encode() for n in names])
+        o.create_dataset("hcurves-stats", data=f["hcurves-stats"][:][sites], compression="gzip", compression_opts=9,
+                         shuffle=True)
+        o["hcurves-stats"].attrs["json"] = re.sub(r'"site_id": \d+', f'"site_id": {len(sites)}',
+                                                  f["hcurves-stats"].attrs["json"])
+
+
+def uhs():
+    # mean curves of 6 IMTs at 2 sites of a 14-site job; kept when the source is missing
+    ds = Path(os.environ.get("OQ_DATA", Path.home() / "oqdata")) / "calc_454.hdf5"
+    if not ds.exists():
+        return False
+    (OUT / "uhs").mkdir(exist_ok=True)
+    cut_curves(ds, OUT / "uhs/datastore.hdf5", [4, 9])
+    return True
+
+
+def mech(ext):
+    # every 60th mechanism of the stats run, cut to the columns read, with a vertical strike-slip and a tensor-only
+    # row; kept when the source is missing
+    src = None if ext is None else ext / "psha_chile/psha_chile9/runs/stats/stats-11/mech_events.csv"
+    if src is None or not src.exists():
+        return False
+    (OUT / "mechanisms").mkdir(exist_ok=True)
+    e = pd.read_csv(src, low_memory=False).iloc[::60]
+    e = e[["lon", "lat", "depth", "mw", "strike1", "dip1", "rake1", "mrr", "mtt", "mpp", "mrt", "mrp", "mtp", "family"]]
+    e.iloc[0, 4:7] = (0.0, 90.0, 0.0)
+    e.iloc[1, 4:7] = np.nan
+    e.to_csv(OUT / "mechanisms/events.csv", index=False, float_format="%.6g")
+    return True
+
+
+def gmm(ext):
+    # PGA residuals of 2 models at every 15th interface record, ids renumbered; kept when the source is missing
+    d = None if ext is None else ext / "psha_chile/psha_chile8/gmm/tables"
+    if d is None or not d.exists():
+        return False
+    (OUT / "gmm").mkdir(exist_ok=True)
+    rec = pd.read_csv(d / "records_2026-11-15.csv", low_memory=False)
+    rec = rec[rec.cls == "interface"].iloc[::15]
+    rid = {k: i for i, k in enumerate(rec.record_id)}
+    eid = {k: i for i, k in enumerate(pd.unique(rec.event_id))}
+    r = pd.read_csv(d / "residuals_interface_2026-11-15.csv.gz")
+    r = r[(r.imt == "PGA") & r.gmm.isin(["M17", "Z16"]) & r.record_id.isin(rid)]
+    r = r.assign(model=r.gmm.map({"M17": "A", "Z16": "B"}), record=r.record_id.map(rid), event=r.event_id.map(eid))
+    r = r.merge(rec.assign(record=rec.record_id.map(rid))[["record", "mw", "rrup", "vs30", "vs30measured"]], on="record")
+    r[["record", "event", "model", "mw", "rrup", "vs30", "vs30measured", "r", "z", "db", "dw"]].to_csv(
+        OUT / "gmm/residuals.csv", index=False, float_format="%.5g")
+    return True
+
+
+def disagg(ext):
+    # 2 sites of a 10-site job, its datastore and CSV exports (zero rows dropped); kept when the source is missing
+    ds = Path(os.environ.get("OQ_DATA", Path.home() / "oqdata")) / "calc_152.hdf5"
+    exp = None if ext is None else ext / "psha_chile/psha_chile4/outputs/hazard/disagg"
+    if not ds.exists() or exp is None or not exp.exists():
+        return False
+    d = OUT / "disagg"
+    d.mkdir(exist_ok=True)
+    sites = [0, 4]
+    cut_disagg(ds, d / "datastore.hdf5", sites, ["Mag_Dist_Eps", "TRT_Mag_Dist", "TRT_Mag_Dist_Eps"])
+    for kind in ("Mag_Dist_Eps", "TRT_Mag_Dist"):
+        for k, s in enumerate(sites):
+            lines = (exp / f"{kind}-mean-{s}_152.csv").read_text().splitlines()
+            rows = [x for x in lines[2:] if float(x.rsplit(",", 1)[1]) != 0]
+            (d / f"{kind}-mean-{k}_1.csv").write_text("\n".join(lines[:2] + rows) + "\n")
+    return True
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--refs", type=Path, default=OUT.parents[1] / "refs/data")
@@ -252,6 +356,7 @@ def main():
 
     capped = OUT / "chile/grid_capped.csv"
     kept = capped.read_bytes() if capped.exists() else None
+    old = {f"{d}/{p.name}": p.read_bytes() for d in ("disagg", "uhs", "mechanisms", "gmm") for p in (OUT / d).glob("*")}
     for p in OUT.iterdir():
         if p.is_dir() and p.name != "__pycache__":
             shutil.rmtree(p)
@@ -263,6 +368,11 @@ def main():
     basemaps(a.refs)
     if kept is not None and not capped.exists():
         capped.write_bytes(kept)
+    made = {"disagg": disagg(ext), "uhs": uhs(), "mechanisms": mech(ext), "gmm": gmm(ext)}
+    for k, v in old.items():
+        if not made[k.split("/")[0]]:
+            (OUT / k).parent.mkdir(exist_ok=True)
+            (OUT / k).write_bytes(v)
     ne = natural_earth()
 
     files = sorted(p for p in OUT.rglob("*") if p.is_file() and p.parent != OUT
