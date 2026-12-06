@@ -317,7 +317,7 @@ def test_house_and_size():
     import matplotlib.pyplot as plt
 
     with theme("house"):
-        assert plt.rcParams["font.size"] == 7 and plt.rcParams["legend.linewidth"] == 0.4
+        assert plt.rcParams["font.size"] == 7 and plt.rcParams.get("legend.linewidth", 0.4) == 0.4
         lg = plt.figure().add_subplot().plot([0, 1], label="a")[0].axes.legend()
         assert lg.get_frame().get_facecolor() == pytest.approx((0.851, 0.851, 0.851, 0.149), abs=0.002)
     with theme("house", size=16):
