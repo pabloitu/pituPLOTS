@@ -13,3 +13,6 @@ catalog statistics. E19 to E22 add disaggregation, uniform hazard spectra, focal
 mechanisms (beach balls and the Kaverina diagram) and ground-motion residuals;
 E16 also shows the bootstrap band of the FMD fit and completeness steps, in the
 ``house`` theme.
+E23 is the sheet of themes to choose a look from, in each theme's font and in
+Latin Modern Roman and Sans; E24 shows the scatter styles (halo, ring,
+continuous, highlight), point density and a joint scatter with histograms.

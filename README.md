@@ -116,15 +116,21 @@ from pituplots import theme, use_theme
 use_theme("paper")            # or "slides", "report", "house"
 with theme("house", size=16): # a slide: fonts, ticks and lines scaled from 7 pt
     ...
+with theme("journal", font="lm_roman", background="white"):
+    ...
 with theme("my_style.yaml"):  # your own, in YAML
     ...
 ```
 
 A theme file has `rc` (matplotlib rcParams), `style` (per-family keywords) and
-optionally `extends`. Packaged themes: `paper`, `slides`, `report`,
-`dark`, `poster`, `minimal` and `house` (7 pt, open spines, a light rounded
-legend box). `size=` sets the font size of any theme in pt and scales ticks and
-lines with it.
+optionally `extends`, `palette`, `cmap` and `cycle`. Packaged themes:
+`paper`, `slides`, `dark`, `poster`, `minimal`, `house` (7 pt, open spines, a
+light rounded legend box), and the v0.3 looks `journal`, `report`, `talk`,
+`atlas`, `mono`, `darkgrid`, `slate`, `graphpaper`, `hairline` and `panel`
+(see the E23 sheet). `size=` sets the font size of any theme in pt and scales
+ticks and lines with it; `font=` picks a bundled font (`lm_roman`, `lm_sans`,
+`source_sans`, `lato`, `carlito`) with matching mathtext; `background=` sets
+the figure colour, as the v0.3 themes save with a transparent figure.
 
 ```yaml
 extends: report

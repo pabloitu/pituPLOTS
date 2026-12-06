@@ -26,6 +26,8 @@ Catalogs, grids and vectors
 ---------------------------
 
 .. autofunction:: pituplots.plot_catalog
+.. autofunction:: pituplots.magnitude_sizer
+.. autofunction:: pituplots.add_magnitude_key
 .. autofunction:: pituplots.size_by_value
 .. autofunction:: pituplots.highlight
 .. autofunction:: pituplots.plot_grid
@@ -73,6 +75,8 @@ Statistics
 .. autofunction:: pituplots.stats.plot_curves
 .. autofunction:: pituplots.stats.plot_uhs
 .. autofunction:: pituplots.stats.plot_kaverina
+.. autofunction:: pituplots.stats.plot_density
+.. autofunction:: pituplots.stats.plot_joint
 .. autofunction:: pituplots.stats.plot_coverage
 .. autofunction:: pituplots.stats.plot_residuals
 .. autofunction:: pituplots.stats.plot_residual_hist
@@ -175,12 +179,14 @@ and lines, under normal vision and simulated colour-vision deficiency. Sequentia
 dark. ``source(name)`` gives the reference to cite.
 
 =============  ==========================================================================================
-sequential     devon, oslo, ice, hcl_glacier, hcl_moss, hcl_warm, acton, hcl_dusk (and matplotlib magma)
+sequential     devon, oslo, ice, hcl_glacier, hcl_moss, hcl_warm, acton, hcl_dusk, tide, loam (and
+               matplotlib magma)
 points         lipari, thermal, hawaii, pt_coral, pt_forest, pt_sea; use with ``depth_classes``
 diverging      balance, sunset, hcl_div, hcl_div_muted, hcl_teal_orange (and matplotlib coolwarm)
 rainbow        tol_rainbow, roma, batlow, hcl_spectral
-categorical    petroff10, tol_muted (on a basemap); dark2, set2, tableau10, glasbey_dark, hcl_calm (bars
-               and lines on white; only hcl_calm is colour-blind safe, pair the others with dashes)
+categorical    petroff10, tol_muted (on a basemap); okabe, harbor, vivid, earth (colour-blind safe, used
+               by the v0.3 themes); dark2, set2, tableau10, glasbey_dark, hcl_calm (bars and lines on white;
+               only hcl_calm is colour-blind safe, pair the others with dashes)
 =============  ==========================================================================================
 
 .. autofunction:: pituplots.palette
@@ -188,6 +194,7 @@ categorical    petroff10, tol_muted (on a basemap); dark2, set2, tableau10, glas
 .. autofunction:: pituplots.colormaps
 .. autofunction:: pituplots.depth_classes
 .. autofunction:: pituplots.depth_color
+.. autofunction:: pituplots.style.palettes.cvd_distance
 .. autofunction:: pituplots.centre_alpha
 .. autofunction:: pituplots.style.palettes.source
 
