@@ -420,3 +420,33 @@ def test_set_look():
     set_look(p)
     assert np.allclose(p.background_color.float_rgb, mpl.colors.to_rgb(resolve("scene")["background"]))
     assert p._pituplots["picker"].st["select_color"] == resolve("picking")["select_color"]
+
+
+@pv3d
+def test_section_from_points_and_widths():
+    from pituplots.scene import WIDTHS, Picker, section_from_points
+
+    c = Catalog([-300, -100, 0, 100, 300, 0], [0, 0, 0, 0, 0, 500], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1],
+                crs="local")
+    p = plot_catalog_3d(c, size_by=None)
+    sec = section_from_points(p, (-200, -250), (200, -250), width=50, view=False)
+    assert np.allclose(sec["center"], [0, -250]) and np.isclose(sec["azimuth"], 90) and sec["shown"] == [5]
+    sec = section_from_points(p, (0, 400), (0, -400), width=50, view=False)
+    assert np.isclose(sec["azimuth"], 0) and sec["shown"] == [2]
+    with pytest.raises(ValueError, match="same"):
+        section_from_points(p, (1, 1), (1, 1))
+    pk = Picker(p, events=False)
+    pk.widen(2)
+    assert np.isclose(p._pituplots["section"]["width"], 100)
+    diag = np.hypot(600, 500)
+    pk.widen(None)
+    assert np.isclose(p._pituplots["section"]["width"], WIDTHS[0] * diag)
+    p._pituplots["section"]["width"] = 0.03 * diag
+    pk.widen(None)
+    assert np.isclose(p._pituplots["section"]["width"], 0.05 * diag)
+    pk.widen(None)
+    pk.widen(None)
+    assert np.isclose(p._pituplots["section"]["width"], WIDTHS[0] * diag)
+    remove_section(p)
+    pk.widen(2)
+    assert "section" not in p._pituplots

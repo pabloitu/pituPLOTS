@@ -18,6 +18,8 @@ ARGS = {"color_by": "depth", "size_by": "mag", "true_size": False, "z_exag": 1.0
         "projection": None}
 
 
+WIDTHS = (0.01, 0.025, 0.05, 0.1)
+
 def radius(mag, stress_drop=3e6):
     """Source radius in metres of a circular crack, ``(7 M0 / 16 dsigma)^(1/3)``.
 
@@ -527,8 +529,11 @@ class Picker:
         Pick distance in pixels, for events smaller than that.
     events : bool
         Listen to the window's mouse and keys, and show the click panel. Off
-        when another interface, such as the app, calls the methods. With a
-        section, Ctrl + wheel and ``[`` ``]`` step it.
+        when another interface, such as the app, calls the methods. ``d``
+        then two clicks draws a section along the line between them; with a
+        section, Ctrl + wheel, ``[`` ``]`` and PageUp/PageDown step it,
+        ``,`` and ``.`` halve and double its width, and ``g`` cycles the
+        width presets (``WIDTHS``, fractions of the map diagonal).
     """
 
     def __init__(self, plotter, hover=None, id=None, path="flags.csv", tol=8, events=True):
@@ -536,7 +541,7 @@ class Picker:
 
         self.p, self.id, self.path, self.tol, self.events = plotter, id, path, tol, events
         self.hover = HOVER + [k for k in hover or [] if k not in HOVER]
-        self.flags, self.selected, self.down, self.last = [], None, None, None
+        self.flags, self.selected, self.down, self.last, self.line = [], None, None, None, None
         st = resolve("picking")
         self.st = st
         self.label = plotter.add_text("", position=(0, 0), font_size=st["font_size"], color=st["text_color"])
@@ -556,8 +561,12 @@ class Picker:
             plotter.add_key_event("space", lambda: self.toggle(self.last))
             plotter.add_key_event("x", lambda: self.export())
             step = lambda k: plotter._pituplots.get("section") and (step_section(plotter, k), self.render())  # noqa: E731
-            plotter.add_key_event("bracketright", lambda: step(1))
-            plotter.add_key_event("bracketleft", lambda: step(-1))
+            for key, k in (("bracketright", 1), ("Next", 1), ("bracketleft", -1), ("Prior", -1)):
+                plotter.add_key_event(key, lambda k=k: step(k))
+            plotter.add_key_event("d", self.draw)
+            plotter.add_key_event("comma", lambda: self.widen(0.5))
+            plotter.add_key_event("period", lambda: self.widen(2))
+            plotter.add_key_event("g", lambda: self.widen(None))
             on_wheel(plotter, step)
             plotter._pituplots["inset_on"] = True
 
@@ -701,9 +710,49 @@ class Picker:
     def on_release(self, obj, event):
         x, y = self.p.iren.interactor.GetEventPosition()
         if self.down is not None and abs(x - self.down[0]) + abs(y - self.down[1]) <= 3:
-            self.select(self.at(x, y))
+            if self.line is not None:
+                self.click_line(x, y)
+            else:
+                self.select(self.at(x, y))
             self.render()
         self.down = None
+
+    def draw(self):
+        """Start a section from two clicks."""
+        self.line = []
+        self.label.SetInput("section: click two points on the map")
+        self.render()
+
+    def click_line(self, x, y):
+        from vtkmodules.vtkRenderingCore import vtkWorldPointPicker
+
+        pk = vtkWorldPointPicker()
+        pk.Pick(x, y, 0, self.p.renderer)
+        self.line.append(np.array(pk.GetPickPosition()[:2]))
+        if len(self.line) == 2:
+            a, b = self.line
+            self.line = None
+            self.label.SetInput("")
+            sec = self.p._pituplots.get("section")
+            section_from_points(self.p, a, b, width=sec["width"] if sec else None)
+
+    def widen(self, k):
+        """Scale the section width by ``k``, or go to the next preset with None."""
+        sec = self.p._pituplots.get("section")
+        if not sec:
+            return
+        if k is None:
+            b = full_bounds(self.p)
+            w = [f * (float(np.hypot(b[1] - b[0], b[3] - b[2])) or 1.0) for f in WIDTHS]
+            nxt = [x for x in w if x > sec["width"] * 1.001]
+            width = nxt[0] if nxt else w[0]
+        else:
+            width = sec["width"] * k
+        vis = "section" in self.p.actors and self.p.actors["section"].GetVisibility()
+        add_section(self.p, sec["center"], sec["azimuth"], width)
+        if "section" in self.p.actors:
+            self.p.actors["section"].SetVisibility(vis)
+        self.render()
 
 
 def show_events(plotter, where=None, catalog=0, alpha=None):
@@ -867,6 +916,35 @@ def add_section(plotter, center=None, azimuth=90.0, width=None, view=False, plan
     if view:
         view_section(plotter)
     return sec
+
+
+def section_from_points(plotter, a, b, width=None, view=True, crs=None):
+    """A section along the line between two points.
+
+    Parameters
+    ----------
+    plotter : pyvista.Plotter
+    a, b : (float, float)
+        Ends of the line, in scene coordinates or in ``crs``.
+    width : float, optional
+        Half-width, as in ``add_section``.
+    view : bool
+        Look at it face on.
+    crs : str, optional
+
+    Returns
+    -------
+    dict
+        As ``add_section``.
+    """
+    a, b = np.asarray(a, float)[:2], np.asarray(b, float)[:2]
+    if crs is not None:
+        a, b = (to_scene(plotter, [q[0]], [q[1]], 0, crs)[0, :2] for q in (a, b))
+    d = b - a
+    if not np.hypot(*d):
+        raise ValueError("the two points are the same")
+    az = np.degrees(np.arctan2(d[0], d[1])) % 180
+    return add_section(plotter, (a + b) / 2, az, width, view=view)
 
 
 def remove_section(plotter):

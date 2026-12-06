@@ -7,8 +7,9 @@ import numpy as np
 from pituplots.errors import need
 from pituplots.io.catalogs import load_config, read_catalog
 from pituplots.layers import add_layers
-from pituplots.scene import (Picker, add_section, animate, degrees, facing, full_bounds, on_wheel, plot_catalog_3d,
-                              remove_section, screenshot, set_look, show_events, to_lonlat, view_section)
+from pituplots.scene import (WIDTHS, Picker, add_section, animate, degrees, facing, full_bounds, on_wheel,
+                              plot_catalog_3d, remove_section, screenshot, set_look, show_events, to_lonlat,
+                              view_section)
 from pituplots.style.defaults import resolve
 
 CMAPS = ["viridis", "magma_r", "plasma", "cividis", "turbo", "RdYlBu_r", "Spectral_r", "Greys"]
@@ -493,6 +494,11 @@ def build_app(cat, config=None, name="pituplots", title=None):
                                 title="next slab (] or Ctrl + wheel)")
                         v3.VBtn("face on", size="small", prepend_icon="mdi-eye-outline", click=face)
                         html.Span("{{ unit }}", classes="text-caption text-medium-emphasis")
+                    with html.Div(classes="d-flex align-center mt-1", style="gap: 4px"):
+                        html.Span("width", classes="text-caption text-medium-emphasis")
+                        for f in WIDTHS:
+                            v3.VBtn(f"±{f * diag:.3g}", size="x-small", variant="outlined",
+                                    click=f"sec_width = {round(f * diag, 3)}", title=f"{100 * f:g}% of the map")
                 head("Export", "mdi-export-variant")
                 v3.VTextField(v_model=("shot",), label="screenshot", append_inner_icon="mdi-camera-outline",
                               click_appendInner=shot, classes="mb-2")
