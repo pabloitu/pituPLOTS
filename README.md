@@ -186,6 +186,20 @@ ax.plot(x, y, color=palette("hcl_calm")[0])
 No-data cells are always transparent. `pituplots.style.palettes.source(name)`
 gives the reference to cite for each colormap and palette.
 
+## Slides
+
+A beamer theme for talks, `pitu`: the CambridgeUS look with the house
+preamble, five palettes (`cambridge`, `harbor`, `vivid`, `earth`, `okabe`) and
+layouts for different audiences (canvas, split canvas, big number, statement,
+divider, takeaway, question box). It needs pdfLaTeX, nothing in Python.
+
+```bash
+pituplots-slides new talks/2612_vega --palette harbor --title "Simulating with VEGA"
+pituplots-slides new /tmp/demo --demo --build   # every layout, in demo.pdf
+```
+
+Rules, lessons and which layout fits which audience: `docs/slides.rst`.
+
 ## Install
 
 Requires Python 3.10 or newer, matplotlib 3.8 or newer and cartopy 0.23 or newer.

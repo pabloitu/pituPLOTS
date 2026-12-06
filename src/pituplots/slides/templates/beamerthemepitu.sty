@@ -1,0 +1,118 @@
+% pituPLOTS beamer theme: CambridgeUS with the house preamble, palettes and audience layouts
+% Usage: \usetheme[palette=harbor]{pitu}   palettes: cambridge (default), harbor, vivid, earth, okabe
+\mode<presentation>
+
+\def\pitu@pal{cambridge}
+\DeclareOptionBeamer{palette}{\def\pitu@pal{#1}}
+\ProcessOptionsBeamer
+
+\usefonttheme[onlymath]{serif}
+\usetheme{CambridgeUS}
+
+\RequirePackage{ragged2e,relsize,multirow,booktabs,array,amsmath,amsfonts,graphicx}
+\RequirePackage{tikz}
+\usetikzlibrary{fadings}
+\RequirePackage[export]{adjustbox}
+\RequirePackage[font={footnotesize}]{caption}
+\captionsetup{justification=centering,singlelinecheck=false,labelformat=empty}
+\RequirePackage[absolute,overlay]{textpos}
+\RequirePackage{appendixnumberbeamer}
+\setlength{\TPHorizModule}{1cm}\setlength{\TPVertModule}{1cm}
+
+% palettes: main drives the beaver tints, accent the question box and highlights
+\def\pitu@def#1#2#3#4{\definecolor{darkred}{HTML}{#1}\definecolor{pmain}{HTML}{#1}\definecolor{paccent}{HTML}{#2}\definecolor{psoft}{HTML}{#3}\definecolor{psecond}{HTML}{#4}}
+\def\pitu@cambridge{\pitu@def{CC0000}{E69F00}{FFE9CC}{555555}}
+\def\pitu@harbor{\pitu@def{1F3B5A}{E9A23B}{FBEBD0}{217D72}}
+\def\pitu@vivid{\pitu@def{0B6E99}{E8A317}{FCEBC6}{CD393B}}
+\def\pitu@earth{\pitu@def{53612D}{C38E2F}{F4E6CC}{B5523B}}
+\def\pitu@okabe{\pitu@def{00735A}{E69F00}{FCEBC2}{0072B2}}
+\csname pitu@\pitu@pal\endcsname
+
+\setbeamercolor*{palette primary}{fg=pmain!60!black,bg=gray!30!white}
+\setbeamercolor*{palette secondary}{fg=pmain!70!black,bg=gray!15!white}
+\setbeamercolor*{palette tertiary}{bg=pmain!80!black,fg=gray!10!white}
+\setbeamercolor*{palette quaternary}{fg=pmain,bg=gray!5!white}
+\setbeamercolor{titlelike}{parent=palette primary,fg=pmain}
+\setbeamercolor{frametitle}{bg=gray!10!white,fg=pmain}
+\setbeamercolor{alerted text}{fg=pmain!80!gray}
+\setbeamercolor{structure}{fg=pmain}
+
+\setbeamertemplate{blocks}[rounded][shadow=true]
+\setbeamertemplate{navigation symbols}{}
+\hypersetup{colorlinks,urlcolor=blue}
+
+% lists: grey dashes, grey numbers
+\setbeamertemplate{itemize item}{\raisebox{0.35ex}{\color{black!55}\rule{0.55em}{0.5pt}}}
+\setbeamertemplate{itemize subitem}{\raisebox{0.35ex}{\color{black!45}\rule{0.4em}{0.5pt}}}
+\setbeamertemplate{enumerate item}{\color{black!60}\insertenumlabel.}
+\setbeamertemplate{itemize/enumerate body begin}{\normalsize}
+\setbeamertemplate{itemize/enumerate subbody begin}{\small}
+\setlength{\leftmargini}{1.1em}
+\setlength{\leftmarginii}{1.0em}
+\setlength{\columnsep}{10pt}
+\setbeamertemplate{footline}{\hfill\usebeamercolor[fg]{normal text}\insertframenumber/\inserttotalframenumber\hspace*{1ex}}
+
+% house macros
+\setbeamercolor{qbox}{bg=psoft,fg=black}
+\newenvironment{question}{\begin{textblock*}{15.2cm}(0.4cm,7.6cm)\begin{beamercolorbox}[rounded=true,sep=4pt,wd=15.2cm]{qbox}\small\textbf{Question}\quad}{\end{beamercolorbox}\end{textblock*}}
+\newcommand{\foot}[1]{\begin{textblock*}{15.2cm}(0.4cm,8.45cm)\tiny\textcolor{black!60}{#1}\end{textblock*}}
+\newcommand{\prev}[1]{\hfill{\scriptsize\color{black!45}#1}}
+\newcommand{\Mw}{$M_w$}
+\newcommand{\hl}[1]{{\color{pmain}\textbf{#1}}}
+
+% takeaway: one claim in a solid bar above the footer
+\setbeamercolor{tbox}{bg=pmain,fg=white}
+\newcommand{\takeaway}[1]{\begin{textblock*}{15.2cm}(0.4cm,7.45cm)\begin{beamercolorbox}[rounded=true,sep=5pt,wd=15.2cm]{tbox}\normalsize\bfseries #1\end{beamercolorbox}\end{textblock*}}
+
+% canvas: full-bleed image, question on a fade.  \canvas[credit]{image}{question}
+\newcommand{\canvas}[3][]{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[inner sep=0,anchor=center] at (current page.center)
+      {\includegraphics[min width=\paperwidth,min height=\paperheight,max width=2\paperwidth,keepaspectratio]{#2}};
+    \fill[black,path fading=north,opacity=0.75] (current page.south west) rectangle ([yshift=3.6cm]current page.south east);
+    \node[anchor=south west,text width=12.5cm,align=left,font=\fontsize{22}{26}\selectfont\bfseries,text=white]
+      at ([xshift=0.8cm,yshift=0.7cm]current page.south west) {#3};
+    \node[anchor=south east,font=\tiny,text=white!70] at ([xshift=-0.2cm,yshift=0.1cm]current page.south east) {#1};
+  \end{tikzpicture}}
+
+% split canvas: image bleeds on the right, statement left.  \splitcanvas{image}{kicker}{statement}
+\newcommand{\splitcanvas}[3]{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \begin{scope}
+      \clip ([xshift=6.4cm]current page.south west) rectangle (current page.north east);
+      \node[inner sep=0,anchor=center] at ([xshift=3.2cm]current page.center)
+        {\includegraphics[min width=9.6cm,min height=\paperheight,keepaspectratio]{#1}};
+    \end{scope}
+    \fill[pmain] ([xshift=6.4cm]current page.south west) rectangle ([xshift=6.55cm]current page.north west);
+    \node[anchor=north west,text width=5.4cm,font=\small\bfseries,text=paccent!80!black]
+      at ([xshift=0.6cm,yshift=-1.4cm]current page.north west) {#2};
+    \node[anchor=north west,text width=5.4cm,align=left,font=\fontsize{19}{23}\selectfont\bfseries,text=pmain!80!black]
+      at ([xshift=0.6cm,yshift=-2.0cm]current page.north west) {#3};
+  \end{tikzpicture}}
+
+% big number: \bignumber{0.46 g}{what it means}{source}
+\newcommand{\bignumber}[3]{%
+  \vfill
+  {\fontsize{64}{64}\selectfont\bfseries\color{pmain}#1\par}
+  \vspace{4mm}
+  {\fontsize{16}{20}\selectfont\color{black!85}#2\par}
+  \vfill
+  \foot{#3}}
+
+% statement: one sentence, large; use \hl{} on the key words
+\newcommand{\statement}[1]{\vfill{\fontsize{24}{30}\selectfont\bfseries\color{black!85}#1\par}\vfill}
+
+% section divider
+\newcommand{\divider}[2]{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[pmain] (current page.south west) rectangle ([xshift=5.2cm]current page.north west);
+    \node[anchor=south east,font=\fontsize{80}{80}\selectfont\bfseries,text=white!90!pmain]
+      at ([xshift=4.8cm,yshift=0.6cm]current page.south west) {#1};
+    \node[anchor=west,text width=9.5cm,font=\fontsize{24}{28}\selectfont\bfseries,text=pmain!85!black]
+      at ([xshift=6.0cm]current page.west) {#2};
+  \end{tikzpicture}}
+
+% label above a compared panel
+\newcommand{\paneltag}[2][pmain]{{\small\bfseries\color{#1}#2}\par\vspace{1mm}}
+
+\mode<all>

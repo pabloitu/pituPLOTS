@@ -1,0 +1,45 @@
+\pdfminorversion=7
+\documentclass[9pt,ignorenonframetext,aspectratio=169,xcolor=dvipsnames]{beamer}
+\usetheme[palette=@PALETTE@]{pitu}
+\graphicspath{{./figures/}}
+
+\title{@TITLE@}
+\subtitle{}
+\author{@AUTHOR@}
+\institute{}
+\date{\tiny\today}
+
+\begin{document}
+
+\begin{frame}[t]
+\mbox{}
+% \begin{minipage}{0.22\textwidth}\centering\includegraphics[width=\textwidth]{logo}\end{minipage}
+\maketitle
+\end{frame}
+
+% opening
+\begin{frame}[plain]
+% \canvas[credit]{image}{The question this talk answers}
+\end{frame}
+
+% results
+\begin{frame}[t]
+\frametitle{Title}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+  % \includegraphics[height=7.0cm]{figure}
+\column{0.48\textwidth}
+\vspace{4mm}
+\begin{itemize}
+  \item A fact, a number, a decision or a question
+\end{itemize}
+\end{columns}
+\foot{Caption and source.}
+\end{frame}
+
+\appendix
+\begin{frame}[t]
+\frametitle{Backup: }
+\end{frame}
+
+\end{document}

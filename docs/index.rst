@@ -9,4 +9,5 @@ forecasts, hazard maps, rasters, source models and cross-sections.
 
    install
    api
+   slides
    gallery/index

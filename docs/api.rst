@@ -229,6 +229,12 @@ pyCSEP
 .. autofunction:: pituplots.adapters.csep.to_csep_catalog
 .. autofunction:: pituplots.adapters.csep.to_csep_forecast
 
+Slides
+------
+
+.. autofunction:: pituplots.slides.new
+.. autofunction:: pituplots.slides.update_theme
+
 Errors
 ------
 

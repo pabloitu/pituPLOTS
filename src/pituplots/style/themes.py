@@ -15,6 +15,8 @@ FONTS = {"lm_roman": ("DejaVu Serif", 3, "cm"), "lm_sans": ("DejaVu Sans", 3, "c
          "source_sans": ("DejaVu Sans", 3, "custom"), "lato": ("DejaVu Sans", 42, "custom"),
          "carlito": ("DejaVu Sans", 42, "custom")}
 COLORED = ("curves", "fmd", "uhs", "residuals")
+# rcParams that only exist in newer matplotlib; dropped where missing
+NEWER_RC = {"legend.linewidth"}
 
 # rcParams values from before the active theme, so the next one starts clean
 SAVED = {}
@@ -81,6 +83,8 @@ def load_theme(name):
         rc["image.cmap"] = d["cmap"]
         for f in ("grid", "sites"):
             style[f] = {"cmap": d["cmap"], **style.get(f, {})}
+    for k in NEWER_RC & (rc.keys() - matplotlib.rcParams.keys()):
+        rc.pop(k)
     bad = [k for k in rc if k not in matplotlib.rcParams]
     if bad:
         raise ValueError(f"{p.name}: unknown rcParams {bad}")
@@ -90,11 +94,12 @@ def load_theme(name):
 def sized(size):
     """rcParams of a font size in pt, with ticks and lines scaled to match (7 pt is 1x)."""
     k = size / 7
-    return {"font.size": size, "axes.titlesize": size + 1, "axes.labelsize": size, "legend.fontsize": size - 0.5,
+    rc = {"font.size": size, "axes.titlesize": size + 1, "axes.labelsize": size, "legend.fontsize": size - 0.5,
             "legend.title_fontsize": size, "xtick.labelsize": size - 0.5, "ytick.labelsize": size - 0.5,
             "xtick.major.size": 2 * k, "ytick.major.size": 2 * k, "xtick.minor.size": k, "ytick.minor.size": k,
             "xtick.major.width": 0.5 * k, "ytick.major.width": 0.5 * k, "axes.linewidth": 0.6 * k,
             "legend.linewidth": 0.4 * k, "lines.linewidth": k, "lines.markersize": 3 * k}
+    return {a: b for a, b in rc.items() if a in matplotlib.rcParams or a not in NEWER_RC}
 
 
 def font_rc(font):

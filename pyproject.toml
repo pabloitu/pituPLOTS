@@ -39,6 +39,7 @@ docs = ["sphinx>=7", "sphinx-gallery>=0.15"]
 
 [project.scripts]
 pituplots-3d = "pituplots.app:main"
+pituplots-slides = "pituplots.slides:main"
 
 [project.urls]
 Repository = "https://github.com/pabloitu/pituPLOTS"
