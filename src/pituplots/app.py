@@ -59,7 +59,9 @@ def build_app(cat, config=None, name="pituplots", title=None, label="catalog"):
     config : str, Path or dict, optional
         Its ``scene`` section sets the first state and the style; its
         ``catalogs`` are drawn too (see ``add_catalogs``), each with its own
-        visibility and opacity, cut by the section and the time window.
+        visibility and opacity, cut by the section and the time window. They
+        keep their colour; the size panel sizes them all alike, from the
+        magnitude range of all catalogs.
     name : str
         Server name; one app per name in a process.
     title : str, optional
@@ -149,17 +151,26 @@ def build_app(cat, config=None, name="pituplots", title=None, label="catalog"):
     def draw():
         cam = p.camera_position
         kw = {**style, "cmap": s.cmap, "opacity": s.opacity, "size": tuple(s.px)}
-        e = cs.pop(0)
-        for g in e["parts"]:
-            p.remove_actor(g["actor"])
-        if e["bar"] in p.scalar_bars:
-            p.remove_scalar_bar(e["bar"])
-        p.remove_legend()
-        plot_catalog_3d(cat, plotter=p, color_by=None if s.color_by == "none" else s.color_by, pick=False,
-                        true_size=s.size_mode == "true size", size_by=None if s.size_mode == "uniform" else "mag",
-                        name=label, **fixed, **kw)
-        cs.insert(0, cs.pop())
-        set_catalog(p, 0, visible=s.cv0)
+        for i in range(len(cs)):
+            e = cs.pop(i)
+            for g in e["parts"]:
+                p.remove_actor(g["actor"])
+            if e["bar"] in p.scalar_bars:
+                p.remove_scalar_bar(e["bar"])
+            m = e["catalog"].mag is not None
+            sz = {"true_size": s.size_mode == "true size" and m, "mag_lim": tuple(lim) if s.has_mag else None,
+                  "size_by": "mag" if s.size_mode != "uniform" and m else None, "pick": False}
+            if i:
+                plot_catalog_3d(e["catalog"], plotter=p, colorbar=False,
+                                **{**sz, "size": tuple(s.px), **e["kw"], "opacity": s[f"co{i}"]})
+                cs[-1]["kw"] = e["kw"]
+            else:
+                p.remove_legend()
+                plot_catalog_3d(cat, plotter=p, color_by=None if s.color_by == "none" else s.color_by, name=label,
+                                **sz, **fixed, **kw)
+            cs.insert(i, cs.pop())
+            set_catalog(p, i, visible=s[f"cv{i}"])
+        down.pop("xk", None)
         s.cats = [{**s.cats[0], "color": cs[0]["color"] or ""}, *s.cats[1:]]
         p.camera_position = cam
         p._pituplots["picker"] = pk
@@ -676,6 +687,8 @@ def build_app(cat, config=None, name="pituplots", title=None, label="catalog"):
     ctrl.face, ctrl.cut, ctrl.layer, ctrl.step, ctrl.move, ctrl.look = face, section, layer, step, move, look
     ctrl.draw_line, ctrl.corner, ctrl.widen, ctrl.key = draw_line, corner, widen, key
     ctrl.press, ctrl.release, ctrl.catalogs = press, release, catalogs
+    if len(cs) > 1 and s.has_mag:
+        draw()
     return server
 
 

@@ -144,7 +144,7 @@ def to_scene(plotter, x, y, z, crs):
 
 def plot_catalog_3d(data, plotter=None, color_by="depth", size_by="mag", true_size=False, z_exag=1.0,
                     unit="auto", view="iso", projection=None, axes=True, colorbar=True, pick=True, config=None,
-                    off_screen=None, name=None, **kw):
+                    off_screen=None, name=None, mag_lim=None, **kw):
     """Events of a catalog in 3D, as shaded spheres in a PyVista scene.
 
     Parameters
@@ -194,6 +194,9 @@ def plot_catalog_3d(data, plotter=None, color_by="depth", size_by="mag", true_si
     name : str, optional
         Of the catalog in the scene, for ``set_catalog``. Default
         ``"catalog <n>"``.
+    mag_lim : (float, float), optional
+        Magnitudes of the smallest and largest size class, so catalogs
+        drawn with the same limits size alike. Default the catalog's range.
     **kw
         Style: ``color``, ``cmap``, ``clim``, ``colors``, ``palette``,
         ``nan_color``, ``size`` (pixels), ``classes``, ``point_size`` (one
@@ -270,8 +273,9 @@ def plot_catalog_3d(data, plotter=None, color_by="depth", size_by="mag", true_si
         f = np.isfinite(m) if m is not None else np.zeros(len(pts), bool)
         n = st["classes"]
         sizes = [float(st["point_size"])]
-        if f.any() and np.ptp(m[f]) > 0:
-            t = (np.where(f, m, np.nanmin(m)) - np.nanmin(m)) / np.ptp(m[f])
+        a, b = mag_lim if mag_lim is not None else ((np.nanmin(m), np.nanmax(m)) if f.any() else (0, 0))
+        if f.any() and b > a:
+            t = np.clip((np.where(f, m, a) - a) / (b - a), 0, 1)
             cls = np.minimum((t * n).astype(int), n - 1)
             sizes = [lo * (hi / lo) ** (i / (n - 1)) for i in range(n)]
         px = np.asarray(sizes)[cls]
@@ -919,6 +923,7 @@ def add_catalogs(plotter, entries, base=None, **kw):
                 raise ValueError(f"{d['name']}: min_mag needs magnitudes")
             c = c[c.mag >= lo]
         plot_catalog_3d(c, plotter=plotter, colorbar=False, **{**kw, **d})
+        plotter._pituplots["catalogs"][-1]["kw"] = d
         out.append(d["name"])
     return out
 

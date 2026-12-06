@@ -355,6 +355,12 @@ def test_several_catalogs(tmp_path):
     s.sec_on = True
     ctrl.cut()
     assert not (cs[1]["shown"] & ~w).any()
+    s.px = [3, 30]
+    ctrl.draw()
+    m = np.r_[c.mag[cs[0]["index"]], cs[1]["catalog"].mag[cs[1]["index"]]]
+    sz = np.r_[cs[0]["px"], cs[1]["px"]][np.argsort(m)]
+    assert (np.diff(sz) >= 0).all() and sz[0] == 3 and sz[-1] == 30 and cs[1]["px"].max() == 30
+    assert cs[1]["name"] == "nll" and cs[1]["parts"][0]["actor"].prop.opacity == pytest.approx(0.3)
     s.t_mode, s.mag_range = "all", [2.0, s.mag_lim[1]]
     ctrl.apply()
     m = cs[1]["catalog"].mag
