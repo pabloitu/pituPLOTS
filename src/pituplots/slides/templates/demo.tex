@@ -1,0 +1,120 @@
+\pdfminorversion=7
+\documentclass[9pt,ignorenonframetext,aspectratio=169,xcolor=dvipsnames]{beamer}
+\providecommand{\pal}{cambridge}
+\usetheme[palette=\pal]{pitu}
+\graphicspath{{./figures/}}
+
+\newcommand{\lay}[1]{\begin{textblock*}{6cm}(9.85cm,0.02cm)\raggedleft\tiny\textcolor{black!40}{#1}\end{textblock*}}
+\newcommand{\logobox}{\tikz\node[draw=black!30,fill=black!5,minimum width=2.6cm,minimum height=1.1cm,font=\tiny\color{black!50}]{logo};}
+
+\title{Simulating with VEGA}
+\subtitle{A Liquiñe--Ofqui fault segment: seismicity regimes and its hazard}
+\author{Pablo Iturrieta}
+\institute{GFZ Helmholtz Centre for Geosciences}
+\date{\tiny palette: \pal}
+
+\begin{document}
+
+\begin{frame}[t]
+\lay{title}
+\mbox{}
+\begin{minipage}{0.22\textwidth}\centering\logobox\end{minipage}
+\maketitle
+\end{frame}
+
+\begin{frame}[plain]
+\lay{divider}
+\divider{2}{Does clustering change the hazard?}
+\end{frame}
+
+\begin{frame}[t]
+\lay{scientific: figure + text}
+\frametitle{The hazard model}
+\begin{columns}[T,onlytextwidth]
+\column{0.42\textwidth}
+  \centering\includegraphics[height=6.6cm]{map_haz.jpg}
+\column{0.56\textwidth}
+\vspace{6mm}
+\begin{itemize}
+  \item North and centre: subduction sets the hazard
+  \item South: crustal faults add 0.1--0.2 g
+  \item LOFZ segment: 0.46 g at 475 yr
+  \item 9 of 12 cities change by less than 5\,\%
+\end{itemize}
+\end{columns}
+\foot{PGA with 10\,\% probability of exceedance in 50 yr, synthetic data.}
+\end{frame}
+
+\begin{frame}[t]
+\lay{scientific: figure card + question}
+\frametitle{Hazard curves, Puerto Montt}
+\centering\includegraphics[width=\textwidth,height=5.9cm,keepaspectratio]{curves_\pal}
+\begin{question}Do we keep the clustered branch in the logic tree, or only report it?\end{question}
+\foot{Dashed: 475 yr return period. Synthetic curves.}
+\end{frame}
+
+\begin{frame}[t]
+\lay{assertion--evidence + takeaway}
+\frametitle{Clusters raise the 475 yr PGA by 20\,\% only near the fault}
+\begin{columns}[T,onlytextwidth]
+\column{0.55\textwidth}
+  \centering\includegraphics[width=\textwidth,height=5.6cm,keepaspectratio]{curves_\pal}
+\column{0.43\textwidth}
+  \centering\includegraphics[width=\textwidth,height=5.6cm,keepaspectratio]{resid_\pal}
+\end{columns}
+\takeaway{Beyond 30 km from the LOFZ the Poisson model is enough.}
+\foot{Left: hazard curves. Right: residuals of three GMMs. Synthetic data.}
+\end{frame}
+
+\begin{frame}[t]
+\lay{comparison}
+\frametitle{Poisson versus VEGA}
+\begin{columns}[T,onlytextwidth]
+\column{0.49\textwidth}
+  \paneltag[black!55]{Poisson}
+  \centering\includegraphics[width=\textwidth,height=6.0cm,keepaspectratio]{curves_\pal}
+\column{0.49\textwidth}
+  \paneltag{VEGA}
+  \centering\includegraphics[width=\textwidth,height=6.0cm,keepaspectratio]{curves_\pal}
+\end{columns}
+\foot{Same scale and figure height on both sides.}
+\end{frame}
+
+\begin{frame}[plain]
+\lay{canvas}
+\canvas[Placeholder image: swap for a photo]{canvas_terrain.jpg}{What happens to Puerto Montt if this fault breaks tomorrow?}
+\end{frame}
+
+\begin{frame}[plain]
+\lay{split canvas}
+\splitcanvas{canvas_seis.jpg}{Liquiñe--Ofqui, 2000--2026}{4\,000 earthquakes, and no model that explains them}
+\end{frame}
+
+\begin{frame}[t]
+\lay{big number}
+\frametitle{Puerto Montt}
+\bignumber{0.46\,g}{peak ground acceleration with a 1 in 475 chance each year,\\ \hl{twice} the national code value}{Synthetic number for the layout.}
+\end{frame}
+
+\begin{frame}[t]
+\lay{statement}
+\statement{A fault we do not see in the catalogue\\ \hl{sets the hazard} for 250\,000 people.}
+\end{frame}
+
+\appendix
+\begin{frame}[t]
+\lay{backup table}
+\frametitle{Backup: source models}
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Model & $b$ & $M_{max}$ & PGA$_{475}$ (g) \\
+\midrule
+Poisson & 1.02 & 7.4 & 0.38 \\
+VEGA & 0.98 & 7.6 & 0.46 \\
+VEGA + clusters & 0.95 & 7.6 & 0.49 \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\end{document}
