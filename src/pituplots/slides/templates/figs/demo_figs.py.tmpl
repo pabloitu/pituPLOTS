@@ -1,0 +1,84 @@
+from pathlib import Path
+
+import numpy as np
+import matplotlib as mpl
+mpl.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.colors import LightSource
+from scipy.ndimage import gaussian_filter
+
+PAL = {
+    "cambridge": ["#B30000", "#E69F00", "#555555", "#0072B2", "#7B4B94", "#8A99A8"],
+    "harbor": ["#1F3B5A", "#217D72", "#E9A23B", "#C8553D", "#7B4B94", "#8A99A8"],
+    "vivid": ["#0B6E99", "#E8A317", "#CD393B", "#3A9D5D", "#7E57C2", "#5C5C5C"],
+    "earth": ["#3F6E8C", "#C38E2F", "#B5523B", "#53612D", "#7D4E6E", "#A89F8E"],
+    "okabe": ["#0072B2", "#E69F00", "#009E73", "#D55E00", "#CC79A7", "#56B4E9"],
+}
+RC = {"font.family": "Liberation Sans", "font.size": 15, "axes.labelsize": 16,
+      "xtick.labelsize": 14, "ytick.labelsize": 14, "legend.fontsize": 14,
+      "legend.frameon": False, "axes.spines.top": False, "axes.spines.right": False,
+      "savefig.dpi": 200, "savefig.bbox": "tight", "savefig.pad_inches": 0.02}
+DG = {"axes.facecolor": "#EAEAF2", "axes.edgecolor": "white", "grid.color": "white",
+      "axes.grid": True, "axes.axisbelow": True, "grid.linewidth": 1.2}
+out = Path(__file__).resolve().parents[1] / "figures"
+out.mkdir(exist_ok=True)
+rng = np.random.default_rng(7)
+
+# terrain
+n = 900
+w = int(n * 16 / 9)
+z = sum(gaussian_filter(rng.normal(size=(n, w)), s) * s ** 2.2 for s in (3, 10, 30, 90))
+z = (z - z.min()) / np.ptp(z)
+yy, xx = np.mgrid[0:n, 0:w] / n
+z = z + 1.4 * np.exp(-((yy - 0.75 + 0.35 * xx) / 0.22) ** 2) * (0.6 + z)
+z = (z - z.min()) / np.ptp(z)
+ls = LightSource(azdeg=300, altdeg=20)
+rgb = ls.shade(z, cmap=mpl.colormaps["gist_earth"], vert_exag=25, blend_mode="overlay", vmin=-0.15, vmax=1.1)
+plt.imsave(out / "canvas_terrain.jpg", rgb, pil_kwargs={"quality": 88})
+g = ls.hillshade(z, vert_exag=60)
+
+# seismicity over hillshade
+x, y = rng.uniform(0, 1, 4000), rng.uniform(0, 1, 4000)
+keep = np.abs(y - (0.25 + 0.5 * x + 0.06 * np.sin(9 * x))) < rng.exponential(0.05, 4000)
+x, y = x[keep], y[keep]
+m = np.minimum(2.5 + rng.exponential(0.45, x.size), 5.2)
+with mpl.rc_context(RC):
+    fig, ax = plt.subplots(figsize=(7, 7))
+    ax.imshow(g[:, :n], cmap="gray", extent=(0, 1, 0, 1), alpha=0.9, vmin=-0.2)
+    ax.scatter(x, y, s=2.2 ** (m * 1.6), c=m, cmap="magma_r", ec="k", lw=0.3, alpha=0.85, vmin=2, vmax=5)
+    ax.set_axis_off()
+    fig.savefig(out / "canvas_seis.jpg", pil_kwargs={"quality": 88})
+    plt.close(fig)
+
+# hazard map
+xx, yy = np.meshgrid(np.linspace(0, 1, 300), np.linspace(0, 1, 420))
+h = 0.15 + 0.4 * np.exp(-((xx - 0.3 - 0.2 * yy) / 0.18) ** 2) + 0.05 * gaussian_filter(rng.normal(size=xx.shape), 8) * 8
+with mpl.rc_context(RC):
+    fig, ax = plt.subplots(figsize=(5, 7))
+    im = ax.imshow(h, cmap="magma_r", origin="lower", extent=(-75, -68, -42, -18), vmin=0.1, vmax=0.6)
+    fig.colorbar(im, ax=ax, shrink=0.6, label="PGA (g)")
+    ax.set_xlabel("Lon"); ax.set_ylabel("Lat")
+    fig.savefig(out / "map_haz.jpg", pil_kwargs={"quality": 88})
+    plt.close(fig)
+
+# per-palette statistics figures
+pga = np.logspace(-2, 0.3, 60)
+for k, c in PAL.items():
+    with mpl.rc_context({**RC, **DG, "axes.prop_cycle": mpl.cycler(color=c)}):
+        fig, ax = plt.subplots(figsize=(8, 5.4))
+        for i, lab in enumerate(["Poisson", "VEGA", "VEGA + clusters", "Catalogue"]):
+            ax.loglog(pga, 0.05 * np.exp(-(np.log(pga / 0.02) / (1.6 + 0.12 * i)) ** 2 * 1.4), lw=2.4, label=lab)
+        ax.axhline(1 / 475, c="0.3", lw=1, ls="--")
+        ax.set_ylim(1e-5, 0.1); ax.set_xlabel("PGA (g)"); ax.set_ylabel("Annual rate")
+        ax.legend(ncol=2, loc="lower left")
+        fig.savefig(out / f"curves_{k}.png")
+        plt.close(fig)
+
+        fig, ax = plt.subplots(figsize=(6, 5.4))
+        v = rng.normal(0, 1, (3, 400)) * [[0.5], [0.35], [0.25]] + [[0], [0.1], [-0.05]]
+        for i, lab in enumerate(["Model A", "Model B", "Model C"]):
+            ax.hist(v[i], bins=30, histtype="stepfilled", alpha=0.55, label=lab)
+        ax.set_xlabel("Residual (ln units)"); ax.set_ylabel("Count")
+        ax.legend(loc="upper right")
+        fig.savefig(out / f"resid_{k}.png")
+        plt.close(fig)
