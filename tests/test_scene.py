@@ -420,3 +420,83 @@ def test_set_look():
     set_look(p)
     assert np.allclose(p.background_color.float_rgb, mpl.colors.to_rgb(resolve("scene")["background"]))
     assert p._pituplots["picker"].st["select_color"] == resolve("picking")["select_color"]
+
+
+@pv3d
+def test_section_from_points_and_widths():
+    from pituplots.scene import WIDTHS, Picker, section_from_points
+
+    c = Catalog([-300, -100, 0, 100, 300, 0], [0, 0, 0, 0, 0, 500], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1],
+                crs="local")
+    p = plot_catalog_3d(c, size_by=None)
+    sec = section_from_points(p, (-200, -250), (200, -250), width=50, view=False)
+    assert np.allclose(sec["center"], [0, -250]) and np.isclose(sec["azimuth"], 90) and sec["shown"] == [5]
+    sec = section_from_points(p, (0, 400), (0, -400), width=50, view=False)
+    assert np.isclose(sec["azimuth"], 0) and sec["shown"] == [2]
+    with pytest.raises(ValueError, match="same"):
+        section_from_points(p, (1, 1), (1, 1))
+    pk = Picker(p, events=False)
+    pk.widen(2)
+    assert np.isclose(p._pituplots["section"]["width"], 100)
+    diag = np.hypot(600, 500)
+    pk.widen(None)
+    assert np.isclose(p._pituplots["section"]["width"], WIDTHS[0] * diag)
+    p._pituplots["section"]["width"] = 0.03 * diag
+    pk.widen(None)
+    assert np.isclose(p._pituplots["section"]["width"], 0.05 * diag)
+    pk.widen(None)
+    pk.widen(None)
+    assert np.isclose(p._pituplots["section"]["width"], WIDTHS[0] * diag)
+    remove_section(p)
+    pk.widen(2)
+    assert "section" not in p._pituplots
+
+
+@pv3d
+def test_several_catalogs(tmp_path):
+    from pituplots.scene import add_catalogs, set_catalog
+
+    r = np.random.default_rng(4)
+    n = 60
+    main = Catalog(r.uniform(-71, -69, n), r.uniform(-24, -22, n), r.uniform(10, 120, n), r.uniform(3, 5, n))
+    pd.DataFrame({"Lon": r.uniform(-71, -69, n), "Lat": r.uniform(-24, -22, n), "Dep": -r.uniform(10, 120, n),
+                  "Ml": r.uniform(1, 3, n), "Date": "2018-01-01", "Time": "10:00:00.5"}).to_csv(tmp_path / "rh.csv",
+                                                                                               index=False)
+    p = plot_catalog_3d(main, name="main")
+    out = add_catalogs(p, [{"path": "rh.csv", "columns": {"lon": "Lon", "lat": "Lat", "depth": "Dep", "mag": "Ml"},
+                            "z": "elevation", "color": "#E69F00", "opacity": 0.4}], base=tmp_path)
+    cs = p._pituplots["catalogs"]
+    assert out == ["rh"] and [e["name"] for e in cs] == ["main", "rh"] and cs[1]["color"] == "#e69f00"
+    assert cs[1]["catalog"].depth.min() > 0 and cs[1]["catalog"].time[0] == np.datetime64("2018-01-01T10:00:00.5")
+    assert all(g["actor"].prop.opacity == pytest.approx(0.4) for g in cs[1]["parts"])
+    set_catalog(p, "rh", opacity=0.7, visible=False)
+    assert all(g["opacity"] == 0.7 and not g["actor"].GetVisibility() for g in cs[1]["parts"])
+    add_section(p, center=(-70, -23), crs="EPSG:4326", azimuth=0, width=20)
+    assert all(g["actor"].prop.opacity == pytest.approx(0.7) for g in cs[1]["parts"])
+    assert 0 < cs[1]["shown"].sum() < n and 0 < cs[0]["shown"].sum() < n
+    p.render()
+    pk = p._pituplots["picker"]
+    pk.tol = 1e6
+    assert pk.at(*np.array(p.window_size) / 2)[0] == 0
+    set_catalog(p, 0, visible=False)
+    set_catalog(p, 1, visible=True)
+    assert pk.at(*np.array(p.window_size) / 2)[0] == 1
+    with pytest.raises(ValueError, match="no catalog"):
+        set_catalog(p, "nope", opacity=1)
+    pd.DataFrame({"Lon": [-70, -70.5, -69.5], "Lat": [-23, -23, -23], "Dep": [-30, -50, -80], "eid": [1, 2, 3]}).to_csv(
+        tmp_path / "loc.csv", index=False)
+    pd.DataFrame({"eid": [3, 1, 9], "mag": [4.0, 2.0, 5.0], "mt": ["w", "l", "l"]}).to_csv(tmp_path / "m.csv",
+                                                                                           index=False)
+    cols = {"lon": "Lon", "lat": "Lat", "depth": "Dep"}
+    with pytest.warns(PituplotsWarning, match="2 of 3 events found in m.csv"):
+        add_catalogs(p, [{"path": "loc.csv", "columns": cols, "z": "elevation", "name": "nll",
+                          "join": {"path": "m.csv", "key": "eid", "columns": {"mag": "mag", "type": "mt"}}}],
+                     base=tmp_path)
+    c = cs[2]["catalog"]
+    assert np.allclose(c.mag, [2, np.nan, 4], equal_nan=True) and list(c.extra["type"][[0, 2]]) == ["l", "w"]
+    with pytest.warns(PituplotsWarning):
+        add_catalogs(p, [{"path": "loc.csv", "columns": cols, "z": "elevation", "name": "cut", "min_mag": 3,
+                          "join": {"path": "m.csv", "key": "eid"}}], base=tmp_path)
+    assert len(cs[3]["catalog"]) == 1
+    with pytest.raises(ValueError, match="min_mag needs"):
+        add_catalogs(p, [{"path": "loc.csv", "columns": cols, "min_mag": 3}], base=tmp_path)

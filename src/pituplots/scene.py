@@ -1,5 +1,7 @@
 import warnings
 from functools import lru_cache
+from itertools import count
+from pathlib import Path
 
 import numpy as np
 
@@ -17,6 +19,9 @@ TITLES = {"depth": "Depth (km)", "mag": "Magnitude", "time": "Year", "z": "Up ({
 ARGS = {"color_by": "depth", "size_by": "mag", "true_size": False, "z_exag": 1.0, "unit": "auto", "view": "iso",
         "projection": None}
 
+
+WIDTHS = (0.01, 0.025, 0.05, 0.1)
+VER = count()
 
 def radius(mag, stress_drop=3e6):
     """Source radius in metres of a circular crack, ``(7 M0 / 16 dsigma)^(1/3)``.
@@ -139,7 +144,7 @@ def to_scene(plotter, x, y, z, crs):
 
 def plot_catalog_3d(data, plotter=None, color_by="depth", size_by="mag", true_size=False, z_exag=1.0,
                     unit="auto", view="iso", projection=None, axes=True, colorbar=True, pick=True, config=None,
-                    off_screen=None, **kw):
+                    off_screen=None, name=None, mag_lim=None, **kw):
     """Events of a catalog in 3D, as shaded spheres in a PyVista scene.
 
     Parameters
@@ -186,6 +191,12 @@ def plot_catalog_3d(data, plotter=None, color_by="depth", size_by="mag", true_si
         ``set_look``).
     off_screen : bool, optional
         For a new plotter. Default PyVista's.
+    name : str, optional
+        Of the catalog in the scene, for ``set_catalog``. Default
+        ``"catalog <n>"``.
+    mag_lim : (float, float), optional
+        Magnitudes of the smallest and largest size class, so catalogs
+        drawn with the same limits size alike. Default the catalog's range.
     **kw
         Style: ``color``, ``cmap``, ``clim``, ``colors``, ``palette``,
         ``nan_color``, ``size`` (pixels), ``classes``, ``point_size`` (one
@@ -262,8 +273,9 @@ def plot_catalog_3d(data, plotter=None, color_by="depth", size_by="mag", true_si
         f = np.isfinite(m) if m is not None else np.zeros(len(pts), bool)
         n = st["classes"]
         sizes = [float(st["point_size"])]
-        if f.any() and np.ptp(m[f]) > 0:
-            t = (np.where(f, m, np.nanmin(m)) - np.nanmin(m)) / np.ptp(m[f])
+        a, b = mag_lim if mag_lim is not None else ((np.nanmin(m), np.nanmax(m)) if f.any() else (0, 0))
+        if f.any() and b > a:
+            t = np.clip((np.where(f, m, a) - a) / (b - a), 0, 1)
             cls = np.minimum((t * n).astype(int), n - 1)
             sizes = [lo * (hi / lo) ** (i / (n - 1)) for i in range(n)]
         px = np.asarray(sizes)[cls]
@@ -309,8 +321,8 @@ def plot_catalog_3d(data, plotter=None, color_by="depth", size_by="mag", true_si
         for c in np.unique(cls):
             sel = np.flatnonzero(cls == c)
             q = pv.PolyData(pts[sel])
-            for name in pc.point_data.keys():
-                q[name] = pc[name][sel]
+            for col in pc.point_data.keys():
+                q[col] = pc[col][sel]
             a = p.add_mesh(q, style="points", point_size=float(px[sel[0]]), render_points_as_spheres=True, **look)
             parts.append({"actor": a, "mesh": a.mapper.dataset, "cells": None, "sel": sel})
     elif len(pts) <= st["max_glyphs"]:
@@ -350,9 +362,12 @@ def plot_catalog_3d(data, plotter=None, color_by="depth", size_by="mag", true_si
         box.GetPositionCoordinate().SetCoordinateSystemToNormalizedViewport()
         box.SetPosition(0.01, 0.99 - h)
         box.SetPosition2(0.15, h)
+    state.pop("bounds", None)
     state["catalogs"].append({"catalog": cat, "index": idx, "parts": parts, "points": pts, "radius": pc["radius"],
                               "px": px, "shown": np.ones(len(idx), bool), "rgba": np.asarray(rgba, np.uint8),
-                              "bar": title if scalars is not None and colorbar else None})
+                              "bar": title if scalars is not None and colorbar else None, "visible": True, "ver": next(VER),
+                              "name": name or f"catalog {len(state['catalogs'])}",
+                              "color": mpl.colors.to_hex(st["color"]) if color_by is None else None})
 
     # scene
     p.set_background(st["background"], top=st["background_top"])
@@ -526,8 +541,11 @@ class Picker:
         Pick distance in pixels, for events smaller than that.
     events : bool
         Listen to the window's mouse and keys, and show the click panel. Off
-        when another interface, such as the app, calls the methods. With a
-        section, Ctrl + wheel and ``[`` ``]`` step it.
+        when another interface, such as the app, calls the methods. ``d``
+        then two clicks draws a section along the line between them; with a
+        section, Ctrl + wheel, ``[`` ``]`` and PageUp/PageDown step it,
+        ``,`` and ``.`` halve and double its width, and ``g`` cycles the
+        width presets (``WIDTHS``, fractions of the map diagonal).
     """
 
     def __init__(self, plotter, hover=None, id=None, path="flags.csv", tol=8, events=True):
@@ -535,7 +553,7 @@ class Picker:
 
         self.p, self.id, self.path, self.tol, self.events = plotter, id, path, tol, events
         self.hover = HOVER + [k for k in hover or [] if k not in HOVER]
-        self.flags, self.selected, self.down, self.last = [], None, None, None
+        self.flags, self.selected, self.down, self.last, self.line, self.cache = [], None, None, None, None, None
         st = resolve("picking")
         self.st = st
         self.label = plotter.add_text("", position=(0, 0), font_size=st["font_size"], color=st["text_color"])
@@ -555,8 +573,12 @@ class Picker:
             plotter.add_key_event("space", lambda: self.toggle(self.last))
             plotter.add_key_event("x", lambda: self.export())
             step = lambda k: plotter._pituplots.get("section") and (step_section(plotter, k), self.render())  # noqa: E731
-            plotter.add_key_event("bracketright", lambda: step(1))
-            plotter.add_key_event("bracketleft", lambda: step(-1))
+            for key, k in (("bracketright", 1), ("Next", 1), ("bracketleft", -1), ("Prior", -1)):
+                plotter.add_key_event(key, lambda k=k: step(k))
+            plotter.add_key_event("d", self.draw)
+            plotter.add_key_event("comma", lambda: self.widen(0.5))
+            plotter.add_key_event("period", lambda: self.widen(2))
+            plotter.add_key_event("g", lambda: self.widen(None))
             on_wheel(plotter, step)
             plotter._pituplots["inset_on"] = True
 
@@ -570,22 +592,31 @@ class Picker:
         cam = self.p.camera
         w, h = self.p.window_size
         m = pv.array_from_vtkmatrix(cam.GetCompositeProjectionTransformMatrix(w / h, -1, 1))
+        key = (m.tobytes(), w, h, self.tol, tuple((e["ver"], e["visible"]) for e in self.catalogs))
+        if self.cache is None or self.cache[0] != key:
+            proj = []
+            for e in self.catalogs:
+                j = np.flatnonzero(e["shown"]) if e["visible"] else np.zeros(0, int)
+                pts = e["points"][j]
+                q = np.c_[pts, np.ones(len(pts))] @ m.T
+                ndc = q[:, :3] / q[:, 3:]
+                if cam.GetParallelProjection():
+                    ppu = h / (2 * cam.GetParallelScale())
+                else:
+                    dist = (pts - cam.GetPosition()) @ np.asarray(cam.GetDirectionOfProjection())
+                    ppu = h / (2 * np.maximum(dist, 1e-12) * np.tan(np.radians(cam.GetViewAngle()) / 2))
+                r = np.maximum(e["px"][j] / 2 if e["px"] is not None else e["radius"][j] * ppu, self.tol)
+                ok = (q[:, 3] > 0) & (np.abs(ndc[:, 2]) <= 1)
+                proj.append(((ndc[ok, 0] + 1) / 2 * w, (ndc[ok, 1] + 1) / 2 * h, ndc[ok, 2], r[ok], j[ok]))
+            self.cache = (key, proj)
         best = None
-        for i, e in enumerate(self.catalogs):
-            q = np.c_[e["points"], np.ones(len(e["points"]))] @ m.T
-            ndc = q[:, :3] / q[:, 3:]
-            if cam.GetParallelProjection():
-                ppu = h / (2 * cam.GetParallelScale())
-            else:
-                dist = (e["points"] - cam.GetPosition()) @ np.asarray(cam.GetDirectionOfProjection())
-                ppu = h / (2 * np.maximum(dist, 1e-12) * np.tan(np.radians(cam.GetViewAngle()) / 2))
-            d = np.hypot((ndc[:, 0] + 1) / 2 * w - x, (ndc[:, 1] + 1) / 2 * h - y)
-            r = e["px"] / 2 if e["px"] is not None else e["radius"] * ppu
-            hit = np.flatnonzero((d <= np.maximum(r, self.tol)) & (q[:, 3] > 0) & (np.abs(ndc[:, 2]) <= 1) & e["shown"])
+        for i, (sx, sy, sz, r, j) in enumerate(self.cache[1]):
+            hit = np.flatnonzero((np.abs(sx - x) <= r) & (np.abs(sy - y) <= r))
+            hit = hit[np.hypot(sx[hit] - x, sy[hit] - y) <= r[hit]]
             if hit.size:
-                j = hit[np.argmin(ndc[hit, 2])]
-                if best is None or ndc[j, 2] < best[0]:
-                    best = (ndc[j, 2], i, int(e["index"][j]))
+                k = hit[np.argmin(sz[hit])]
+                if best is None or sz[k] < best[0]:
+                    best = (sz[k], i, int(self.catalogs[i]["index"][j[k]]))
         return None if best is None else best[1:]
 
     def fields(self, hit, keys=None):
@@ -700,9 +731,49 @@ class Picker:
     def on_release(self, obj, event):
         x, y = self.p.iren.interactor.GetEventPosition()
         if self.down is not None and abs(x - self.down[0]) + abs(y - self.down[1]) <= 3:
-            self.select(self.at(x, y))
+            if self.line is not None:
+                self.click_line(x, y)
+            else:
+                self.select(self.at(x, y))
             self.render()
         self.down = None
+
+    def draw(self):
+        """Start a section from two clicks."""
+        self.line = []
+        self.label.SetInput("section: click two points on the map")
+        self.render()
+
+    def click_line(self, x, y):
+        from vtkmodules.vtkRenderingCore import vtkWorldPointPicker
+
+        pk = vtkWorldPointPicker()
+        pk.Pick(x, y, 0, self.p.renderer)
+        self.line.append(np.array(pk.GetPickPosition()[:2]))
+        if len(self.line) == 2:
+            a, b = self.line
+            self.line = None
+            self.label.SetInput("")
+            sec = self.p._pituplots.get("section")
+            section_from_points(self.p, a, b, width=sec["width"] if sec else None)
+
+    def widen(self, k):
+        """Scale the section width by ``k``, or go to the next preset with None."""
+        sec = self.p._pituplots.get("section")
+        if not sec:
+            return
+        if k is None:
+            b = full_bounds(self.p)
+            w = [f * (float(np.hypot(b[1] - b[0], b[3] - b[2])) or 1.0) for f in WIDTHS]
+            nxt = [x for x in w if x > sec["width"] * 1.001]
+            width = nxt[0] if nxt else w[0]
+        else:
+            width = sec["width"] * k
+        vis = "section" in self.p.actors and self.p.actors["section"].GetVisibility()
+        add_section(self.p, sec["center"], sec["azimuth"], width)
+        if "section" in self.p.actors:
+            self.p.actors["section"].SetVisibility(vis)
+        self.render()
 
 
 def show_events(plotter, where=None, catalog=0, alpha=None):
@@ -759,8 +830,102 @@ def show_events(plotter, where=None, catalog=0, alpha=None):
             m.SetColorMode(g["mode"])
             g["actor"].prop.opacity = g["opacity"]
         m.SetInputData(sub)
-    e["shown"] = keep
+    e["shown"], e["ver"] = keep, next(VER)
     return int(keep.sum())
+
+
+def set_catalog(plotter, catalog=0, opacity=None, visible=None):
+    """Change the opacity or visibility of a catalog of a scene, without drawing it again.
+
+    Parameters
+    ----------
+    plotter : pyvista.Plotter
+    catalog : int or str
+        Number in drawing order, or name.
+    opacity : float, optional
+    visible : bool, optional
+        Hidden catalogs are not picked.
+    """
+    cs = plotter._pituplots["catalogs"]
+    if isinstance(catalog, str):
+        names = [e["name"] for e in cs]
+        if catalog not in names:
+            raise ValueError(f"no catalog {catalog!r} in {names}")
+        catalog = names.index(catalog)
+    e = cs[catalog]
+    if visible is not None:
+        e["visible"] = bool(visible)
+    for g in e["parts"]:
+        if opacity is not None:
+            g["opacity"] = float(opacity)
+            if g["actor"].mapper.GetArrayName() != "rgba":
+                g["actor"].prop.opacity = g["opacity"]
+        g["actor"].SetVisibility(e["visible"])
+
+
+def add_catalogs(plotter, entries, base=None, **kw):
+    """Draw more catalogs in a scene, from the ``catalogs`` list of a config.
+
+    Parameters
+    ----------
+    plotter : pyvista.Plotter
+        A scene from ``plot_catalog_3d``.
+    entries : list of dict
+        Each with ``path``, an optional ``name`` (default the file name)
+        and the reader keys of ``read_catalog`` (``columns``, ``time``,
+        ``z``, ...); the rest pass to ``plot_catalog_3d``, with one
+        ``color`` (``color_by`` None) unless ``color_by`` is given. Two more
+        keys: ``join``, ``{path, key, columns}``, takes columns from another
+        table with one row per value of the column ``key`` (``columns`` maps
+        catalog names to its names, default ``{mag: mag}``), and
+        ``min_mag`` drops smaller events, and those without magnitude.
+    base : str or Path, optional
+        Folder of relative paths.
+    **kw
+        For every ``plot_catalog_3d`` call, below the entry keys.
+
+    Returns
+    -------
+    list of str
+        The names.
+    """
+    import pandas as pd
+
+    from pituplots.io.catalogs import KEYS, read_catalog
+
+    def at(f):
+        f = Path(f)
+        return f if f.is_absolute() or base is None else Path(base) / f
+
+    out = []
+    for d in entries or []:
+        d = dict(d)
+        f = at(d.pop("path"))
+        rd = {k: d.pop(k) for k in list(d) if k in KEYS}
+        jn, lo = d.pop("join", None), d.pop("min_mag", None)
+        d.setdefault("name", f.name.split(".")[0])
+        d.setdefault("color_by", None)
+        c = read_catalog(f, config=rd)
+        if jn:
+            key, cols = jn["key"], jn.get("columns", {"mag": "mag"})
+            t = pd.read_csv(at(jn["path"]), usecols=[key, *cols.values()]).drop_duplicates(key).set_index(key)
+            ix = t.index.get_indexer(c.extra[key])
+            for k, col in cols.items():
+                v = np.where(ix >= 0, t[col].to_numpy()[ix], np.nan)
+                if k == "mag":
+                    c.mag = v.astype(float)
+                else:
+                    c.extra[k] = v
+            warnings.warn(f"{d['name']}: {(ix >= 0).sum()} of {len(c)} events found in {Path(jn['path']).name}",
+                          PituplotsWarning, stacklevel=2)
+        if lo is not None:
+            if c.mag is None:
+                raise ValueError(f"{d['name']}: min_mag needs magnitudes")
+            c = c[c.mag >= lo]
+        plot_catalog_3d(c, plotter=plotter, colorbar=False, **{**kw, **d})
+        plotter._pituplots["catalogs"][-1]["kw"] = d
+        out.append(d["name"])
+    return out
 
 
 def subset(full, keep, cells=None, lines=False):
@@ -850,8 +1015,11 @@ def add_section(plotter, center=None, azimuth=90.0, width=None, view=False, plan
     if plane:
         zc, zs = (b[4] + b[5]) / 2, (b[5] - b[4]) or 1.0
         pl = pv.Plane(center=(c[0], c[1], zc), direction=(*sec["normal"], 0), i_size=zs, j_size=diag)
-        plotter.add_mesh(pl, color=resolve("scene")["section_color"], opacity=0.15, name="section", pickable=False,
-                         reset_camera=False)
+        if "section" in plotter.actors:
+            plotter.actors["section"].mapper.dataset.copy_from(pl)
+        else:
+            plotter.add_mesh(pl, color=resolve("scene")["section_color"], opacity=0.15, name="section",
+                             pickable=False, reset_camera=False)
     if widget:
         def moved(normal, origin):
             az = np.degrees(np.arctan2(-normal[1], normal[0])) if np.hypot(*normal[:2]) > 1e-6 else azimuth
@@ -863,6 +1031,35 @@ def add_section(plotter, center=None, azimuth=90.0, width=None, view=False, plan
     if view:
         view_section(plotter)
     return sec
+
+
+def section_from_points(plotter, a, b, width=None, view=True, crs=None):
+    """A section along the line between two points.
+
+    Parameters
+    ----------
+    plotter : pyvista.Plotter
+    a, b : (float, float)
+        Ends of the line, in scene coordinates or in ``crs``.
+    width : float, optional
+        Half-width, as in ``add_section``.
+    view : bool
+        Look at it face on.
+    crs : str, optional
+
+    Returns
+    -------
+    dict
+        As ``add_section``.
+    """
+    a, b = np.asarray(a, float)[:2], np.asarray(b, float)[:2]
+    if crs is not None:
+        a, b = (to_scene(plotter, [q[0]], [q[1]], 0, crs)[0, :2] for q in (a, b))
+    d = b - a
+    if not np.hypot(*d):
+        raise ValueError("the two points are the same")
+    az = np.degrees(np.arctan2(d[0], d[1])) % 180
+    return add_section(plotter, (a + b) / 2, az, width, view=view)
 
 
 def remove_section(plotter):
@@ -960,29 +1157,25 @@ def inset(plotter, viewport=(0.005, 0.005, 0.2, 0.3)):
 
 
 def clip_layers(plotter):
-    """Cut the layers of a scene to its section: the cells that reach into the slab; all without a section."""
+    """Cut the layers of a scene to its section with two clipping planes on their mappers; none without a section.
+
+    The meshes are not rebuilt, so moving the section costs a render only.
+    """
+    from vtkmodules.vtkCommonDataModel import vtkPlane
+
     st = plotter._pituplots
     sec = st.get("section")
     for v in st["layers"].values():
-        full = v.get("mesh")
-        if full is None:
-            continue
+        m = v["actor"].mapper
+        m.RemoveAllClippingPlanes()
         if not sec:
-            v["actor"].mapper.SetInputData(full)
             continue
-        n, w = np.array([*sec["normal"], 0.0]), sec["width"]
-        c, lines = None, False
-        if hasattr(full, "faces"):
-            lines = full.n_lines > 0 and full.n_lines == full.n_cells
-            c = full.lines if lines else full.faces
-            c = c.reshape(-1, c[0] + 1) if c.size and c.size % (c[0] + 1) == 0 else None
-            c = c if c is not None and (c[:, 0] == c.shape[1] - 1).all() else None
-        if c is None:
-            o = np.array([*sec["center"], 0.0])
-            v["actor"].mapper.SetInputData(full.clip(normal=n, origin=o + w * n).clip(normal=-n, origin=o - w * n))
-            continue
-        d = ((full.points[:, :2] - sec["center"]) @ sec["normal"])[c[:, 1:]]
-        v["actor"].mapper.SetInputData(subset(full, (d.min(1) <= w) & (d.max(1) >= -w), 1, lines))
+        n, o = np.array([*sec["normal"], 0.0]), np.array([*sec["center"], 0.0])
+        for s in (1, -1):
+            pl = vtkPlane()
+            pl.SetNormal(*(-s * n))
+            pl.SetOrigin(*(o + s * sec["width"] * n))
+            m.AddClippingPlane(pl)
 
 
 def step_section(plotter, steps=1, step=None, face=True):
@@ -1065,9 +1258,12 @@ def view_section(plotter):
 
 
 def full_bounds(plotter):
-    """Bounds of all events of a scene, filtered or not."""
-    pts = np.vstack([e["points"] for e in plotter._pituplots["catalogs"]])
-    return [v for lo, hi in zip(pts.min(0), pts.max(0)) for v in (lo, hi)]
+    """Bounds of all events of a scene, filtered or not; kept until a catalog is added."""
+    st = plotter._pituplots
+    if "bounds" not in st:
+        pts = np.vstack([e["points"] for e in st["catalogs"]])
+        st["bounds"] = [float(v) for lo, hi in zip(pts.min(0), pts.max(0)) for v in (lo, hi)]
+    return list(st["bounds"])
 
 
 def window(times, end, length=None, start=None):

@@ -155,28 +155,37 @@ def test_mesh(tmp_path):
 
 @pv3d
 def test_section_clips_layers():
-    import pyvista as pv
     from shapely.geometry import LineString
 
     from pituplots.layers import add_shapes, add_surface
     from pituplots.scene import add_section, plot_catalog_3d, remove_section
+
+    def planes(actor):
+        c = actor.mapper.GetClippingPlanes()
+        n = 0 if c is None else c.GetNumberOfItems()
+        return [(np.array(c.GetItem(i).GetNormal()), np.array(c.GetItem(i).GetOrigin())) for i in range(n)]
 
     c = Catalog([-72, -70], [-34, -30], [10, 100], [5, 6])
     p = plot_catalog_3d(c)
     g = Grid(np.arange(40.0).reshape(5, 8), np.linspace(-73, -69, 9), np.linspace(-35, -29, 6))
     a = add_surface(p, g, name="slab", crop=None)
     ln = add_shapes(p, [LineString([(-73, -32), (-69, -32)])], name="line", crop=None)
-    full = (a.mapper.dataset.n_cells, ln.mapper.dataset.n_lines)
+    n_full = a.mapper.dataset.n_cells
     add_section(p, center=(-71, -32), crs="EPSG:4326", azimuth=0, width=30)
-    s, l2 = pv.wrap(a.mapper.GetInput()), pv.wrap(ln.mapper.GetInput())
-    assert 0 < s.n_cells < full[0] and 0 < l2.n_lines < full[1]
-    d = np.abs((s.points[np.unique(s.faces.reshape(-1, 5)[:, 1:])][:, :2] - p._pituplots["section"]["center"])
-               @ p._pituplots["section"]["normal"])
-    assert d.min() <= 30
+    sec = p._pituplots["section"]
+    n, o = np.array([*sec["normal"], 0.0]), np.array([*sec["center"], 0.0])
+    for act in (a, ln):
+        pl = planes(act)
+        assert len(pl) == 2
+        for (nn, oo), s in zip(pl, (1, -1)):
+            assert np.allclose(nn, -s * n) and np.allclose(oo, o + s * 30 * n)
+    kept = a.mapper.dataset.clip(normal=-n, origin=o + 30 * n, invert=False).clip(normal=n, origin=o - 30 * n,
+                                                                                    invert=False)
+    assert 0 < kept.n_cells and a.mapper.dataset.n_cells == n_full
     add_shapes(p, [LineString([(-73, -31), (-69, -31)])], name="late", crop=None)
-    assert pv.wrap(p._pituplots["layers"]["late"]["actor"].mapper.GetInput()).n_lines < 100
+    assert len(planes(p._pituplots["layers"]["late"]["actor"])) == 2
     remove_section(p)
-    assert pv.wrap(a.mapper.GetInput()).n_cells == full[0]
+    assert planes(a) == [] and planes(ln) == []
 
 
 @pv3d
@@ -204,3 +213,20 @@ def test_missing_pyvista(monkeypatch):
     monkeypatch.setitem(sys.modules, "pyvista", None)
     with pytest.raises(MissingDependency, match="3d"):
         add_surface(None, None)
+
+
+@pv3d
+def test_gzipped_slab_surface(tmp_path):
+    import gzip
+
+    from pituplots.layers import add_surface
+    from pituplots.scene import plot_catalog_3d
+
+    p = plot_catalog_3d(Catalog([-72, -70], [-34, -30], [10, 100], [5, 6]))
+    f = tmp_path / "slab_dep.xyz.gz"
+    with gzip.open(f, "wt") as g:
+        for x in np.arange(286, 291.01, 0.5):
+            for y in np.arange(-35, -28.99, 0.5):
+                g.write(f"{x},{y},{-40 - 5 * (x - 286)}\n")
+    a = add_surface(p, f, crs="EPSG:4326", crop=None)
+    assert a.mapper.dataset.n_cells > 50 and a.mapper.dataset.n_points <= 11 * 13

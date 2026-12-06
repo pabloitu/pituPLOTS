@@ -7,8 +7,9 @@ import numpy as np
 from pituplots.errors import need
 from pituplots.io.catalogs import load_config, read_catalog
 from pituplots.layers import add_layers
-from pituplots.scene import (Picker, add_section, animate, degrees, facing, full_bounds, on_wheel, plot_catalog_3d,
-                              remove_section, screenshot, set_look, show_events, to_lonlat, view_section)
+from pituplots.scene import (WIDTHS, Picker, add_catalogs, add_section, animate, degrees, facing, full_bounds,
+                              on_wheel, plot_catalog_3d, remove_section, screenshot, set_catalog, set_look, show_events,
+                              to_lonlat, view_section)
 from pituplots.style.defaults import resolve
 
 CMAPS = ["viridis", "magma_r", "plasma", "cividis", "turbo", "RdYlBu_r", "Spectral_r", "Greys"]
@@ -44,7 +45,7 @@ def columns(cat):
     return out
 
 
-def build_app(cat, config=None, name="pituplots", title=None):
+def build_app(cat, config=None, name="pituplots", title=None, label="catalog"):
     """A trame app around a 3D scene of a catalog.
 
     The left panel sets colour, size, opacity, view, the
@@ -56,10 +57,16 @@ def build_app(cat, config=None, name="pituplots", title=None):
     ----------
     cat : Catalog
     config : str, Path or dict, optional
-        Its ``scene`` section sets the first state and the style.
+        Its ``scene`` section sets the first state and the style; its
+        ``catalogs`` are drawn too (see ``add_catalogs``), each with its own
+        visibility and opacity, cut by the section and the time window. They
+        keep their colour; the size panel sizes them all alike, from the
+        magnitude range of all catalogs.
     name : str
         Server name; one app per name in a process.
     title : str, optional
+    label : str
+        Name of ``cat`` in the catalogs panel.
 
     Returns
     -------
@@ -80,7 +87,9 @@ def build_app(cat, config=None, name="pituplots", title=None):
     st = resolve("scene", **style)
     server = get_server(name, client_type="vue3")
     s, ctrl = server.state, server.controller
-    opts = columns(cat)
+    opts = columns(cat) + ["none"]
+    if "color_by" in first and first["color_by"] is None:
+        first["color_by"] = "none"
     s.update({"options": opts, "cmaps": CMAPS, "sizes": SIZES, "hover": "", "event": [], "event_title": "",
               "flagged": False, "flags": [], "flag_headers": [], "path": "flags.csv", "shot": "scene.png", "page": "scene.html",
               "message": "", "show_message": False, "dark": bool(first.get("dark", False)), "panel": True,
@@ -109,13 +118,23 @@ def build_app(cat, config=None, name="pituplots", title=None):
               "t_step": max(1.0, round((tl[1] - tl[0]) / tf / 100)), "t_unit": "yr" if tf > 1 else "d",
               "t_fade": False, "t_mode": "all", "t_label": "",
               "playing": False, "movie": "scene.mp4", "hist": ""})
-    p = plot_catalog_3d(cat, color_by=s.color_by, z_exag=first.get("z_exag", 1.0), view=first.get("view", "iso"),
-                        true_size=s.size_mode == "true size", size_by=None if s.size_mode == "uniform" else "mag",
-                        pick=False,
-                        off_screen=True, **fixed, **style)
-    layers = load_config(config).get("layers") or []
+    p = plot_catalog_3d(cat, color_by=None if s.color_by == "none" else s.color_by, z_exag=first.get("z_exag", 1.0),
+                        view=first.get("view", "iso"), true_size=s.size_mode == "true size",
+                        size_by=None if s.size_mode == "uniform" else "mag", pick=False, off_screen=True, name=label,
+                        **fixed, **style)
     base = Path(config).parent if isinstance(config, (str, Path)) else None
-    add_layers(p, layers, base)
+    add_catalogs(p, load_config(config).get("catalogs"), base, pick=False)
+    add_layers(p, load_config(config).get("layers") or [], base)
+    cs = p._pituplots["catalogs"]
+    xs = [(len(c), c.mag, None if c.time is None else c.time.astype("datetime64[ms]").astype("int64") / 86400e3)
+          for c in (e["catalog"] for e in cs[1:])]
+    mags = np.concatenate([mag, *[m for _, m, _ in xs if m is not None]])
+    if np.isfinite(mags).any():
+        lim[:] = [float(np.floor(np.nanmin(mags) * 10) / 10), float(np.ceil(np.nanmax(mags) * 10) / 10)]
+        s.update({"mag_lim": list(lim), "mag_range": list(lim), "has_mag": True})
+    s.update({"cats": [{"name": e["name"], "color": e["color"] or "", "n": len(e["catalog"])} for e in cs],
+              **{f"cv{i}": True for i in range(len(cs))},
+              **{f"co{i}": e["parts"][0]["opacity"] for i, e in enumerate(cs) if i}})
     names = list(p._pituplots["layers"])
     s.update({"layer_names": names, **{f"lv{i}": True for i in range(len(names))},
               **{f"lo{i}": float(p._pituplots["layers"][ln]["actor"].prop.opacity) for i, ln in enumerate(names)}})
@@ -124,7 +143,7 @@ def build_app(cat, config=None, name="pituplots", title=None):
     fb = np.array(full_bounds(p), float)
     diag = float(np.hypot(fb[1] - fb[0], fb[3] - fb[2])) or 1.0
     mid = np.array([(fb[0] + fb[1]) / 2, (fb[2] + fb[3]) / 2])
-    s.update({"sec_on": False, "sec_az": 90.0, "sec_pos": 0.0, "sec_width": round(0.05 * diag, 3),
+    s.update({"sec_on": False, "sec_draw": False, "sec_az": 90.0, "sec_pos": 0.0, "sec_width": round(0.05 * diag, 3),
               "sec_lim": round(diag / 2, 3), "sec_wmax": round(diag / 4, 3), "sec_step": diag / 500,
               "unit": p._pituplots["unit"]})
 
@@ -132,14 +151,27 @@ def build_app(cat, config=None, name="pituplots", title=None):
     def draw():
         cam = p.camera_position
         kw = {**style, "cmap": s.cmap, "opacity": s.opacity, "size": tuple(s.px)}
-        e = p._pituplots["catalogs"].pop()
-        for g in e["parts"]:
-            p.remove_actor(g["actor"])
-        if e["bar"] in p.scalar_bars:
-            p.remove_scalar_bar(e["bar"])
-        p.remove_legend()
-        plot_catalog_3d(cat, plotter=p, color_by=s.color_by, pick=False, true_size=s.size_mode == "true size",
-                        size_by=None if s.size_mode == "uniform" else "mag", **fixed, **kw)
+        for i in range(len(cs)):
+            e = cs.pop(i)
+            for g in e["parts"]:
+                p.remove_actor(g["actor"])
+            if e["bar"] in p.scalar_bars:
+                p.remove_scalar_bar(e["bar"])
+            m = e["catalog"].mag is not None
+            sz = {"true_size": s.size_mode == "true size" and m, "mag_lim": tuple(lim) if s.has_mag else None,
+                  "size_by": "mag" if s.size_mode != "uniform" and m else None, "pick": False}
+            if i:
+                plot_catalog_3d(e["catalog"], plotter=p, colorbar=False,
+                                **{**sz, "size": tuple(s.px), **e["kw"], "opacity": s[f"co{i}"]})
+                cs[-1]["kw"] = e["kw"]
+            else:
+                p.remove_legend()
+                plot_catalog_3d(cat, plotter=p, color_by=None if s.color_by == "none" else s.color_by, name=label,
+                                **sz, **fixed, **kw)
+            cs.insert(i, cs.pop())
+            set_catalog(p, i, visible=s[f"cv{i}"])
+        down.pop("xk", None)
+        s.cats = [{**s.cats[0], "color": cs[0]["color"] or ""}, *s.cats[1:]]
         p.camera_position = cam
         p._pituplots["picker"] = pk
         pk.markers()
@@ -159,7 +191,7 @@ def build_app(cat, config=None, name="pituplots", title=None):
 
     def where(time=True):
         keep = np.ones(n, bool)
-        if s.has_mag and list(s.mag_range) != lim:
+        if cat.mag is not None and list(s.mag_range) != lim:
             keep &= (mag >= s.mag_range[0] - 1e-9) & (mag <= s.mag_range[1] + 1e-9)
         if s.cat_col and len(s.cat_keep) != len(s.cat_values):
             keep &= np.isin(np.asarray(cat.extra[s.cat_col]).astype(str), s.cat_keep)
@@ -270,6 +302,15 @@ def build_app(cat, config=None, name="pituplots", title=None):
             lo = max(span[0], tl[0])
             alpha = np.nan_to_num(np.clip(0.1 + 0.9 * (days - lo) / max(span[1] - lo, 1e-9), 0.1, 1))
         k = show_events(p, keep, alpha=alpha)
+        if down.get("xk") != (tuple(s.mag_range), span):
+            down["xk"] = (tuple(s.mag_range), span)
+            for i, (k, mg, d) in enumerate(xs, 1):
+                w = np.ones(k, bool)
+                if mg is not None and list(s.mag_range) != lim:
+                    w &= (mg >= s.mag_range[0] - 1e-9) & (mg <= s.mag_range[1] + 1e-9)
+                if span is not None and d is not None:
+                    w &= (d > span[0]) & (d <= span[1])
+                show_events(p, w, i)
         s.shown = f"{k} of {n} events"
         s.t_label = "" if span is None else f"{date(max(span[0], tl[0]))} to {date(span[1])}"
         s.hist = histogram(span)
@@ -340,10 +381,15 @@ def build_app(cat, config=None, name="pituplots", title=None):
 
     @s.change("opacity")
     def fade(opacity, **_):
-        for e in p._pituplots["catalogs"]:
-            for g in e["parts"]:
-                g["actor"].prop.opacity = opacity
+        set_catalog(p, 0, opacity=opacity)
         ctrl.view_update()
+
+    def catalogs(**_):
+        for i in range(len(cs)):
+            set_catalog(p, i, opacity=s[f"co{i}"] if i else None, visible=s[f"cv{i}"])
+        ctrl.view_update()
+
+    s.change(*[f"cv{i}" for i in range(len(cs))], *[f"co{i}" for i in range(1, len(cs))])(catalogs)
 
     @s.change("dark")
     def look(dark, **_):
@@ -358,6 +404,8 @@ def build_app(cat, config=None, name="pituplots", title=None):
 
     # picking
     def move(pos):
+        if "pos" in down:
+            return
         hit = pk.at(pos["x"], pos["y"])
         pk.last = hit
         s.hover = "" if hit is None else pk.text(hit, pk.hover)
@@ -368,8 +416,46 @@ def build_app(cat, config=None, name="pituplots", title=None):
     def release(pos):
         d = down.pop("pos", None)
         if d is not None and abs(pos["x"] - d["x"]) + abs(pos["y"] - d["y"]) <= 3:
-            event(pk.at(pos["x"], pos["y"]))
+            if s.sec_draw:
+                corner(pos)
+            else:
+                event(pk.at(pos["x"], pos["y"]))
             ctrl.view_update()
+
+    def draw_line():
+        down["line"] = []
+        s.sec_draw = True
+        note("section: click two points on the map")
+
+    def corner(pos):
+        from vtkmodules.vtkRenderingCore import vtkWorldPointPicker
+
+        wp = vtkWorldPointPicker()
+        wp.Pick(pos["x"], pos["y"], 0, p.renderer)
+        down.setdefault("line", []).append(np.array(wp.GetPickPosition()[:2]))
+        if len(down["line"]) < 2:
+            return
+        a, b = down.pop("line")
+        if np.hypot(*(b - a)) == 0:
+            s.sec_draw = False
+            return
+        az = float(np.degrees(np.arctan2(*(b - a))) % 180)
+        r = np.radians(az)
+        with s:
+            s.sec_draw, s.sec_on, s.sec_az = False, True, round(az, 1)
+            s.sec_pos = float(np.clip(((a + b) / 2 - mid) @ np.array([np.cos(r), -np.sin(r)]), -s.sec_lim, s.sec_lim))
+        if "section" not in p._pituplots:
+            section()
+        view_section(p)
+
+    def widen(k):
+        if not s.sec_on:
+            return
+        if k is None:
+            w = [round(f * diag, 3) for f in WIDTHS]
+            s.sec_width = next((x for x in w if x > s.sec_width * 1.001), w[0])
+        else:
+            s.sec_width = float(np.clip(s.sec_width * k, s.sec_step, s.sec_wmax))
 
     def toggle(hit=None):
         hit = hit or pk.selected
@@ -381,8 +467,14 @@ def build_app(cat, config=None, name="pituplots", title=None):
     def key(k):
         if k == " ":
             toggle(pk.last)
-        elif k in ("[", "]"):
-            step(1 if k == "]" else -1)
+        elif k in ("[", "]", "PageUp", "PageDown"):
+            step(1 if k in ("]", "PageDown") else -1)
+        elif k in (",", "."):
+            widen(0.5 if k == "," else 2)
+        elif k == "g":
+            widen(None)
+        elif k == "d":
+            draw_line()
 
     def clear():
         pk.flags.clear()
@@ -444,6 +536,16 @@ def build_app(cat, config=None, name="pituplots", title=None):
                 v3.VSelect(v_model=("cmap",), items=("cmaps",), label="colormap", classes="mb-1")
                 with v3.VSlider(v_model=("opacity",), min=0.05, max=1, step=0.05, prepend_icon="mdi-circle-opacity"):
                     value("{{ opacity.toFixed(2) }}")
+                with html.Div(v_if=("cats.length > 1",)):
+                    head("Catalogs", "mdi-layers-triple-outline")
+                    for i in range(len(cs)):
+                        with html.Div(classes="d-flex align-center", style="gap: 4px"):
+                            v3.VCheckbox(v_model=(f"cv{i}",), label=(f"cats[{i}].name",),
+                                         title=(f"cats[{i}].n + ' events'",), style="flex: 0 0 130px; min-width: 0",
+                                         color=(f"cats[{i}].color || 'primary'",))
+                            v3.VSlider(v_model=("opacity" if i == 0 else f"co{i}",), min=0.05, max=1, step=0.05,
+                                       disabled=(f"!cv{i}",), title="opacity",
+                                       color=(f"cats[{i}].color || 'primary'",))
                 head("Size", "mdi-resize")
                 v3.VSelect(v_model=("size_mode",), items=("sizes",), label="by", classes="mb-1")
                 with v3.VRangeSlider(v_model=("px",), min=1, max=60, step=1, prepend_icon="mdi-arrow-expand-horizontal",
@@ -488,11 +590,18 @@ def build_app(cat, config=None, name="pituplots", title=None):
                         value("±{{ sec_width.toFixed(1) }}")
                     with html.Div(classes="d-flex align-center mt-1", style="gap: 6px"):
                         v3.VBtn(icon="mdi-chevron-left", size="small", click=(step, "[-1]"),
-                                title="previous slab ([ or Ctrl + wheel)")
+                                title="previous slab ([, PageUp or Ctrl + wheel)")
                         v3.VBtn(icon="mdi-chevron-right", size="small", click=(step, "[1]"),
-                                title="next slab (] or Ctrl + wheel)")
+                                title="next slab (], PageDown or Ctrl + wheel)")
                         v3.VBtn("face on", size="small", prepend_icon="mdi-eye-outline", click=face)
                         html.Span("{{ unit }}", classes="text-caption text-medium-emphasis")
+                    with html.Div(classes="d-flex align-center mt-1", style="gap: 4px"):
+                        html.Span("width", classes="text-caption text-medium-emphasis")
+                        for f in WIDTHS:
+                            v3.VBtn(f"±{f * diag:.3g}", size="x-small", variant="outlined",
+                                    click=f"sec_width = {round(f * diag, 3)}", title=f"{100 * f:g}% of the map")
+                v3.VBtn("draw section", size="small", prepend_icon="mdi-vector-line", click=draw_line, classes="mt-1",
+                        color=("sec_draw ? 'error' : undefined",), title="then click two points on the map (d)")
                 head("Export", "mdi-export-variant")
                 v3.VTextField(v_model=("shot",), label="screenshot", append_inner_icon="mdi-camera-outline",
                               click_appendInner=shot, classes="mb-2")
@@ -503,7 +612,7 @@ def build_app(cat, config=None, name="pituplots", title=None):
             with html.Div(classes="d-flex flex-column", style="flex: 1 1 0; min-width: 0"):
                 with html.Div(style="position: relative; flex: 1 1 0; min-height: 0"):
                     rv = vtkw.VtkRemoteView(
-                        p.ren_win, interactive_ratio=1,
+                        p.ren_win, interactive_ratio=2,
                         interactor_events=("events", ["MouseMove", "LeftButtonPress", "LeftButtonRelease",
                                                       "KeyPress"]),
                         MouseMove=(move, "[$event.position]"), LeftButtonPress=(press, "[$event.position]"),
@@ -576,6 +685,10 @@ def build_app(cat, config=None, name="pituplots", title=None):
     ctrl.on_server_ready.add(lambda **_: ctrl.view_update())
     ctrl.draw, ctrl.select, ctrl.toggle, ctrl.apply, ctrl.search = draw, event, toggle, apply, search
     ctrl.face, ctrl.cut, ctrl.layer, ctrl.step, ctrl.move, ctrl.look = face, section, layer, step, move, look
+    ctrl.draw_line, ctrl.corner, ctrl.widen, ctrl.key = draw_line, corner, widen, key
+    ctrl.press, ctrl.release, ctrl.catalogs = press, release, catalogs
+    if len(cs) > 1 and s.has_mag:
+        draw()
     return server
 
 
@@ -590,5 +703,6 @@ def main(argv=None):
     a.add_argument("--title")
     o = a.parse_args(argv)
     cat = read_catalog(o.catalog, config=o.config)
-    server = build_app(cat, config=o.config, title=o.title or f"{Path(o.catalog).name} · {len(cat)} events")
+    server = build_app(cat, config=o.config, title=o.title or f"{Path(o.catalog).name} · {len(cat)} events",
+                       label=Path(o.catalog).name.split(".")[0])
     server.start(port=o.port, host=o.host, open_browser=not o.no_browser)

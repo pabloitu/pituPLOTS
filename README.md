@@ -95,14 +95,35 @@ p.show()
 pituplots-3d events.xlsx --config mine.yaml
 ```
 
+More catalogs go in a `catalogs` list, each read with its own columns and drawn
+in one colour, to compare where they overlap:
+
+```yaml
+scene: {color_by: null, color: "#0072B2"}
+catalogs:
+  - {path: relocated.csv, name: nll, color: "#E69F00", opacity: 0.5}
+  - {path: other.csv, columns: {depth: Dep, mag: Ml}, z: elevation, min_mag: 2.5, color: "#009E73", opacity: 0.3}
+  - {path: events.csv, join: {path: mags.csv, key: event_id}, color: "#CC79A7"}  # magnitudes from another table
+```
+
+`add_catalogs(p, load_config("mine.yaml")["catalogs"], base=".")` draws them
+from scripts and `set_catalog(p, "nll", opacity=0.2, visible=False)` changes
+one without drawing it again. The app has a checkbox and an opacity slider per
+catalog; sections and the time window cut them all.
+
 In the window: hover for a label, click for all fields, space to flag, `x` to
 write `flags.csv`. The app has the same, with buttons, plus filters
 (magnitude, a category column, flagged only, id search) and a time bar (range,
 sliding or cumulative windows over an events histogram, play, movie export).
 A vertical section (strike, offset and half-width, with a face-on view) keeps
 only the events near a plane: `add_section(plotter, azimuth=90, width=40)` and
-`view_section(plotter)` from scripts, or a plane widget to drag with
-`widget=True`. From scripts, `show_events(plotter, mask)` filters a scene and
+`view_section(plotter)` from scripts, `section_from_points(plotter, a, b)` along
+a line, or a plane widget to drag with `widget=True`. In the window, `d` and two
+clicks draw a section; `[` `]`, PageUp/PageDown or Ctrl + wheel page it; `,` and
+`.` halve and double its width and `g` cycles width presets (the app has the same
+keys, preset buttons and a "draw section" button).
+Layers are cut on the GPU, so paging costs a render only. From
+scripts, `show_events(plotter, mask)` filters a scene and
 `animate(plotter, "movie.mp4", step="7D", length="30D")` writes a movie.
 
 ## Styles
