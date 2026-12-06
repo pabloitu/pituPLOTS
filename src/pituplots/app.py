@@ -125,7 +125,7 @@ def build_app(cat, config=None, name="pituplots", title=None):
     fb = np.array(full_bounds(p), float)
     diag = float(np.hypot(fb[1] - fb[0], fb[3] - fb[2])) or 1.0
     mid = np.array([(fb[0] + fb[1]) / 2, (fb[2] + fb[3]) / 2])
-    s.update({"sec_on": False, "sec_az": 90.0, "sec_pos": 0.0, "sec_width": round(0.05 * diag, 3),
+    s.update({"sec_on": False, "sec_draw": False, "sec_az": 90.0, "sec_pos": 0.0, "sec_width": round(0.05 * diag, 3),
               "sec_lim": round(diag / 2, 3), "sec_wmax": round(diag / 4, 3), "sec_step": diag / 500,
               "unit": p._pituplots["unit"]})
 
@@ -369,8 +369,46 @@ def build_app(cat, config=None, name="pituplots", title=None):
     def release(pos):
         d = down.pop("pos", None)
         if d is not None and abs(pos["x"] - d["x"]) + abs(pos["y"] - d["y"]) <= 3:
-            event(pk.at(pos["x"], pos["y"]))
+            if s.sec_draw:
+                corner(pos)
+            else:
+                event(pk.at(pos["x"], pos["y"]))
             ctrl.view_update()
+
+    def draw_line():
+        down["line"] = []
+        s.sec_draw = True
+        note("section: click two points on the map")
+
+    def corner(pos):
+        from vtkmodules.vtkRenderingCore import vtkWorldPointPicker
+
+        wp = vtkWorldPointPicker()
+        wp.Pick(pos["x"], pos["y"], 0, p.renderer)
+        down.setdefault("line", []).append(np.array(wp.GetPickPosition()[:2]))
+        if len(down["line"]) < 2:
+            return
+        a, b = down.pop("line")
+        if np.hypot(*(b - a)) == 0:
+            s.sec_draw = False
+            return
+        az = float(np.degrees(np.arctan2(*(b - a))) % 180)
+        r = np.radians(az)
+        with s:
+            s.sec_draw, s.sec_on, s.sec_az = False, True, round(az, 1)
+            s.sec_pos = float(np.clip(((a + b) / 2 - mid) @ np.array([np.cos(r), -np.sin(r)]), -s.sec_lim, s.sec_lim))
+        if "section" not in p._pituplots:
+            section()
+        view_section(p)
+
+    def widen(k):
+        if not s.sec_on:
+            return
+        if k is None:
+            w = [round(f * diag, 3) for f in WIDTHS]
+            s.sec_width = next((x for x in w if x > s.sec_width * 1.001), w[0])
+        else:
+            s.sec_width = float(np.clip(s.sec_width * k, s.sec_step, s.sec_wmax))
 
     def toggle(hit=None):
         hit = hit or pk.selected
@@ -382,8 +420,14 @@ def build_app(cat, config=None, name="pituplots", title=None):
     def key(k):
         if k == " ":
             toggle(pk.last)
-        elif k in ("[", "]"):
-            step(1 if k == "]" else -1)
+        elif k in ("[", "]", "PageUp", "PageDown"):
+            step(1 if k in ("]", "PageDown") else -1)
+        elif k in (",", "."):
+            widen(0.5 if k == "," else 2)
+        elif k == "g":
+            widen(None)
+        elif k == "d":
+            draw_line()
 
     def clear():
         pk.flags.clear()
@@ -489,9 +533,9 @@ def build_app(cat, config=None, name="pituplots", title=None):
                         value("±{{ sec_width.toFixed(1) }}")
                     with html.Div(classes="d-flex align-center mt-1", style="gap: 6px"):
                         v3.VBtn(icon="mdi-chevron-left", size="small", click=(step, "[-1]"),
-                                title="previous slab ([ or Ctrl + wheel)")
+                                title="previous slab ([, PageUp or Ctrl + wheel)")
                         v3.VBtn(icon="mdi-chevron-right", size="small", click=(step, "[1]"),
-                                title="next slab (] or Ctrl + wheel)")
+                                title="next slab (], PageDown or Ctrl + wheel)")
                         v3.VBtn("face on", size="small", prepend_icon="mdi-eye-outline", click=face)
                         html.Span("{{ unit }}", classes="text-caption text-medium-emphasis")
                     with html.Div(classes="d-flex align-center mt-1", style="gap: 4px"):
@@ -499,6 +543,8 @@ def build_app(cat, config=None, name="pituplots", title=None):
                         for f in WIDTHS:
                             v3.VBtn(f"±{f * diag:.3g}", size="x-small", variant="outlined",
                                     click=f"sec_width = {round(f * diag, 3)}", title=f"{100 * f:g}% of the map")
+                v3.VBtn("draw section", size="small", prepend_icon="mdi-vector-line", click=draw_line, classes="mt-1",
+                        color=("sec_draw ? 'error' : undefined",), title="then click two points on the map (d)")
                 head("Export", "mdi-export-variant")
                 v3.VTextField(v_model=("shot",), label="screenshot", append_inner_icon="mdi-camera-outline",
                               click_appendInner=shot, classes="mb-2")
@@ -582,6 +628,8 @@ def build_app(cat, config=None, name="pituplots", title=None):
     ctrl.on_server_ready.add(lambda **_: ctrl.view_update())
     ctrl.draw, ctrl.select, ctrl.toggle, ctrl.apply, ctrl.search = draw, event, toggle, apply, search
     ctrl.face, ctrl.cut, ctrl.layer, ctrl.step, ctrl.move, ctrl.look = face, section, layer, step, move, look
+    ctrl.draw_line, ctrl.corner, ctrl.widen, ctrl.key = draw_line, corner, widen, key
+    ctrl.press, ctrl.release = press, release
     return server
 
 

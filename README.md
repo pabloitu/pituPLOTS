@@ -104,8 +104,9 @@ only the events near a plane: `add_section(plotter, azimuth=90, width=40)` and
 `view_section(plotter)` from scripts, `section_from_points(plotter, a, b)` along
 a line, or a plane widget to drag with `widget=True`. In the window, `d` and two
 clicks draw a section; `[` `]`, PageUp/PageDown or Ctrl + wheel page it; `,` and
-`.` halve and double its width and `g` cycles width presets (the app has preset
-buttons). Layers are cut on the GPU, so paging costs a render only. From
+`.` halve and double its width and `g` cycles width presets (the app has the same
+keys, preset buttons and a "draw section" button).
+Layers are cut on the GPU, so paging costs a render only. From
 scripts, `show_events(plotter, mask)` filters a scene and
 `animate(plotter, "movie.mp4", step="7D", length="30D")` writes a movie.
 

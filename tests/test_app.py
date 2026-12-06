@@ -281,3 +281,42 @@ def test_dark_toggle():
     srv.controller.view_update = lambda: None
     srv.controller.look(False)
     assert p._pituplots["look"]["background"] == resolve("scene")["background"]
+
+
+@app
+def test_draw_section_and_widths():
+    from pituplots.app import build_app
+    from pituplots.scene import WIDTHS
+
+    srv = build_app(mine(), name=next(names))
+    s, ctrl, p = srv.state, srv.controller, srv.plotter
+    ctrl.view_update = lambda: None
+    p.view_xy()
+    p.render()
+    z = p.camera.focal_point[2]
+
+    def px(x, y):
+        r = p.renderer
+        r.SetWorldPoint(x, y, z, 1)
+        r.WorldToDisplay()
+        d = r.GetDisplayPoint()
+        return {"x": d[0], "y": d[1]}
+
+    ctrl.draw_line()
+    assert s.sec_draw
+    for x in (-200, 200):
+        ctrl.press(px(x, -100))
+        ctrl.release(px(x, -100))
+    assert not s.sec_draw and s.sec_on and s.sec_az == pytest.approx(90, abs=1)
+    sec = p._pituplots["section"]
+    assert sec["center"][1] == pytest.approx(-100, abs=5) and sec["width"] == pytest.approx(s.sec_width)
+    w = s.sec_width
+    ctrl.widen(2)
+    ctrl.cut()
+    assert p._pituplots["section"]["width"] == pytest.approx(2 * w)
+    ps = [round(f * 2 * s.sec_lim, 3) for f in WIDTHS]
+    ctrl.key("g")
+    assert s.sec_width == pytest.approx(next((v for v in ps if v > 2 * w * 1.001), ps[0]), rel=1e-3)
+    pos = s.sec_pos
+    ctrl.key("PageDown")
+    assert s.sec_pos == pytest.approx(pos + 2 * s.sec_width) or s.sec_pos == s.sec_lim
