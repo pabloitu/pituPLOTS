@@ -267,10 +267,12 @@ def add_panel_label(ax, text, loc="upper right", **kw):
     Parameters
     ----------
     ax : Axes
-    text : str
+    text : str or int
+        An int gives a panel letter, 0 for "a", in the ``fmt`` of the
+        ``panel_label`` family: ``"{}"``, or ``"({})"`` in the journal theme.
     loc : {"upper right", "upper left", "lower right", "lower left"}
     **kw
-        ``fontsize``. The rest passes to ``ax.text``.
+        ``fontsize``, ``fmt``. The rest passes to ``ax.text``.
 
     Returns
     -------
@@ -280,6 +282,9 @@ def add_panel_label(ax, text, loc="upper right", **kw):
         raise ValueError(f"loc must be one of {list(PANEL_LOC)}, not {loc!r}")
     x, y, ha, va = PANEL_LOC[loc]
     st = {"zorder": ZORDER["labels"], **resolve("panel_label", **kw)}
+    fmt = st.pop("fmt")
+    if isinstance(text, (int, np.integer)):
+        text = fmt.format(chr(ord("a") + int(text)))
     return ax.text(x, y, text, transform=ax.transAxes, ha=ha, va=va, **st)
 
 

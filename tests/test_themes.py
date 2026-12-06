@@ -203,6 +203,8 @@ def test_size_gives_the_emphasis(name):
 @pytest.mark.parametrize("name", NAMES)
 def test_no_weight_emphasis(name):
     rc = {**RC, **THEMES[name]["rc"]}
+    if name == "memo":
+        assert rc.pop("axes.titleweight") == "bold"
     assert {v for k, v in rc.items() if k.endswith("weight")} == {"normal"}
 
 

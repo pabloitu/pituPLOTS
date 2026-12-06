@@ -1,0 +1,25 @@
+# Atlas: a dark brown frame, a dotted sand grid, framed square legends and no panel fill; earth palette, loam colormap.
+extends: report
+palette: earth
+cmap: pitu.loam
+rc:
+  figure.facecolor: none
+  savefig.facecolor: none
+  axes.facecolor: none
+  axes.edgecolor: "#5A5040"
+  axes.linewidth: 0.8
+  xtick.color: "#5A5040"
+  ytick.color: "#5A5040"
+  axes.grid: true
+  axes.axisbelow: true
+  grid.color: "#E6DECB"
+  grid.linestyle: ":"
+  grid.linewidth: 0.8
+  legend.frameon: true
+  legend.fancybox: false
+  legend.edgecolor: "#CFC4AC"
+  legend.framealpha: 1
+style:
+  panel_label: {fontsize: large}
+  catalog: {marker_style: halo}
+  darkgrid: {use: false}

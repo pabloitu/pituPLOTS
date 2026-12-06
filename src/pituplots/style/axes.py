@@ -13,19 +13,23 @@ def darkgrid(ax, **kw):
     ax : Axes
     **kw
         ``facecolor``, ``grid_color``, ``grid_lw``, ``minor_grid_lw``,
-        ``tick_color``, ``major_length``, ``minor_length``, ``tick_width``.
+        ``minor_alpha``, ``tick_color``, ``major_length``, ``minor_length``,
+        ``tick_width``, and ``use`` (False leaves the axes to the theme's
+        rcParams).
 
     Returns
     -------
     Axes
     """
     st = resolve("darkgrid", **kw)
+    if not st["use"]:
+        return ax
     ax.set_facecolor(st["facecolor"])
     ax.set_axisbelow(True)
     for s in ax.spines.values():
         s.set_visible(False)
     ax.grid(True, which="major", color=st["grid_color"], linewidth=st["grid_lw"])
-    ax.grid(True, which="minor", color=st["grid_color"], linewidth=st["minor_grid_lw"])
+    ax.grid(True, which="minor", color=st["grid_color"], linewidth=st["minor_grid_lw"], alpha=st["minor_alpha"])
     for w, n in (("major", "major_length"), ("minor", "minor_length")):
         ax.tick_params(which=w, length=st[n], width=st["tick_width"], color=st["tick_color"])
     return ax

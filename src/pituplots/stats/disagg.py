@@ -233,7 +233,8 @@ def plot_disagg_trt(d, ax=None, poe=None, sites=None, labels=None, colors=None, 
         left = np.zeros(len(idx))
         a = st["poe_alpha"][jj % len(st["poe_alpha"])]
         for k, name in enumerate(d.trt):
-            ax.barh(yy, v[:, jj, k], h * 0.92, left=left, color=tc[k], alpha=a, label=name if jj == 0 else None)
+            ax.barh(yy, v[:, jj, k], h * 0.92, left=left, color=tc[k], alpha=a, label=name if jj == 0 else None,
+                    hatch=st["hatches"][k % len(st["hatches"])] if st["hatches"] else None)
             if annotate:
                 for y0, x0, s in zip(yy, left, v[:, jj, k]):
                     if s >= 10:
@@ -311,7 +312,8 @@ def plot_disagg_eps(d, ax=None, site=None, poe=None, by_trt=True, truncation=Non
         b = np.zeros(ce.size)
         for k, name in enumerate(d.trt):
             ax.bar(x, v[k], de * w * 0.92, bottom=b, color=tc[k], alpha=a, edgecolor="white", lw=0.3,
-                   label=name if jj == 0 else None)
+                   label=name if jj == 0 else None,
+                   hatch=st["hatches"][k % len(st["hatches"])] if st["hatches"] else None)
             b += v[k]
     tr = d.truncation if truncation is None else truncation
     if tr:

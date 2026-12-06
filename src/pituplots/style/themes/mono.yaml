@@ -1,0 +1,24 @@
+# Black only: line styles, open and filled markers and hatches tell the series apart; ticks point in.
+extends: report
+cmap: Greys
+cycle:
+  color: [black, black, black, black]
+  linestyle: ["-", "--", "-.", ":"]
+  marker: [o, s, "^", o]
+  markerfacecolor: [black, none, none, black]
+rc:
+  figure.facecolor: none
+  savefig.facecolor: none
+  axes.grid: false
+  xtick.direction: in
+  ytick.direction: in
+  hatch.color: black
+style:
+  panel_label: {fontsize: large}
+  catalog: {marker_style: ring}
+  darkgrid: {use: false}
+  curves: {colors: [black, "0.35", "0.6"]}
+  fmd: {colors: [black, "0.35", "0.6"], fit_color: black}
+  uhs: {colors: [black, "0.35", "0.6"]}
+  residuals: {colors: [black, "0.35", "0.6"], color: black}
+  disagg: {trt_colors: ["0.2", "0.55", "0.85"], hatches: ["", "////", "...."], cmap: Greys}

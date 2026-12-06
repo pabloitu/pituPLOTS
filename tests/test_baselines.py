@@ -256,3 +256,27 @@ def test_baseline_residuals(data):
             ax.get_legend().remove()
         ax.set(xlabel="", ylabel="", title="")
     return fig
+
+
+@image
+def test_baseline_scatters(data):
+    import matplotlib.pyplot as plt
+
+    from pituplots import Catalog
+    from pituplots.stats import plot_density, plot_joint
+
+    e = pd.read_csv(data / "mechanisms/events.csv")
+    cat = Catalog(e.lon, e.lat, e.depth, e.mw, extra={"family": e.family.to_numpy()})
+    fig = plt.figure(figsize=(10, 6))
+    kw = {"legend": False}
+    for i, (ms, k) in enumerate((("halo", {}), ("ring", {"color_by": "family"}), ("continuous", {"color_by": "depth"}),
+                                 (None, {"color_by": "family", "highlight": "crustal"}))):
+        ax = fig.add_axes([0.02 + 0.245 * i, 0.55, 0.22, 0.42], projection=ccrs.PlateCarree())
+        ax.set_extent([-76, -64, -42, -17])
+        plot_catalog(cat, ax=ax, marker_style=ms, colorbar=False, **{**kw, **k})
+        if ax.get_legend():
+            ax.get_legend().remove()
+    plot_density(e.lat, e.depth, ax=fig.add_axes([0.05, 0.06, 0.4, 0.4]), gridsize=8, colorbar=False)
+    j = plot_joint(e.depth, e.mw, by=e.family, ax=fig.add_axes([0.55, 0.06, 0.3, 0.3]), bins=8)
+    j.get_legend().remove()
+    return fig

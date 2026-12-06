@@ -1,0 +1,23 @@
+# Grey panels with a white grid and no spines or tick marks, on every axes.
+extends: report
+rc:
+  figure.facecolor: none
+  savefig.facecolor: none
+  axes.facecolor: "#E8E9EC"
+  axes.grid: true
+  axes.axisbelow: true
+  grid.color: white
+  grid.linewidth: 0.9
+  axes.spines.top: false
+  axes.spines.right: false
+  axes.spines.left: false
+  axes.spines.bottom: false
+  xtick.major.size: 0
+  ytick.major.size: 0
+  xtick.minor.size: 0
+  ytick.minor.size: 0
+style:
+  panel_label: {fontsize: large}
+  catalog: {marker_style: halo}
+  darkgrid: {facecolor: "#E8E9EC", grid_lw: 0.9, minor_grid_lw: 0.315, minor_alpha: 0.6, major_length: 0,
+             minor_length: 0}

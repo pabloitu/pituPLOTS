@@ -1,0 +1,20 @@
+# Hairline: white panels, a dotted y-grid only, the bottom spine alone and no y tick marks.
+extends: report
+rc:
+  figure.facecolor: none
+  savefig.facecolor: none
+  axes.facecolor: white
+  axes.grid: true
+  axes.grid.axis: y
+  axes.axisbelow: true
+  grid.color: "#CFCFCF"
+  grid.linestyle: ":"
+  grid.linewidth: 0.4
+  axes.spines.top: false
+  axes.spines.right: false
+  axes.spines.left: false
+  ytick.left: false
+style:
+  panel_label: {fontsize: large}
+  catalog: {marker_style: halo}
+  darkgrid: {use: false}

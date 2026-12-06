@@ -1,0 +1,22 @@
+# Pale blue-grey panels with a wide white grid and thin slate left and bottom spines.
+extends: report
+rc:
+  figure.facecolor: none
+  savefig.facecolor: none
+  axes.facecolor: "#EEF2F5"
+  axes.grid: true
+  axes.axisbelow: true
+  grid.color: white
+  grid.linewidth: 1.1
+  axes.spines.top: false
+  axes.spines.right: false
+  axes.edgecolor: "#9AA7B2"
+  axes.linewidth: 0.6
+  xtick.color: "#9AA7B2"
+  ytick.color: "#9AA7B2"
+  xtick.labelcolor: black
+  ytick.labelcolor: black
+style:
+  panel_label: {fontsize: large}
+  catalog: {marker_style: halo}
+  darkgrid: {use: false}

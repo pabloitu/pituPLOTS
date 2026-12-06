@@ -551,6 +551,26 @@
     "#1e2233",
     "#1b1f2f"
    ]
+  },
+  "tide": {
+   "source": "pituPLOTS, light sand to deep blue",
+   "colors": [
+    "#F4F1E8",
+    "#BFD7D0",
+    "#5FA8A0",
+    "#2A6F84",
+    "#1F3B5A"
+   ]
+  },
+  "loam": {
+   "source": "pituPLOTS, light sand to dark brown",
+   "colors": [
+    "#F7F3EA",
+    "#E3D3A8",
+    "#C9A266",
+    "#9C6B3E",
+    "#5A3A24"
+   ]
   }
  },
  "points": {
@@ -1677,6 +1697,52 @@
     "#dd7d1e",
     "#a77ba0",
     "#60bf8f"
+   ]
+  },
+  "okabe": {
+   "source": "Okabe and Ito (2008), Color Universal Design",
+   "colors": [
+    "#E69F00",
+    "#56B4E9",
+    "#009E73",
+    "#F0E442",
+    "#0072B2",
+    "#D55E00",
+    "#CC79A7",
+    "#000000"
+   ]
+  },
+  "harbor": {
+   "source": "pituPLOTS; nudged until every pair is at least 15 apart (CIE76) under the Machado et al. (2009) deuteranopia simulation",
+   "colors": [
+    "#1F3B5A",
+    "#217D72",
+    "#E9A23B",
+    "#C8553D",
+    "#7B4B94",
+    "#8A99A8"
+   ]
+  },
+  "vivid": {
+   "source": "pituPLOTS; nudged until every pair is at least 15 apart (CIE76) under the Machado et al. (2009) deuteranopia simulation",
+   "colors": [
+    "#0B6E99",
+    "#E8A317",
+    "#CD393B",
+    "#3A9D5D",
+    "#7E57C2",
+    "#5C5C5C"
+   ]
+  },
+  "earth": {
+   "source": "pituPLOTS; nudged until every pair is at least 15 apart (CIE76) under the Machado et al. (2009) deuteranopia simulation",
+   "colors": [
+    "#3F6E8C",
+    "#C38E2F",
+    "#B5523B",
+    "#53612D",
+    "#7D4E6E",
+    "#A89F8E"
    ]
   }
  },

@@ -1,0 +1,17 @@
+# Panels: warm paper fill, a white grid and a full dark frame; earth palette.
+extends: report
+palette: earth
+rc:
+  figure.facecolor: none
+  savefig.facecolor: none
+  axes.facecolor: "#F6F3EE"
+  axes.grid: true
+  axes.axisbelow: true
+  grid.color: white
+  grid.linewidth: 1.0
+  axes.edgecolor: "#3B342A"
+  axes.linewidth: 0.8
+style:
+  panel_label: {fontsize: large}
+  catalog: {marker_style: halo}
+  darkgrid: {use: false}

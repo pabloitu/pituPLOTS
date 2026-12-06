@@ -1,7 +1,7 @@
 from importlib.metadata import PackageNotFoundError, version
 
 from pituplots.basemaps import add_basemap, get_basemap, register_basemap
-from pituplots.catalogs import highlight, plot_catalog, size_by_value
+from pituplots.catalogs import add_magnitude_key, highlight, magnitude_sizer, plot_catalog, size_by_value
 from pituplots.composite import compare_grids, panels, strip_panels
 from pituplots.elements import (add_class_legend, add_colorbar, add_labels, add_locator, add_panel_label,
                                 add_scalebar, add_size_legend)
@@ -23,6 +23,7 @@ except PackageNotFoundError:
     __version__ = "unknown"
 
 __all__ = [
+    "add_magnitude_key",
     "Catalog",
     "ConsistencyError",
     "Grid",
@@ -54,6 +55,7 @@ __all__ = [
     "get_basemap",
     "highlight",
     "make_map",
+    "magnitude_sizer",
     "make_profile",
     "muted",
     "palette",
