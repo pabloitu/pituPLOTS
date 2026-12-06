@@ -42,7 +42,7 @@ def as_grid(data, max_px, extent=None):
     if isinstance(data, Grid):
         return data
     p = Path(data)
-    return read_slab2(p) if p.suffix.lower() == ".xyz" else read_geotiff(p, extent=extent, max_px=max_px)
+    return read_slab2(p) if ".xyz" in [x.lower() for x in p.suffixes] else read_geotiff(p, extent=extent, max_px=max_px)
 
 
 def add_surface(plotter, data, crs=None, z="depth", z_unit="km", name=None, color_by="z", crop=0.15,
@@ -97,9 +97,12 @@ def add_surface(plotter, data, crs=None, z="depth", z_unit="km", name=None, colo
     if not faces.size:
         raise ValueError(f"{name or 'surface'} has no cells inside the scene")
     title = f"{'Depth' if z == 'depth' else 'Elevation'} ({z_unit})"
-    mesh = pv.PolyData(np.nan_to_num(pts), faces=faces)
-    mesh[title] = np.nan_to_num(v).ravel()
-    mesh = mesh.clean()
+    q = faces.reshape(-1, 5)[:, 1:]
+    used = np.unique(q)
+    new = np.zeros(len(pts), np.int64)
+    new[used] = np.arange(used.size)
+    mesh = pv.PolyData(np.nan_to_num(pts[used]), faces=np.c_[np.full(len(q), 4), new[q]].ravel())
+    mesh[title] = np.nan_to_num(v).ravel()[used]
     look = {"opacity": st["opacity"], "ambient": st["ambient"], "specular": st["specular"], "smooth_shading": True,
             "show_scalar_bar": False, "reset_camera": False, "pickable": False}
     if color_by == "z":

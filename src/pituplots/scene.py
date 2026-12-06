@@ -350,6 +350,7 @@ def plot_catalog_3d(data, plotter=None, color_by="depth", size_by="mag", true_si
         box.GetPositionCoordinate().SetCoordinateSystemToNormalizedViewport()
         box.SetPosition(0.01, 0.99 - h)
         box.SetPosition2(0.15, h)
+    state.pop("bounds", None)
     state["catalogs"].append({"catalog": cat, "index": idx, "parts": parts, "points": pts, "radius": pc["radius"],
                               "px": px, "shown": np.ones(len(idx), bool), "rgba": np.asarray(rgba, np.uint8),
                               "bar": title if scalars is not None and colorbar else None})
@@ -850,8 +851,11 @@ def add_section(plotter, center=None, azimuth=90.0, width=None, view=False, plan
     if plane:
         zc, zs = (b[4] + b[5]) / 2, (b[5] - b[4]) or 1.0
         pl = pv.Plane(center=(c[0], c[1], zc), direction=(*sec["normal"], 0), i_size=zs, j_size=diag)
-        plotter.add_mesh(pl, color=resolve("scene")["section_color"], opacity=0.15, name="section", pickable=False,
-                         reset_camera=False)
+        if "section" in plotter.actors:
+            plotter.actors["section"].mapper.dataset.copy_from(pl)
+        else:
+            plotter.add_mesh(pl, color=resolve("scene")["section_color"], opacity=0.15, name="section",
+                             pickable=False, reset_camera=False)
     if widget:
         def moved(normal, origin):
             az = np.degrees(np.arctan2(-normal[1], normal[0])) if np.hypot(*normal[:2]) > 1e-6 else azimuth
@@ -960,29 +964,25 @@ def inset(plotter, viewport=(0.005, 0.005, 0.2, 0.3)):
 
 
 def clip_layers(plotter):
-    """Cut the layers of a scene to its section: the cells that reach into the slab; all without a section."""
+    """Cut the layers of a scene to its section with two clipping planes on their mappers; none without a section.
+
+    The meshes are not rebuilt, so moving the section costs a render only.
+    """
+    from vtkmodules.vtkCommonDataModel import vtkPlane
+
     st = plotter._pituplots
     sec = st.get("section")
     for v in st["layers"].values():
-        full = v.get("mesh")
-        if full is None:
-            continue
+        m = v["actor"].mapper
+        m.RemoveAllClippingPlanes()
         if not sec:
-            v["actor"].mapper.SetInputData(full)
             continue
-        n, w = np.array([*sec["normal"], 0.0]), sec["width"]
-        c, lines = None, False
-        if hasattr(full, "faces"):
-            lines = full.n_lines > 0 and full.n_lines == full.n_cells
-            c = full.lines if lines else full.faces
-            c = c.reshape(-1, c[0] + 1) if c.size and c.size % (c[0] + 1) == 0 else None
-            c = c if c is not None and (c[:, 0] == c.shape[1] - 1).all() else None
-        if c is None:
-            o = np.array([*sec["center"], 0.0])
-            v["actor"].mapper.SetInputData(full.clip(normal=n, origin=o + w * n).clip(normal=-n, origin=o - w * n))
-            continue
-        d = ((full.points[:, :2] - sec["center"]) @ sec["normal"])[c[:, 1:]]
-        v["actor"].mapper.SetInputData(subset(full, (d.min(1) <= w) & (d.max(1) >= -w), 1, lines))
+        n, o = np.array([*sec["normal"], 0.0]), np.array([*sec["center"], 0.0])
+        for s in (1, -1):
+            pl = vtkPlane()
+            pl.SetNormal(*(-s * n))
+            pl.SetOrigin(*(o + s * sec["width"] * n))
+            m.AddClippingPlane(pl)
 
 
 def step_section(plotter, steps=1, step=None, face=True):
@@ -1065,9 +1065,12 @@ def view_section(plotter):
 
 
 def full_bounds(plotter):
-    """Bounds of all events of a scene, filtered or not."""
-    pts = np.vstack([e["points"] for e in plotter._pituplots["catalogs"]])
-    return [v for lo, hi in zip(pts.min(0), pts.max(0)) for v in (lo, hi)]
+    """Bounds of all events of a scene, filtered or not; kept until a catalog is added."""
+    st = plotter._pituplots
+    if "bounds" not in st:
+        pts = np.vstack([e["points"] for e in st["catalogs"]])
+        st["bounds"] = [float(v) for lo, hi in zip(pts.min(0), pts.max(0)) for v in (lo, hi)]
+    return list(st["bounds"])
 
 
 def window(times, end, length=None, start=None):
