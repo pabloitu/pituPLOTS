@@ -1,5 +1,5 @@
 # Posters: readable from 2 m on A0. Size, not weight, for emphasis.
-extends: report
+extends: sizes
 rc:
   figure.figsize: [16, 12]
   savefig.dpi: 200

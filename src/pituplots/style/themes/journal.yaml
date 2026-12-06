@@ -1,0 +1,22 @@
+# Journals: full frame, inward ticks on all four sides with minor ticks, no grid, frameless legends, (a) panel labels;
+# okabe palette, cividis colormap.
+extends: paper
+palette: okabe
+cmap: cividis
+rc:
+  figure.facecolor: none
+  savefig.facecolor: none
+  xtick.direction: in
+  ytick.direction: in
+  xtick.top: true
+  ytick.right: true
+  xtick.minor.visible: true
+  ytick.minor.visible: true
+  xtick.minor.size: 1.2
+  ytick.minor.size: 1.2
+  axes.grid: false
+  legend.frameon: false
+style:
+  catalog: {marker_style: halo}
+  darkgrid: {use: false}
+  panel_label: {fmt: "({})", fontsize: 8}

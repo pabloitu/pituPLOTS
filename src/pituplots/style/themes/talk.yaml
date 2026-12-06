@@ -1,0 +1,33 @@
+# Talks on a light background: 11 pt (titles 12), thick lines, no top or right spines, no grid; vivid palette, viridis.
+palette: vivid
+cmap: viridis
+rc:
+  figure.figsize: [10, 5.6]
+  savefig.dpi: 200
+  figure.facecolor: none
+  savefig.facecolor: none
+  axes.facecolor: "#FCFCFA"
+  font.size: 11
+  axes.titlesize: 12
+  axes.labelsize: 11
+  xtick.labelsize: 10
+  ytick.labelsize: 10
+  legend.fontsize: 10
+  legend.title_fontsize: 11
+  lines.linewidth: 2.2
+  axes.linewidth: 1.0
+  xtick.major.width: 1.0
+  ytick.major.width: 1.0
+  axes.spines.top: false
+  axes.spines.right: false
+  axes.grid: false
+  legend.frameon: false
+style:
+  panel_label: {fontsize: large}
+  catalog: {marker_style: halo}
+  gridlines: {fontsize: 9}
+  darkgrid: {use: false}
+  curves: {lw: 2.2}
+  fmd: {lw: 2.2, fit_lw: 2.0}
+  uhs: {lw: 2.2}
+  residuals: {lw: 2.2}

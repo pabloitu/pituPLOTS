@@ -255,7 +255,7 @@ def test_darkgrid_and_layering_through_a_theme():
 
 def test_darkgrid_family_from_a_yaml_theme(tmp_path):
     p = tmp_path / "t.yaml"
-    p.write_text("extends: report\nstyle:\n  darkgrid: {facecolor: '#EAEAF2'}\n")
+    p.write_text("extends: paper\nstyle:\n  darkgrid: {facecolor: '#EAEAF2'}\n")
     with theme(p):
         ax = plot_fmd(gr(100))
     assert matplotlib.colors.to_hex(ax.get_facecolor()) == "#eaeaf2"

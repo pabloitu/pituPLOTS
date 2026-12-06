@@ -1,0 +1,20 @@
+# Graph paper: white panels, a full grey frame, a major and minor grid and ticks pointing in.
+extends: sizes
+rc:
+  figure.facecolor: none
+  savefig.facecolor: none
+  axes.facecolor: white
+  axes.edgecolor: "#5A6470"
+  axes.grid: true
+  axes.grid.which: both
+  axes.axisbelow: true
+  grid.color: "#D7DCE2"
+  grid.linewidth: 0.5
+  xtick.minor.visible: true
+  ytick.minor.visible: true
+  xtick.direction: in
+  ytick.direction: in
+style:
+  panel_label: {fontsize: large}
+  catalog: {marker_style: halo}
+  darkgrid: {use: false}

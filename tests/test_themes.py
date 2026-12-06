@@ -203,6 +203,8 @@ def test_size_gives_the_emphasis(name):
 @pytest.mark.parametrize("name", NAMES)
 def test_no_weight_emphasis(name):
     rc = {**RC, **THEMES[name]["rc"]}
+    if name == "report":
+        assert rc.pop("axes.titleweight") == "bold"
     assert {v for k, v in rc.items() if k.endswith("weight")} == {"normal"}
 
 
@@ -281,7 +283,7 @@ def test_user_yaml_keys_are_undone_by_the_next_theme(tmp_path):
     before = matplotlib.rcParams["lines.linewidth"]
     use_theme(p)
     assert matplotlib.rcParams["lines.linewidth"] == 4
-    use_theme("report")
+    use_theme("paper")
     assert matplotlib.rcParams["lines.linewidth"] == before and not matplotlib.rcParams["axes.grid"]
 
 
@@ -308,7 +310,7 @@ def test_user_yaml_missing():
 def test_packaged_themes_ship_with_the_package():
     import pituplots.style.themes as t
 
-    assert {p.stem for p in t.HERE.glob("*.yaml")} == {"base", *NAMES}
+    assert {p.stem for p in t.HERE.glob("*.yaml")} == {"base", "sizes", *NAMES}
 
 
 def test_house_and_size():

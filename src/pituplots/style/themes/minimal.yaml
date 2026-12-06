@@ -1,5 +1,5 @@
 # White, open and quiet: open spines, frameless legends, a faint grid on statistics.
-extends: report
+extends: sizes
 rc:
   axes.spines.right: false
   axes.spines.top: false
