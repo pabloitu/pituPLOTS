@@ -1,5 +1,6 @@
 import warnings
 from functools import lru_cache
+from itertools import count
 from pathlib import Path
 
 import numpy as np
@@ -20,6 +21,7 @@ ARGS = {"color_by": "depth", "size_by": "mag", "true_size": False, "z_exag": 1.0
 
 
 WIDTHS = (0.01, 0.025, 0.05, 0.1)
+VER = count()
 
 def radius(mag, stress_drop=3e6):
     """Source radius in metres of a circular crack, ``(7 M0 / 16 dsigma)^(1/3)``.
@@ -359,7 +361,7 @@ def plot_catalog_3d(data, plotter=None, color_by="depth", size_by="mag", true_si
     state.pop("bounds", None)
     state["catalogs"].append({"catalog": cat, "index": idx, "parts": parts, "points": pts, "radius": pc["radius"],
                               "px": px, "shown": np.ones(len(idx), bool), "rgba": np.asarray(rgba, np.uint8),
-                              "bar": title if scalars is not None and colorbar else None, "visible": True,
+                              "bar": title if scalars is not None and colorbar else None, "visible": True, "ver": next(VER),
                               "name": name or f"catalog {len(state['catalogs'])}",
                               "color": mpl.colors.to_hex(st["color"]) if color_by is None else None})
 
@@ -547,7 +549,7 @@ class Picker:
 
         self.p, self.id, self.path, self.tol, self.events = plotter, id, path, tol, events
         self.hover = HOVER + [k for k in hover or [] if k not in HOVER]
-        self.flags, self.selected, self.down, self.last, self.line = [], None, None, None, None
+        self.flags, self.selected, self.down, self.last, self.line, self.cache = [], None, None, None, None, None
         st = resolve("picking")
         self.st = st
         self.label = plotter.add_text("", position=(0, 0), font_size=st["font_size"], color=st["text_color"])
@@ -586,24 +588,31 @@ class Picker:
         cam = self.p.camera
         w, h = self.p.window_size
         m = pv.array_from_vtkmatrix(cam.GetCompositeProjectionTransformMatrix(w / h, -1, 1))
+        key = (m.tobytes(), w, h, self.tol, tuple((e["ver"], e["visible"]) for e in self.catalogs))
+        if self.cache is None or self.cache[0] != key:
+            proj = []
+            for e in self.catalogs:
+                j = np.flatnonzero(e["shown"]) if e["visible"] else np.zeros(0, int)
+                pts = e["points"][j]
+                q = np.c_[pts, np.ones(len(pts))] @ m.T
+                ndc = q[:, :3] / q[:, 3:]
+                if cam.GetParallelProjection():
+                    ppu = h / (2 * cam.GetParallelScale())
+                else:
+                    dist = (pts - cam.GetPosition()) @ np.asarray(cam.GetDirectionOfProjection())
+                    ppu = h / (2 * np.maximum(dist, 1e-12) * np.tan(np.radians(cam.GetViewAngle()) / 2))
+                r = np.maximum(e["px"][j] / 2 if e["px"] is not None else e["radius"][j] * ppu, self.tol)
+                ok = (q[:, 3] > 0) & (np.abs(ndc[:, 2]) <= 1)
+                proj.append(((ndc[ok, 0] + 1) / 2 * w, (ndc[ok, 1] + 1) / 2 * h, ndc[ok, 2], r[ok], j[ok]))
+            self.cache = (key, proj)
         best = None
-        for i, e in enumerate(self.catalogs):
-            if not e.get("visible", True):
-                continue
-            q = np.c_[e["points"], np.ones(len(e["points"]))] @ m.T
-            ndc = q[:, :3] / q[:, 3:]
-            if cam.GetParallelProjection():
-                ppu = h / (2 * cam.GetParallelScale())
-            else:
-                dist = (e["points"] - cam.GetPosition()) @ np.asarray(cam.GetDirectionOfProjection())
-                ppu = h / (2 * np.maximum(dist, 1e-12) * np.tan(np.radians(cam.GetViewAngle()) / 2))
-            d = np.hypot((ndc[:, 0] + 1) / 2 * w - x, (ndc[:, 1] + 1) / 2 * h - y)
-            r = e["px"] / 2 if e["px"] is not None else e["radius"] * ppu
-            hit = np.flatnonzero((d <= np.maximum(r, self.tol)) & (q[:, 3] > 0) & (np.abs(ndc[:, 2]) <= 1) & e["shown"])
+        for i, (sx, sy, sz, r, j) in enumerate(self.cache[1]):
+            hit = np.flatnonzero((np.abs(sx - x) <= r) & (np.abs(sy - y) <= r))
+            hit = hit[np.hypot(sx[hit] - x, sy[hit] - y) <= r[hit]]
             if hit.size:
-                j = hit[np.argmin(ndc[hit, 2])]
-                if best is None or ndc[j, 2] < best[0]:
-                    best = (ndc[j, 2], i, int(e["index"][j]))
+                k = hit[np.argmin(sz[hit])]
+                if best is None or sz[k] < best[0]:
+                    best = (sz[k], i, int(self.catalogs[i]["index"][j[k]]))
         return None if best is None else best[1:]
 
     def fields(self, hit, keys=None):
@@ -817,7 +826,7 @@ def show_events(plotter, where=None, catalog=0, alpha=None):
             m.SetColorMode(g["mode"])
             g["actor"].prop.opacity = g["opacity"]
         m.SetInputData(sub)
-    e["shown"] = keep
+    e["shown"], e["ver"] = keep, next(VER)
     return int(keep.sum())
 
 
@@ -861,7 +870,11 @@ def add_catalogs(plotter, entries, base=None, **kw):
         Each with ``path``, an optional ``name`` (default the file name)
         and the reader keys of ``read_catalog`` (``columns``, ``time``,
         ``z``, ...); the rest pass to ``plot_catalog_3d``, with one
-        ``color`` (``color_by`` None) unless ``color_by`` is given.
+        ``color`` (``color_by`` None) unless ``color_by`` is given. Two more
+        keys: ``join``, ``{path, key, columns}``, takes columns from another
+        table with one row per value of the column ``key`` (``columns`` maps
+        catalog names to its names, default ``{mag: mag}``), and
+        ``min_mag`` drops smaller events, and those without magnitude.
     base : str or Path, optional
         Folder of relative paths.
     **kw
@@ -872,17 +885,40 @@ def add_catalogs(plotter, entries, base=None, **kw):
     list of str
         The names.
     """
+    import pandas as pd
+
     from pituplots.io.catalogs import KEYS, read_catalog
+
+    def at(f):
+        f = Path(f)
+        return f if f.is_absolute() or base is None else Path(base) / f
 
     out = []
     for d in entries or []:
         d = dict(d)
-        f = Path(d.pop("path"))
-        f = f if f.is_absolute() or base is None else Path(base) / f
+        f = at(d.pop("path"))
         rd = {k: d.pop(k) for k in list(d) if k in KEYS}
+        jn, lo = d.pop("join", None), d.pop("min_mag", None)
         d.setdefault("name", f.name.split(".")[0])
         d.setdefault("color_by", None)
-        plot_catalog_3d(read_catalog(f, config=rd), plotter=plotter, colorbar=False, **{**kw, **d})
+        c = read_catalog(f, config=rd)
+        if jn:
+            key, cols = jn["key"], jn.get("columns", {"mag": "mag"})
+            t = pd.read_csv(at(jn["path"]), usecols=[key, *cols.values()]).drop_duplicates(key).set_index(key)
+            ix = t.index.get_indexer(c.extra[key])
+            for k, col in cols.items():
+                v = np.where(ix >= 0, t[col].to_numpy()[ix], np.nan)
+                if k == "mag":
+                    c.mag = v.astype(float)
+                else:
+                    c.extra[k] = v
+            warnings.warn(f"{d['name']}: {(ix >= 0).sum()} of {len(c)} events found in {Path(jn['path']).name}",
+                          PituplotsWarning, stacklevel=2)
+        if lo is not None:
+            if c.mag is None:
+                raise ValueError(f"{d['name']}: min_mag needs magnitudes")
+            c = c[c.mag >= lo]
+        plot_catalog_3d(c, plotter=plotter, colorbar=False, **{**kw, **d})
         out.append(d["name"])
     return out
 

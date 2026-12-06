@@ -124,8 +124,12 @@ def build_app(cat, config=None, name="pituplots", title=None, label="catalog"):
     add_catalogs(p, load_config(config).get("catalogs"), base, pick=False)
     add_layers(p, load_config(config).get("layers") or [], base)
     cs = p._pituplots["catalogs"]
-    others = [(e["catalog"].time.astype("datetime64[ms]").astype("int64") / 86400e3 if e["catalog"].time is not None
-               else None) for e in cs[1:]]
+    xs = [(len(c), c.mag, None if c.time is None else c.time.astype("datetime64[ms]").astype("int64") / 86400e3)
+          for c in (e["catalog"] for e in cs[1:])]
+    mags = np.concatenate([mag, *[m for _, m, _ in xs if m is not None]])
+    if np.isfinite(mags).any():
+        lim[:] = [float(np.floor(np.nanmin(mags) * 10) / 10), float(np.ceil(np.nanmax(mags) * 10) / 10)]
+        s.update({"mag_lim": list(lim), "mag_range": list(lim), "has_mag": True})
     s.update({"cats": [{"name": e["name"], "color": e["color"] or "", "n": len(e["catalog"])} for e in cs],
               **{f"cv{i}": True for i in range(len(cs))},
               **{f"co{i}": e["parts"][0]["opacity"] for i, e in enumerate(cs) if i}})
@@ -176,7 +180,7 @@ def build_app(cat, config=None, name="pituplots", title=None, label="catalog"):
 
     def where(time=True):
         keep = np.ones(n, bool)
-        if s.has_mag and list(s.mag_range) != lim:
+        if cat.mag is not None and list(s.mag_range) != lim:
             keep &= (mag >= s.mag_range[0] - 1e-9) & (mag <= s.mag_range[1] + 1e-9)
         if s.cat_col and len(s.cat_keep) != len(s.cat_values):
             keep &= np.isin(np.asarray(cat.extra[s.cat_col]).astype(str), s.cat_keep)
@@ -287,10 +291,15 @@ def build_app(cat, config=None, name="pituplots", title=None, label="catalog"):
             lo = max(span[0], tl[0])
             alpha = np.nan_to_num(np.clip(0.1 + 0.9 * (days - lo) / max(span[1] - lo, 1e-9), 0.1, 1))
         k = show_events(p, keep, alpha=alpha)
-        if down.get("span", 0) != span:
-            down["span"] = span
-            for i, d in enumerate(others, 1):
-                show_events(p, None if span is None or d is None else (d > span[0]) & (d <= span[1]), i)
+        if down.get("xk") != (tuple(s.mag_range), span):
+            down["xk"] = (tuple(s.mag_range), span)
+            for i, (k, mg, d) in enumerate(xs, 1):
+                w = np.ones(k, bool)
+                if mg is not None and list(s.mag_range) != lim:
+                    w &= (mg >= s.mag_range[0] - 1e-9) & (mg <= s.mag_range[1] + 1e-9)
+                if span is not None and d is not None:
+                    w &= (d > span[0]) & (d <= span[1])
+                show_events(p, w, i)
         s.shown = f"{k} of {n} events"
         s.t_label = "" if span is None else f"{date(max(span[0], tl[0]))} to {date(span[1])}"
         s.hist = histogram(span)
@@ -384,6 +393,8 @@ def build_app(cat, config=None, name="pituplots", title=None, label="catalog"):
 
     # picking
     def move(pos):
+        if "pos" in down:
+            return
         hit = pk.at(pos["x"], pos["y"])
         pk.last = hit
         s.hover = "" if hit is None else pk.text(hit, pk.hover)
@@ -590,7 +601,7 @@ def build_app(cat, config=None, name="pituplots", title=None, label="catalog"):
             with html.Div(classes="d-flex flex-column", style="flex: 1 1 0; min-width: 0"):
                 with html.Div(style="position: relative; flex: 1 1 0; min-height: 0"):
                     rv = vtkw.VtkRemoteView(
-                        p.ren_win, interactive_ratio=1,
+                        p.ren_win, interactive_ratio=2,
                         interactor_events=("events", ["MouseMove", "LeftButtonPress", "LeftButtonRelease",
                                                       "KeyPress"]),
                         MouseMove=(move, "[$event.position]"), LeftButtonPress=(press, "[$event.position]"),

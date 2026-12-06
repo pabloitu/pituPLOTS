@@ -102,7 +102,8 @@ in one colour, to compare where they overlap:
 scene: {color_by: null, color: "#0072B2"}
 catalogs:
   - {path: relocated.csv, name: nll, color: "#E69F00", opacity: 0.5}
-  - {path: other.csv, columns: {depth: Dep, mag: Ml}, z: elevation, color: "#009E73", opacity: 0.3}
+  - {path: other.csv, columns: {depth: Dep, mag: Ml}, z: elevation, min_mag: 2.5, color: "#009E73", opacity: 0.3}
+  - {path: events.csv, join: {path: mags.csv, key: event_id}, color: "#CC79A7"}  # magnitudes from another table
 ```
 
 `add_catalogs(p, load_config("mine.yaml")["catalogs"], base=".")` draws them

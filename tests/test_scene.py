@@ -483,3 +483,20 @@ def test_several_catalogs(tmp_path):
     assert pk.at(*np.array(p.window_size) / 2)[0] == 1
     with pytest.raises(ValueError, match="no catalog"):
         set_catalog(p, "nope", opacity=1)
+    pd.DataFrame({"Lon": [-70, -70.5, -69.5], "Lat": [-23, -23, -23], "Dep": [-30, -50, -80], "eid": [1, 2, 3]}).to_csv(
+        tmp_path / "loc.csv", index=False)
+    pd.DataFrame({"eid": [3, 1, 9], "mag": [4.0, 2.0, 5.0], "mt": ["w", "l", "l"]}).to_csv(tmp_path / "m.csv",
+                                                                                           index=False)
+    cols = {"lon": "Lon", "lat": "Lat", "depth": "Dep"}
+    with pytest.warns(PituplotsWarning, match="2 of 3 events found in m.csv"):
+        add_catalogs(p, [{"path": "loc.csv", "columns": cols, "z": "elevation", "name": "nll",
+                          "join": {"path": "m.csv", "key": "eid", "columns": {"mag": "mag", "type": "mt"}}}],
+                     base=tmp_path)
+    c = cs[2]["catalog"]
+    assert np.allclose(c.mag, [2, np.nan, 4], equal_nan=True) and list(c.extra["type"][[0, 2]]) == ["l", "w"]
+    with pytest.warns(PituplotsWarning):
+        add_catalogs(p, [{"path": "loc.csv", "columns": cols, "z": "elevation", "name": "cut", "min_mag": 3,
+                          "join": {"path": "m.csv", "key": "eid"}}], base=tmp_path)
+    assert len(cs[3]["catalog"]) == 1
+    with pytest.raises(ValueError, match="min_mag needs"):
+        add_catalogs(p, [{"path": "loc.csv", "columns": cols, "min_mag": 3}], base=tmp_path)

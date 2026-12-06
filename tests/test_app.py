@@ -329,6 +329,7 @@ def test_several_catalogs(tmp_path):
     c = mine()
     r = np.random.default_rng(5)
     d = pd.DataFrame({"x": r.normal(500, 300, 30), "y": r.normal(800, 300, 30), "z": -r.normal(2.2, 0.2, 30),
+                      "mag": r.uniform(0.5, 4.5, 30),
                       "time": np.datetime64("2016-01-01") + r.integers(0, 900, 30).astype("timedelta64[D]")})
     d.to_csv(tmp_path / "nll.csv", index=False)
     cfg = {"crs": "local", "catalogs": [{"path": str(tmp_path / "nll.csv"), "crs": "local", "color": "#009E73"}],
@@ -354,4 +355,8 @@ def test_several_catalogs(tmp_path):
     s.sec_on = True
     ctrl.cut()
     assert not (cs[1]["shown"] & ~w).any()
+    s.t_mode, s.mag_range = "all", [2.0, s.mag_lim[1]]
+    ctrl.apply()
+    m = cs[1]["catalog"].mag
+    assert s.mag_lim[1] >= 4 and not (cs[1]["shown"] & ~(m >= 2)).any() and not (cs[0]["shown"] & ~(c.mag >= 2)).any()
     assert cs[1]["parts"][0]["actor"].prop.opacity == pytest.approx(0.3)
