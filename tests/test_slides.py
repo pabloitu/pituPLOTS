@@ -12,7 +12,7 @@ def test_new_writes_deck(tmp_path):
     for f in ("pres.tex", "beamerthemepitu.sty", "NOTES.md"):
         assert (d / f).is_file()
     assert (d / "figures").is_dir() and (d / "figs").is_dir()
-    tex = (d / "pres.tex").read_text()
+    tex = (d / "pres.tex").read_text(encoding="utf-8")
     assert r"\usetheme[palette=harbor]{pitu}" in tex
     assert r"\title{VEGA}" in tex and r"\author{P. I.}" in tex
     assert "@" not in tex.replace("@{", "")
@@ -23,14 +23,14 @@ def test_new_keeps_existing(tmp_path):
     d = slides.new(tmp_path)
     (d / "pres.tex").write_text("mine")
     slides.new(tmp_path, palette="earth")
-    assert (d / "pres.tex").read_text() == "mine"
+    assert (d / "pres.tex").read_text(encoding="utf-8") == "mine"
     slides.new(tmp_path, palette="earth", overwrite=True)
-    assert "palette=earth" in (d / "pres.tex").read_text()
+    assert "palette=earth" in (d / "pres.tex").read_text(encoding="utf-8")
 
 
 def test_demo_palette(tmp_path):
     d = slides.new(tmp_path, palette="okabe", demo=True)
-    assert r"\providecommand{\pal}{okabe}" in (d / "demo.tex").read_text()
+    assert r"\providecommand{\pal}{okabe}" in (d / "demo.tex").read_text(encoding="utf-8")
     assert (d / "figs" / "demo_figs.py").is_file()
 
 
@@ -40,7 +40,7 @@ def test_bad_palette(tmp_path):
 
 
 def test_theme_defines_every_palette():
-    sty = (slides.TEMPLATES / slides.THEME).read_text()
+    sty = (slides.TEMPLATES / slides.THEME).read_text(encoding="utf-8")
     found = set(re.findall(r"\\def\\pitu@(\w+)\{\\pitu@def", sty))
     assert found == set(slides.PALETTES)
 
@@ -48,12 +48,12 @@ def test_theme_defines_every_palette():
 def test_update_theme(tmp_path):
     (tmp_path / slides.THEME).write_text("old")
     slides.update_theme(tmp_path)
-    assert (tmp_path / slides.THEME).read_text() == (slides.TEMPLATES / slides.THEME).read_text()
+    assert (tmp_path / slides.THEME).read_text(encoding="utf-8") == (slides.TEMPLATES / slides.THEME).read_text(encoding="utf-8")
 
 
 def test_cli(tmp_path, capsys):
     slides.main(["new", str(tmp_path / "t"), "--palette", "vivid", "--demo"])
-    assert "palette=vivid" in (tmp_path / "t" / "pres.tex").read_text()
+    assert "palette=vivid" in (tmp_path / "t" / "pres.tex").read_text(encoding="utf-8")
     assert str(tmp_path / "t") in capsys.readouterr().out
 
 

@@ -37,17 +37,17 @@ def new(folder, palette="cambridge", title="", author="", demo=False, overwrite=
     d = Path(folder)
     (d / "figures").mkdir(parents=True, exist_ok=True)
     (d / "figs").mkdir(exist_ok=True)
-    files = {THEME: (TEMPLATES / THEME).read_text(), "NOTES.md": (TEMPLATES / "NOTES.md").read_text(),
-             "pres.tex": (TEMPLATES / "pres.tex").read_text().replace("@PALETTE@", palette)
+    files = {THEME: (TEMPLATES / THEME).read_text(encoding="utf-8"), "NOTES.md": (TEMPLATES / "NOTES.md").read_text(encoding="utf-8"),
+             "pres.tex": (TEMPLATES / "pres.tex").read_text(encoding="utf-8").replace("@PALETTE@", palette)
              .replace("@TITLE@", title).replace("@AUTHOR@", author)}
     if demo:
-        files["demo.tex"] = (TEMPLATES / "demo.tex").read_text().replace(
+        files["demo.tex"] = (TEMPLATES / "demo.tex").read_text(encoding="utf-8").replace(
             r"\providecommand{\pal}{cambridge}", rf"\providecommand{{\pal}}{{{palette}}}")
-        files["figs/demo_figs.py"] = (TEMPLATES / "figs" / "demo_figs.py.tmpl").read_text()
+        files["figs/demo_figs.py"] = (TEMPLATES / "figs" / "demo_figs.py.tmpl").read_text(encoding="utf-8")
     for k, v in files.items():
         p = d / k
         if overwrite or not p.exists():
-            p.write_text(v)
+            p.write_text(v, encoding="utf-8")
     return d
 
 
