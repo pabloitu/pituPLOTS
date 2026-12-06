@@ -95,6 +95,21 @@ p.show()
 pituplots-3d events.xlsx --config mine.yaml
 ```
 
+More catalogs go in a `catalogs` list, each read with its own columns and drawn
+in one colour, to compare where they overlap:
+
+```yaml
+scene: {color_by: null, color: "#0072B2"}
+catalogs:
+  - {path: relocated.csv, name: nll, color: "#E69F00", opacity: 0.5}
+  - {path: other.csv, columns: {depth: Dep, mag: Ml}, z: elevation, color: "#009E73", opacity: 0.3}
+```
+
+`add_catalogs(p, load_config("mine.yaml")["catalogs"], base=".")` draws them
+from scripts and `set_catalog(p, "nll", opacity=0.2, visible=False)` changes
+one without drawing it again. The app has a checkbox and an opacity slider per
+catalog; sections and the time window cut them all.
+
 In the window: hover for a label, click for all fields, space to flag, `x` to
 write `flags.csv`. The app has the same, with buttons, plus filters
 (magnitude, a category column, flagged only, id search) and a time bar (range,

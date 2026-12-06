@@ -320,3 +320,38 @@ def test_draw_section_and_widths():
     pos = s.sec_pos
     ctrl.key("PageDown")
     assert s.sec_pos == pytest.approx(pos + 2 * s.sec_width) or s.sec_pos == s.sec_lim
+
+
+@app
+def test_several_catalogs(tmp_path):
+    from pituplots.app import build_app
+
+    c = mine()
+    r = np.random.default_rng(5)
+    d = pd.DataFrame({"x": r.normal(500, 300, 30), "y": r.normal(800, 300, 30), "z": -r.normal(2.2, 0.2, 30),
+                      "time": np.datetime64("2016-01-01") + r.integers(0, 900, 30).astype("timedelta64[D]")})
+    d.to_csv(tmp_path / "nll.csv", index=False)
+    cfg = {"crs": "local", "catalogs": [{"path": str(tmp_path / "nll.csv"), "crs": "local", "color": "#009E73"}],
+           "scene": {"color_by": None, "color": "#0072B2"}}
+    srv = build_app(c, config=cfg, name=next(names), label="main")
+    s, ctrl, p = srv.state, srv.controller, srv.plotter
+    ctrl.view_update = lambda: None
+    cs = p._pituplots["catalogs"]
+    assert [x["name"] for x in s.cats] == ["main", "nll"] and s.color_by == "none" and s.cv1
+    assert s.cats[0]["color"] == "#0072b2" and s.cats[1]["n"] == 30
+    s.co1, s.cv0 = 0.3, False
+    ctrl.catalogs()
+    assert cs[1]["parts"][0]["actor"].prop.opacity == pytest.approx(0.3)
+    assert not any(g["actor"].GetVisibility() for g in cs[0]["parts"])
+    s.color_by = "mag"
+    ctrl.draw()
+    assert cs[0]["name"] == "main" and not cs[0]["parts"][0]["actor"].GetVisibility() and s.cats[0]["color"] == ""
+    s.t_mode, s.t_range = "range", [float(np.datetime64("2016-06-01", "D").astype(int)), s.t_lim[1]]
+    ctrl.apply()
+    t = cs[1]["catalog"].time.astype("datetime64[ms]").astype("int64") / 86400e3
+    w = (t > s.t_range[0]) & (t <= s.t_range[1])
+    assert np.array_equal(cs[1]["shown"], w) and 0 < w.sum() < 30
+    s.sec_on = True
+    ctrl.cut()
+    assert not (cs[1]["shown"] & ~w).any()
+    assert cs[1]["parts"][0]["actor"].prop.opacity == pytest.approx(0.3)

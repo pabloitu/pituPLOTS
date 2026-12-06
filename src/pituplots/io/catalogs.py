@@ -18,7 +18,8 @@ SPLIT = (("year", "yr", "y"), ("month", "mon", "mo"), ("day", "d"), ("hour", "hr
 FORMATS = ("iso", "epoch", "excel", "decimal_year")
 EXCEL = (".xlsx", ".xlsm", ".xls")
 ROLES = {"x": "lon", "y": "lat", "z": "depth"}
-KEYS = ("columns", "time", "crs", "z", "z_unit", "sheet", "sep", "preset", "time_unit", "trim", "scene", "layers")
+KEYS = ("columns", "time", "crs", "z", "z_unit", "sheet", "sep", "preset", "time_unit", "trim", "scene", "layers",
+        "catalogs")
 
 
 def parse_time(s, unit="ms"):
@@ -96,7 +97,7 @@ def load_config(config):
     dict
         Top-level keys among ``columns``, ``time``, ``crs``, ``z``,
         ``z_unit``, ``sheet``, ``sep``, ``preset``, ``time_unit``, ``trim``,
-        ``scene`` and ``layers``.
+        ``scene``, ``layers`` and ``catalogs``.
     """
     if config is None:
         return {}
@@ -232,10 +233,21 @@ def read_catalog(path, columns=None, time=None, sep=None, preset=None, time_unit
         need("openpyxl", "excel")
         df, numeric = pd.read_excel(path, sheet_name=sheet), False
     else:
-        first = pd.read_csv(path, sep=sep, engine="python", header=None, nrows=1, skipinitialspace=True)
+        if sep is None:
+            import csv
+
+            with open(path, encoding="utf-8", errors="replace") as f:
+                head = "".join(f.readline() for _ in range(5))
+            try:
+                sep = csv.Sniffer().sniff(head, delimiters=",;\t| ").delimiter
+            except csv.Error:
+                sep = ","
+            sep = r"\s+" if sep == " " else sep
+        eng = "python" if len(sep) > 1 and sep != r"\s+" else "c"
+        first = pd.read_csv(path, sep=sep, engine=eng, header=None, nrows=1, skipinitialspace=True)
         numeric = pd.to_numeric(first.iloc[0], errors="coerce").notna().all()
-        df = pd.read_csv(path, sep=sep, engine="python", header=None if numeric else "infer",
-                         skipinitialspace=True)
+        df = pd.read_csv(path, sep=sep, engine=eng, header=None if numeric else "infer", skipinitialspace=True,
+                         **({"low_memory": False} if eng == "c" else {}))
     if numeric and preset == "csep":
         df.columns = CSEP[:df.shape[1]]
     df.columns = [c.strip() if isinstance(c, str) else c for c in df.columns]

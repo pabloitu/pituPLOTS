@@ -450,3 +450,36 @@ def test_section_from_points_and_widths():
     remove_section(p)
     pk.widen(2)
     assert "section" not in p._pituplots
+
+
+@pv3d
+def test_several_catalogs(tmp_path):
+    from pituplots.scene import add_catalogs, set_catalog
+
+    r = np.random.default_rng(4)
+    n = 60
+    main = Catalog(r.uniform(-71, -69, n), r.uniform(-24, -22, n), r.uniform(10, 120, n), r.uniform(3, 5, n))
+    pd.DataFrame({"Lon": r.uniform(-71, -69, n), "Lat": r.uniform(-24, -22, n), "Dep": -r.uniform(10, 120, n),
+                  "Ml": r.uniform(1, 3, n), "Date": "2018-01-01", "Time": "10:00:00.5"}).to_csv(tmp_path / "rh.csv",
+                                                                                               index=False)
+    p = plot_catalog_3d(main, name="main")
+    out = add_catalogs(p, [{"path": "rh.csv", "columns": {"lon": "Lon", "lat": "Lat", "depth": "Dep", "mag": "Ml"},
+                            "z": "elevation", "color": "#E69F00", "opacity": 0.4}], base=tmp_path)
+    cs = p._pituplots["catalogs"]
+    assert out == ["rh"] and [e["name"] for e in cs] == ["main", "rh"] and cs[1]["color"] == "#e69f00"
+    assert cs[1]["catalog"].depth.min() > 0 and cs[1]["catalog"].time[0] == np.datetime64("2018-01-01T10:00:00.5")
+    assert all(g["actor"].prop.opacity == pytest.approx(0.4) for g in cs[1]["parts"])
+    set_catalog(p, "rh", opacity=0.7, visible=False)
+    assert all(g["opacity"] == 0.7 and not g["actor"].GetVisibility() for g in cs[1]["parts"])
+    add_section(p, center=(-70, -23), crs="EPSG:4326", azimuth=0, width=20)
+    assert all(g["actor"].prop.opacity == pytest.approx(0.7) for g in cs[1]["parts"])
+    assert 0 < cs[1]["shown"].sum() < n and 0 < cs[0]["shown"].sum() < n
+    p.render()
+    pk = p._pituplots["picker"]
+    pk.tol = 1e6
+    assert pk.at(*np.array(p.window_size) / 2)[0] == 0
+    set_catalog(p, 0, visible=False)
+    set_catalog(p, 1, visible=True)
+    assert pk.at(*np.array(p.window_size) / 2)[0] == 1
+    with pytest.raises(ValueError, match="no catalog"):
+        set_catalog(p, "nope", opacity=1)

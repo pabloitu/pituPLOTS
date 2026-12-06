@@ -1,5 +1,6 @@
 import warnings
 from functools import lru_cache
+from pathlib import Path
 
 import numpy as np
 
@@ -141,7 +142,7 @@ def to_scene(plotter, x, y, z, crs):
 
 def plot_catalog_3d(data, plotter=None, color_by="depth", size_by="mag", true_size=False, z_exag=1.0,
                     unit="auto", view="iso", projection=None, axes=True, colorbar=True, pick=True, config=None,
-                    off_screen=None, **kw):
+                    off_screen=None, name=None, **kw):
     """Events of a catalog in 3D, as shaded spheres in a PyVista scene.
 
     Parameters
@@ -188,6 +189,9 @@ def plot_catalog_3d(data, plotter=None, color_by="depth", size_by="mag", true_si
         ``set_look``).
     off_screen : bool, optional
         For a new plotter. Default PyVista's.
+    name : str, optional
+        Of the catalog in the scene, for ``set_catalog``. Default
+        ``"catalog <n>"``.
     **kw
         Style: ``color``, ``cmap``, ``clim``, ``colors``, ``palette``,
         ``nan_color``, ``size`` (pixels), ``classes``, ``point_size`` (one
@@ -311,8 +315,8 @@ def plot_catalog_3d(data, plotter=None, color_by="depth", size_by="mag", true_si
         for c in np.unique(cls):
             sel = np.flatnonzero(cls == c)
             q = pv.PolyData(pts[sel])
-            for name in pc.point_data.keys():
-                q[name] = pc[name][sel]
+            for col in pc.point_data.keys():
+                q[col] = pc[col][sel]
             a = p.add_mesh(q, style="points", point_size=float(px[sel[0]]), render_points_as_spheres=True, **look)
             parts.append({"actor": a, "mesh": a.mapper.dataset, "cells": None, "sel": sel})
     elif len(pts) <= st["max_glyphs"]:
@@ -355,7 +359,9 @@ def plot_catalog_3d(data, plotter=None, color_by="depth", size_by="mag", true_si
     state.pop("bounds", None)
     state["catalogs"].append({"catalog": cat, "index": idx, "parts": parts, "points": pts, "radius": pc["radius"],
                               "px": px, "shown": np.ones(len(idx), bool), "rgba": np.asarray(rgba, np.uint8),
-                              "bar": title if scalars is not None and colorbar else None})
+                              "bar": title if scalars is not None and colorbar else None, "visible": True,
+                              "name": name or f"catalog {len(state['catalogs'])}",
+                              "color": mpl.colors.to_hex(st["color"]) if color_by is None else None})
 
     # scene
     p.set_background(st["background"], top=st["background_top"])
@@ -582,6 +588,8 @@ class Picker:
         m = pv.array_from_vtkmatrix(cam.GetCompositeProjectionTransformMatrix(w / h, -1, 1))
         best = None
         for i, e in enumerate(self.catalogs):
+            if not e.get("visible", True):
+                continue
             q = np.c_[e["points"], np.ones(len(e["points"]))] @ m.T
             ndc = q[:, :3] / q[:, 3:]
             if cam.GetParallelProjection():
@@ -811,6 +819,72 @@ def show_events(plotter, where=None, catalog=0, alpha=None):
         m.SetInputData(sub)
     e["shown"] = keep
     return int(keep.sum())
+
+
+def set_catalog(plotter, catalog=0, opacity=None, visible=None):
+    """Change the opacity or visibility of a catalog of a scene, without drawing it again.
+
+    Parameters
+    ----------
+    plotter : pyvista.Plotter
+    catalog : int or str
+        Number in drawing order, or name.
+    opacity : float, optional
+    visible : bool, optional
+        Hidden catalogs are not picked.
+    """
+    cs = plotter._pituplots["catalogs"]
+    if isinstance(catalog, str):
+        names = [e["name"] for e in cs]
+        if catalog not in names:
+            raise ValueError(f"no catalog {catalog!r} in {names}")
+        catalog = names.index(catalog)
+    e = cs[catalog]
+    if visible is not None:
+        e["visible"] = bool(visible)
+    for g in e["parts"]:
+        if opacity is not None:
+            g["opacity"] = float(opacity)
+            if g["actor"].mapper.GetArrayName() != "rgba":
+                g["actor"].prop.opacity = g["opacity"]
+        g["actor"].SetVisibility(e["visible"])
+
+
+def add_catalogs(plotter, entries, base=None, **kw):
+    """Draw more catalogs in a scene, from the ``catalogs`` list of a config.
+
+    Parameters
+    ----------
+    plotter : pyvista.Plotter
+        A scene from ``plot_catalog_3d``.
+    entries : list of dict
+        Each with ``path``, an optional ``name`` (default the file name)
+        and the reader keys of ``read_catalog`` (``columns``, ``time``,
+        ``z``, ...); the rest pass to ``plot_catalog_3d``, with one
+        ``color`` (``color_by`` None) unless ``color_by`` is given.
+    base : str or Path, optional
+        Folder of relative paths.
+    **kw
+        For every ``plot_catalog_3d`` call, below the entry keys.
+
+    Returns
+    -------
+    list of str
+        The names.
+    """
+    from pituplots.io.catalogs import KEYS, read_catalog
+
+    out = []
+    for d in entries or []:
+        d = dict(d)
+        f = Path(d.pop("path"))
+        f = f if f.is_absolute() or base is None else Path(base) / f
+        rd = {k: d.pop(k) for k in list(d) if k in KEYS}
+        d.setdefault("name", f.name.split(".")[0])
+        d.setdefault("color_by", None)
+        plot_catalog_3d(read_catalog(f, config=rd), plotter=plotter, colorbar=False, **{**kw, **d})
+        out.append(d["name"])
+    return out
 
 
 def subset(full, keep, cells=None, lines=False):
