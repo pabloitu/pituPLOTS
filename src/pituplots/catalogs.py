@@ -132,7 +132,8 @@ def draw_events(ax, x, y, s, st, color_by=None, hollow=None, **kw):
     return None
 
 
-def plot_catalog(data, ax=None, color_by=None, cmap=None, sizer=None, mag_ticks=None, **kw):
+def plot_catalog(data, ax=None, color_by=None, cmap=None, sizer=None, mag_ticks=None, marker_style=None,
+                 highlight=None, **kw):
     """Scatter of a catalog on a map, sized by magnitude.
 
     Parameters
@@ -156,6 +157,14 @@ def plot_catalog(data, ax=None, color_by=None, cmap=None, sizer=None, mag_ticks=
         min_val=3, max_val=8)``, so several catalogs share a scale.
     mag_ticks : int or sequence, optional
         Size legend entries, or how many. Default 4.
+    marker_style : {"halo", "ring", "continuous", "highlight"}, optional
+        ``"halo"``: filled with a white edge. ``"ring"``: open circles in the
+        group colour. ``"continuous"``: a numeric ``color_by`` with a thin dark
+        edge and a colorbar. ``"highlight"``: the ``highlight`` group in colour
+        with a dark edge, the rest grey behind it. Default the ``catalog``
+        family's (none: the plain look; halo in the v0.3 themes).
+    highlight : str, optional
+        Category of ``color_by`` to bring forward; implies ``"highlight"``.
     **kw
         Style: ``color``, ``colors``, ``markers``, ``edgecolor``, ``alpha``,
         ``size``, ``max_size``, ``power``, ``min_val``, ``max_val``,
@@ -175,6 +184,18 @@ def plot_catalog(data, ax=None, color_by=None, cmap=None, sizer=None, mag_ticks=
     cat = as_catalog(data, geo=True)
     ax = get_ax(cat, ax, kw)
     st = resolve("catalog", **kw)
+    style = st.pop("marker_style", None)
+    style = style if marker_style is None else marker_style
+    style = "highlight" if highlight is not None else style
+    grey = st.pop("highlight_grey")
+    if style not in (None, "halo", "ring", "continuous", "highlight"):
+        raise ValueError(f"marker_style must be 'halo', 'ring', 'continuous' or 'highlight', not {style!r}")
+    if style == "highlight" and (highlight is None or color_by is None):
+        raise ValueError("marker_style='highlight' needs color_by and highlight=<group>")
+    if style == "halo":
+        st.update(edgecolor=kw.get("edgecolor", "white"), linewidths=kw.get("linewidths", 0.6))
+    elif style in ("continuous", "highlight"):
+        st.update(edgecolor=kw.get("edgecolor", "0.15"), linewidths=kw.get("linewidths", 0.4))
     legend, loc = st.pop("legend", True), st.pop("legend_loc")
     title = st.pop("legend_title", None)
     colorbar, clabel, ax_title = st.pop("colorbar", True), st.pop("clabel", None), st.pop("title", None)
@@ -191,10 +212,31 @@ def plot_catalog(data, ax=None, color_by=None, cmap=None, sizer=None, mag_ticks=
     order = np.arange(cat.lon.size) if mag is None else np.argsort(mag, kind="stable")
     x, kw_t = native(ax, cat.lon)
     v = None if color_by is None else by_name(cat, color_by)
+    num = v is not None and np.issubdtype(np.asarray(v).dtype, np.number)
+    if style == "continuous" and not num:
+        raise ValueError("marker_style='continuous' needs a numeric color_by")
     if cmap is not None:
         st["cmap"] = cmap
-    m = draw_events(ax, x[order], cat.lat[order], s[order], st,
-                    None if v is None else v[order], **kw_t)
+    hollow = np.ones(x.shape, bool) if style == "ring" else None
+    if style == "ring":
+        st.setdefault("linewidths", 1.0)
+    if style == "highlight":
+        v = np.asarray(v).astype(str)
+        if str(highlight) not in set(v):
+            raise ValueError(f"no group {highlight!r} in color_by")
+        on = v[order] == str(highlight)
+        c = st.get("colors")
+        hc = c.get(str(highlight)) if isinstance(c, dict) else palette(c, 1)[0] if isinstance(c, str) else st["color"]
+        back = {**st, "color": grey, "edgecolor": "none", "colors": None}
+        draw_events(ax, x[order][~on], cat.lat[order][~on], s[order][~on], back, **kw_t)
+        top = {**st, "color": hc, "colors": None, "zorder": st.get("zorder", ZORDER["catalogs"]) + 0.1}
+        draw_events(ax, x[order][on], cat.lat[order][on], s[order][on], top, **kw_t)
+        ax.scatter([], [], s=30, color=hc, edgecolors=st["edgecolor"], label=str(highlight))
+        ax.scatter([], [], s=30, color=grey, label="other")
+        m = None
+    else:
+        m = draw_events(ax, x[order], cat.lat[order], s[order], st,
+                        None if v is None else v[order], hollow=hollow, **kw_t)
 
     if legend and mag is not None and mag.size:
         ticks = mag_ticks if isinstance(mag_ticks, (list, tuple, np.ndarray)) else np.linspace(
@@ -203,7 +245,7 @@ def plot_catalog(data, ax=None, color_by=None, cmap=None, sizer=None, mag_ticks=
         add_size_legend(ax, ticks, sizer, loc=loc, **({"title": title} if title else {}))
     if m is not None and colorbar:
         add_colorbar(ax, m, label=clabel)
-    if v is not None and not np.issubdtype(np.asarray(v).dtype, np.number) and v.size:
+    if style == "highlight" or (v is not None and not num and v.size):
         ax.legend()
     if ax_title:
         ax.set_title(ax_title)
@@ -250,3 +292,44 @@ def highlight(data, ax, where=None, labels=None, sizer=None, **kw):
             ax.annotate(t, xy=(a, b), xytext=off, textcoords="offset points", color=st.get("edgecolor"),
                         zorder=ZORDER["labels"], **kw_a)
     return ax
+
+
+def magnitude_sizer(m0, size=6, growth=3.5):
+    """Marker areas that grow by a fixed factor per magnitude unit.
+
+    Parameters
+    ----------
+    m0 : float
+        Magnitude of the smallest marker.
+    size : float
+        Area at ``m0`` in points².
+    growth : float
+        Area factor per magnitude unit, 3.5 by default.
+
+    Returns
+    -------
+    callable
+        For the ``sizer`` of ``plot_catalog`` and ``add_magnitude_key``.
+    """
+    return lambda m: size * growth ** (np.clip(np.asarray(m, float), m0, None) - m0)
+
+
+def add_magnitude_key(ax, mags=(4, 5, 6, 7), sizer=None, size=6, growth=3.5, **kw):
+    """Magnitude key: one marker per magnitude, sized as on the plot.
+
+    Parameters
+    ----------
+    ax : Axes
+    mags : sequence of float
+    sizer : callable, optional
+        The sizer of the plot; default ``magnitude_sizer(min(mags), size,
+        growth)``.
+    size, growth : float
+    **kw
+        As in ``add_size_legend``.
+
+    Returns
+    -------
+    Legend
+    """
+    return add_size_legend(ax, mags, sizer or magnitude_sizer(min(mags), size, growth), **kw)
