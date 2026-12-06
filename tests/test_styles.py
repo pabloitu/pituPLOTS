@@ -16,7 +16,7 @@ from pituplots.style.themes import FONTS, load_theme
 
 HERE = Path(pituplots.__file__).parent / "style" / "fonts"
 
-NEW = ("journal", "report", "talk", "atlas", "mono", "darkgrid", "slate", "graphpaper", "hairline", "panel")
+NEW = ("journal", "memo", "talk", "atlas", "mono", "darkgrid", "slate", "graphpaper", "hairline", "panel")
 
 
 @pytest.mark.parametrize("font", list(FONTS))
@@ -66,7 +66,7 @@ def test_new_themes_are_transparent_unless_asked(name):
 
 
 def test_palette_reaches_families_and_cycle():
-    t = load_theme("report")
+    t = load_theme("memo")
     assert t["style"]["curves"]["colors"] == palette("harbor")
     assert t["rc"]["axes.prop_cycle"].by_key()["color"] == palette("harbor")
     assert t["rc"]["image.cmap"] == "pitu.tide"

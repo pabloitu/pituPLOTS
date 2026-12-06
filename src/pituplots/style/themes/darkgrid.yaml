@@ -1,5 +1,5 @@
 # Grey panels with a white grid and no spines or tick marks, on every axes.
-extends: sizes
+extends: report
 rc:
   figure.facecolor: none
   savefig.facecolor: none

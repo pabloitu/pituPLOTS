@@ -1,5 +1,5 @@
 # Atlas: a dark brown frame, a dotted sand grid, framed square legends and no panel fill; earth palette, loam colormap.
-extends: sizes
+extends: report
 palette: earth
 cmap: pitu.loam
 rc:

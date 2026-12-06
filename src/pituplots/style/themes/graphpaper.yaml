@@ -1,5 +1,5 @@
 # Graph paper: white panels, a full grey frame, a major and minor grid and ticks pointing in.
-extends: sizes
+extends: report
 rc:
   figure.facecolor: none
   savefig.facecolor: none

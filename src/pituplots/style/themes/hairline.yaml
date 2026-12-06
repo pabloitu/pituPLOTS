@@ -1,5 +1,5 @@
 # Hairline: white panels, a dotted y-grid only, the bottom spine alone and no y tick marks.
-extends: sizes
+extends: report
 rc:
   figure.facecolor: none
   savefig.facecolor: none

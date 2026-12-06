@@ -9,8 +9,8 @@ from pituplots.errors import PituplotsWarning
 from pituplots.style.defaults import THEME
 
 HERE = Path(__file__).parent / "themes"
-NAMES = ("paper", "slides", "report", "dark", "poster", "minimal", "house", "journal", "talk", "atlas", "mono",
-         "darkgrid", "slate", "graphpaper", "hairline", "panel")
+NAMES = ("paper", "slides", "report", "dark", "poster", "minimal", "house", "journal", "memo", "talk", "atlas",
+         "mono", "darkgrid", "slate", "graphpaper", "hairline", "panel")
 FONTS = {"lm_roman": ("DejaVu Serif", 3, "cm"), "lm_sans": ("DejaVu Sans", 3, "custom"),
          "source_sans": ("DejaVu Sans", 3, "custom"), "lato": ("DejaVu Sans", 42, "custom"),
          "carlito": ("DejaVu Sans", 42, "custom")}
@@ -45,7 +45,7 @@ def load_theme(name):
     if p.suffix in (".yaml", ".yml"):
         if not p.is_file():
             raise FileNotFoundError(p)
-    elif name in NAMES or name in ("base", "sizes"):
+    elif name in NAMES or name == "base":
         p = HERE / f"{name}.yaml"
     else:
         raise ValueError(f"unknown theme {name!r}, have {list(NAMES)} or a .yaml path")
@@ -133,7 +133,7 @@ def use_theme(name, size=None, font=None, background=None):
     ----------
     name : str or Path
         A packaged theme (``NAMES``: ``"paper"``, ``"report"``,
-        ``"journal"``, ``"talk"``, ``"darkgrid"`` ...), or a YAML file with
+        ``"journal"``, ``"memo"``, ``"talk"``, ``"darkgrid"`` ...), or a YAML file with
         ``rc``, ``style`` and optionally ``extends``, ``palette``, ``cmap``
         and ``cycle``.
     size : float, optional

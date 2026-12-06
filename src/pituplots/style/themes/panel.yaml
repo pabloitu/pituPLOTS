@@ -1,5 +1,5 @@
 # Panels: warm paper fill, a white grid and a full dark frame; earth palette.
-extends: sizes
+extends: report
 palette: earth
 rc:
   figure.facecolor: none

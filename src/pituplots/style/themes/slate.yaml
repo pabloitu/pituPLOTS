@@ -1,5 +1,5 @@
 # Pale blue-grey panels with a wide white grid and thin slate left and bottom spines.
-extends: sizes
+extends: report
 rc:
   figure.facecolor: none
   savefig.facecolor: none

@@ -125,7 +125,7 @@ with theme("my_style.yaml"):  # your own, in YAML
 A theme file has `rc` (matplotlib rcParams), `style` (per-family keywords) and
 optionally `extends`, `palette`, `cmap` and `cycle`. Packaged themes:
 `paper`, `slides`, `dark`, `poster`, `minimal`, `house` (7 pt, open spines, a
-light rounded legend box), and the v0.3 looks `journal`, `report`, `talk`,
+light rounded legend box), and the v0.3 looks `journal`, `memo`, `talk`,
 `atlas`, `mono`, `darkgrid`, `slate`, `graphpaper`, `hairline` and `panel`
 (see the E23 sheet). `size=` sets the font size of any theme in pt and scales
 ticks and lines with it; `font=` picks a bundled font (`lm_roman`, `lm_sans`,

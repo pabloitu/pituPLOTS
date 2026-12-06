@@ -1,5 +1,5 @@
 # Black only: line styles, open and filled markers and hatches tell the series apart; ticks point in.
-extends: sizes
+extends: report
 cmap: Greys
 cycle:
   color: [black, black, black, black]

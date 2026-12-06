@@ -26,7 +26,7 @@ data = Path(os.environ.get("PITUPLOTS_DATA", Path(__file__).parent / "data"))
 out = Path(os.environ.get("PITUPLOTS_OUT", Path(__file__).parent / "output"))
 out.mkdir(parents=True, exist_ok=True)
 
-THEMES = ["house", "journal", "report", "talk", "atlas", "mono", "darkgrid", "slate", "graphpaper", "hairline",
+THEMES = ["house", "journal", "memo", "talk", "atlas", "mono", "darkgrid", "slate", "graphpaper", "hairline",
           "panel"]
 
 g = read_rate_csv(data / "rate_pattern.csv", dh=0.01)

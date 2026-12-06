@@ -1,0 +1,26 @@
+# Memo: left and bottom spines in slate, a light y-grid, bold titles on the left; harbor palette, tide colormap.
+extends: report
+palette: harbor
+cmap: pitu.tide
+rc:
+  figure.facecolor: none
+  savefig.facecolor: none
+  axes.linewidth: 0.8
+  xtick.major.width: 0.8
+  ytick.major.width: 0.8
+  axes.spines.top: false
+  axes.spines.right: false
+  axes.edgecolor: "#55606B"
+  xtick.color: "#55606B"
+  ytick.color: "#55606B"
+  axes.grid: true
+  axes.grid.axis: y
+  grid.color: "#E3E6EA"
+  grid.linewidth: 0.6
+  axes.axisbelow: true
+  axes.titleweight: bold
+  axes.titlelocation: left
+style:
+  panel_label: {fontsize: large}
+  catalog: {marker_style: halo}
+  darkgrid: {use: false}
